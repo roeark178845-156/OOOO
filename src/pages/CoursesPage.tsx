@@ -1,49 +1,67 @@
-import { useState } from "react";
-import {
-  BookOpen,
-  Calendar,
-  MapPin,
-  Users,
-  Check,
-  X,
-  ArrowRight,
-  Clock,
-  Info,
-} from "lucide-react";
 import PageHead from "../components/PageHead";
-import WaveDivider from "../components/WaveDivider";
 import { PAGE_SEO } from "../seoConfig";
-import {
-  BIG_FOUR_CATEGORIES,
-  GALLERY_IMAGES,
-  LATEST_EVENTS,
-  OUR_SERVICES,
-  TIMELINE_DATA,
-} from "../data";
-import { EventItem } from "../types";
+import { BIG_FOUR_CATEGORIES } from "../data";
 
-interface CoursesPageProps {
-  onRegisterEvent: (event: EventItem) => void;
-  registeredEventIds: string[];
+interface CourseCardItem {
+  id: string;
+  title: string;
+  image: string;
+  accentColor: string;
 }
 
-export default function CoursesPage({
-  onRegisterEvent,
-  registeredEventIds,
-}: CoursesPageProps) {
-  const [selectedCourse, setSelectedCourse] = useState<EventItem | null>(null);
+const EIGHT_COURSES: CourseCardItem[] = [
+  {
+    id: "course-f1",
+    title: "樂齡桌上園藝課",
+    image: "/images/F-1.jpg",
+    accentColor: "bg-[#70B642]",
+  },
+  {
+    id: "course-f2",
+    title: "身心平衡．樂活人生",
+    image: "/images/F-2.jpg",
+    accentColor: "bg-[#4F9D9D]",
+  },
+  {
+    id: "course-f3",
+    title: "金嗓歌唱班",
+    image: "/images/F-3.jpg",
+    accentColor: "bg-[#F47721]",
+  },
+  {
+    id: "course-f4",
+    title: "日語學習課程",
+    image: "/images/F-4.jpg",
+    accentColor: "bg-[#E65B50]",
+  },
+  {
+    id: "course-f5",
+    title: "樂齡陶藝課",
+    image: "/images/F-5.jpg",
+    accentColor: "bg-[#F5C400]",
+  },
+  {
+    id: "course-f6",
+    title: "樂齡插花班",
+    image: "/images/F-6.jpg",
+    accentColor: "bg-[#E65B50]",
+  },
+  {
+    id: "course-f7",
+    title: "飄扇舞蹈",
+    image: "/images/F-7.jpg",
+    accentColor: "bg-[#F47721]",
+  },
+  {
+    id: "course-f8",
+    title: "八段錦養生功法",
+    image: "/images/F-8.jpg",
+    accentColor: "bg-[#4F9D9D]",
+  },
+];
 
+export default function CoursesPage() {
   const courseCategory = BIG_FOUR_CATEGORIES.find((c) => c.id === "course");
-  const courseService = OUR_SERVICES.find((s) => s.id === "serv-3");
-  const realCourses = LATEST_EVENTS.filter((e) => e.category === "course");
-  const courseMemories = GALLERY_IMAGES.filter(
-    (g) => g.category === "course" || g.category === "exhibition"
-  );
-  const courseTimelineNotes = [
-    { year: "2024", text: TIMELINE_DATA[0].details[1] },
-    { year: "2025", text: TIMELINE_DATA[1].details[1] },
-    { year: "2026", text: TIMELINE_DATA[2].details[1] },
-  ];
 
   return (
     <>
@@ -99,315 +117,52 @@ export default function CoursesPage({
         </div>
       </section>
 
-      <WaveDivider variant="gentle" fillColor="#FFF9ED" className="bg-[#FFFFFF]" />
-
-      {/* Course Intro Block */}
-      <section className="py-12 md:py-16 bg-[#FFF9ED]">
+      {/* Eight Courses Grid (4 cols desktop / 2 cols tablet / 1 col mobile) */}
+      <section className="bg-[#FFFFFF] pt-4 pb-14 sm:pt-6 sm:pb-18 font-noto">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center space-x-2 text-base font-bold text-[#286B6B]">
-                <BookOpen className="h-5 w-5 text-[#F47721]" />
-                <h2>課程介紹</h2>
-              </div>
-              <p className="text-lg text-[#263F40] leading-relaxed font-noto font-medium">
-                {courseService?.description}
-              </p>
-              <p className="text-base text-[#3D5859] leading-relaxed font-noto">
-                小班制教學，講師親切溫柔有耐心。課堂上互相陪伴、課後攜手旅遊，結識相伴一生的真摯摯友。
-              </p>
-            </div>
-
-            <div className="lg:col-span-5 relative overflow-hidden rounded-3xl bg-[#FFFFFF] border border-[#F47721]/30 p-6 space-y-3 shadow-xs">
-              <div className="absolute top-0 inset-x-0 h-1.5 bg-[#F47721]" />
-              <h3 className="text-lg font-bold text-[#286B6B] font-noto pt-1">
-                課程特色方向
-              </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base font-semibold text-[#263F40]">
-                {courseCategory?.details.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className={`rounded-xl border px-4 py-3 ${
-                      idx % 3 === 0
-                        ? "bg-[#FFF9ED] border-[#F5C400]"
-                        : idx % 3 === 1
-                        ? "bg-[#F7F8F5] border-[#4F9D9D]/35"
-                        : "bg-[#FFFFFF] border-[#F47721]/40"
-                    }`}
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Course List Container & Detail Entry */}
-      <section className="py-14 md:py-20 bg-[#F7F8F5]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-10">
-          <div className="border-b border-[#4F9D9D]/25 pb-5">
-            <div className="space-y-1.5">
-              <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
-                課程列表
-              </h2>
-              <p className="text-base text-[#3D5859] font-noto">
-                保留目前網站已公布之課程資料；點擊「查看課程詳情」可瀏覽完整資訊與報名入口。
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {realCourses.map((course) => {
-              const isRegistered = registeredEventIds.includes(course.id);
-              return (
-                <article
-                  key={course.id}
-                  className="relative flex flex-col rounded-3xl bg-[#FFFFFF] border border-[#F47721]/30 overflow-hidden shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:shadow-[0_12px_28px_-10px_rgba(38,63,64,0.14)] hover:border-[#4F9D9D] hover:-translate-y-1 transition-all duration-200"
-                >
-                  <div className="h-1.5 w-full bg-[#F47721]" />
-                  <div className="aspect-[16/10] w-full bg-white overflow-hidden">
-                    <img
-                      src={course.image}
-                      alt={course.title}
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/images/travel-001.jpg";
-                      }}
-                    />
-                  </div>
-
-                  <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between space-y-5 bg-white">
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-2 text-sm font-bold">
-                        <span className="rounded-md bg-[#F5C400] px-2 py-0.5 text-[#263F40]">
-                          樂活課程
-                        </span>
-                        <span aria-hidden="true" className="text-[#4F9D9D]">
-                          ·
-                        </span>
-                        <span className="text-[#D45F10]">
-                          剩餘 {course.slots} / 限 {course.maxSlots} 位
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl font-bold text-[#263F40] font-wenkai">
-                        {course.title}
-                      </h3>
-
-                      <div className="space-y-1.5 text-sm text-[#3D5859] font-medium">
-                        <div className="flex items-center space-x-2">
-                          <Calendar className="h-4 w-4 text-[#4F9D9D] shrink-0" />
-                          <span>
-                            {course.date}（{course.time}）
-                          </span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <MapPin className="h-4 w-4 text-[#F47721] shrink-0" />
-                          <span>{course.location}</span>
-                        </div>
-                      </div>
-
-                      <p className="text-base text-[#3D5859] leading-relaxed font-noto">
-                        {course.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-4 border-t border-[#F7F8F5] flex flex-wrap items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCourse(course)}
-                        className="flex items-center space-x-1.5 rounded-xl bg-[#F47721] hover:bg-[#D45F10] text-white px-4 py-2.5 text-sm font-bold transition-colors cursor-pointer"
-                      >
-                        <span>查看課程詳情</span>
-                        <ArrowRight className="h-4 w-4 text-white" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => onRegisterEvent(course)}
-                        className={`flex items-center space-x-1.5 rounded-xl px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer ${
-                          isRegistered
-                            ? "bg-[#F7F8F5] text-[#263F40] border border-[#4F9D9D] hover:bg-[#EDF4F4]"
-                            : "bg-[#286B6B] hover:bg-[#1E5555] text-white"
-                        }`}
-                      >
-                        {isRegistered && <Check className="h-4 w-4 text-[#70B642]" />}
-                        <span>{isRegistered ? "已加入行程表（取消）" : "報名課程"}</span>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-
-            {/* Expandable Placeholder Container for Future Courses */}
-            <div className="flex flex-col justify-center rounded-3xl border-2 border-dashed border-[#F5C400] bg-[#FFF9ED] p-6 sm:p-8">
-              <div className="space-y-3">
-                <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#D45F10]">
-                  <Info className="h-4 w-4 text-[#F47721]" />
-                  <span>後續課程擴充版位</span>
-                </div>
-                <h3 className="text-2xl font-bold text-[#286B6B] font-wenkai">
-                  更多新課程資料籌備更新中
-                </h3>
-                <p className="text-base text-[#3D5859] leading-relaxed font-noto">
-                  此區塊預留為後續新增各期玩美課程之展示容器（包含課程名稱、開課日期、地點、名額與報名詳情入口），待團隊正式確認新課程後即會更新上架。
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Existing Course Memories & Milestones */}
-      <section className="py-14 md:py-20 bg-[#FFFFFF]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-12">
-          <div className="space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
-              既有課程紀錄與學習足跡
-            </h2>
-            <p className="text-base text-[#3D5859] font-noto">
-              整理自目前網站已公開之課程剪影與年度紀錄。
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {courseMemories.map((item, idx) => (
-              <div
-                key={item.id}
-                className="rounded-3xl bg-[#F7F8F5] border border-[#CFE4E4] overflow-hidden flex flex-col sm:flex-row shadow-xs hover:-translate-y-0.5 transition-transform"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+            {EIGHT_COURSES.map((course) => (
+              <article
+                key={course.id}
+                className="flex flex-col rounded-2xl bg-[#FFFFFF] border border-[#CFE4E4] overflow-hidden shadow-[0_6px_20px_-8px_rgba(38,63,64,0.1)] hover:shadow-[0_12px_26px_-10px_rgba(38,63,64,0.16)] transition-shadow duration-200"
               >
-                <div className="sm:w-48 aspect-4/3 sm:aspect-auto shrink-0 bg-[#FFF9ED]">
+                <div className={`h-1.5 w-full ${course.accentColor}`} aria-hidden="true" />
+                <div className="aspect-[3/4] w-full bg-[#FFF9ED] flex items-center justify-center overflow-hidden">
                   <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
+                    src={course.image}
+                    alt={course.title}
+                    className="block w-full h-full object-contain"
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <div className="p-5 flex flex-col justify-center space-y-2">
-                  <span
-                    className={`text-xs font-bold ${
-                      idx % 2 === 0 ? "text-[#D45F10]" : "text-[#286B6B]"
-                    }`}
-                  >
-                    {item.date}
-                  </span>
-                  <h3 className="text-lg font-bold text-[#263F40]">{item.title}</h3>
-                  <p className="text-sm text-[#3D5859] leading-relaxed">{item.description}</p>
+                <div className="px-4 py-4 bg-[#FFFFFF] border-t border-[#F5DFC6]/60 flex-1 flex items-center justify-center">
+                  <h2 className="text-center text-lg sm:text-[19px] font-bold text-[#286B6B] font-noto leading-snug">
+                    {course.title}
+                  </h2>
                 </div>
-              </div>
+              </article>
             ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {courseTimelineNotes.map((note, idx) => {
-              const barColors = ["bg-[#4F9D9D]", "bg-[#F47721]", "bg-[#F5C400]"];
-              const yearColors = ["text-[#286B6B]", "text-[#D45F10]", "text-[#4E8A28]"];
-              return (
-                <div
-                  key={note.year}
-                  className="relative overflow-hidden rounded-2xl bg-[#FFF9ED] border border-[#F5DFC6] p-6 space-y-2 shadow-xs"
-                >
-                  <div className={`absolute top-0 inset-x-0 h-1.5 ${barColors[idx % 3]}`} />
-                  <span className={`inline-block pt-1 text-xl font-black ${yearColors[idx % 3]}`}>
-                    {note.year}
-                  </span>
-                  <p className="text-sm text-[#3D5859] leading-relaxed whitespace-pre-line">
-                    {note.text}
-                  </p>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
 
-      {/* Course Detail Modal */}
-      {selectedCourse && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-          onClick={() => setSelectedCourse(null)}
-        >
-          <div
-            className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#4F9D9D]/40"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedCourse(null)}
-              aria-label="關閉課程詳情"
-              className="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-white/95 text-[#263F40] flex items-center justify-center shadow hover:bg-[#FFF9ED] cursor-pointer"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            <div className="aspect-[16/9] w-full bg-[#FFF9ED]">
-              <img
-                src={selectedCourse.image}
-                alt={selectedCourse.title}
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-
-            <div className="p-6 sm:p-8 space-y-5">
-              <div className="space-y-2">
-                <span className="inline-block rounded-md bg-[#F5C400] px-2.5 py-0.5 text-xs font-bold text-[#263F40]">
-                  課程詳情
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#286B6B] font-wenkai">
-                  {selectedCourse.title}
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#3D5859] bg-[#FFF9ED] p-4 rounded-2xl border border-[#F5DFC6]">
-                <div className="flex items-center space-x-2">
-                  <Calendar className="h-4 w-4 text-[#4F9D9D] shrink-0" />
-                  <span>開課日期：{selectedCourse.date}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Clock className="h-4 w-4 text-[#4F9D9D] shrink-0" />
-                  <span>上課時段：{selectedCourse.time}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <MapPin className="h-4 w-4 text-[#F47721] shrink-0" />
-                  <span>上課地點：{selectedCourse.location}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Users className="h-4 w-4 text-[#4F9D9D] shrink-0" />
-                  <span>
-                    名額狀況：剩餘 {selectedCourse.slots} / 限 {selectedCourse.maxSlots} 位
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-base text-[#3D5859] leading-relaxed font-noto">
-                {selectedCourse.description}
-              </p>
-
-              <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-[#F7F8F5]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onRegisterEvent(selectedCourse);
-                    setSelectedCourse(null);
-                  }}
-                  className="rounded-xl bg-[#286B6B] hover:bg-[#1E5555] text-white px-6 py-3 text-sm font-bold transition-colors cursor-pointer"
-                >
-                  {registeredEventIds.includes(selectedCourse.id)
-                    ? "取消預約此課程"
-                    : "加入我的樂活行程表"}
-                </button>
-              </div>
-            </div>
-          </div>
+      {/* Closing Section Below Eight Courses */}
+      <section className="bg-[#FFF9ED] py-12 sm:py-16 font-noto border-t border-[#F5DFC6]/70">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8 text-left sm:text-center space-y-5">
+          <p className="text-2xl sm:text-3xl font-bold text-[#286B6B] leading-snug">
+            人生的精彩，從來不受年齡限制。
+          </p>
+          <p className="text-[17px] sm:text-[18px] text-[#263F40] leading-[1.9]">
+            退休不是停下腳步，而是有更多時間去探索、學習與體驗。無論是培養興趣、認識新朋友，還是挑戰從未嘗試過的事，都能讓生活增添不一樣的色彩。
+          </p>
+          <p className="text-[17px] sm:text-[18px] text-[#263F40] leading-[1.9]">
+            玩美人生陪你一起發現生活的美好，讓每一天都有期待，每個階段都能活出屬於自己的精彩。
+          </p>
+          <p className="pt-1 text-lg sm:text-xl font-bold text-[#286B6B] leading-relaxed">
+            讓退休生活更豐富，讓人生每一刻都值得期待！
+          </p>
         </div>
-      )}
+      </section>
     </>
   );
 }

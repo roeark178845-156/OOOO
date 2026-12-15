@@ -9,6 +9,7 @@ import { Calendar, MapPin, Ticket, X, CheckCircle, ArrowLeft } from "lucide-reac
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import BackToTopButton from "./components/BackToTopButton";
 import FinalCTA from "./components/FinalCTA";
 import PageHead from "./components/PageHead";
 import IntroAnimation, {
@@ -94,15 +95,7 @@ function AppShell() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route
-            path="/courses"
-            element={
-              <CoursesPage
-                onRegisterEvent={handleRegisterEvent}
-                registeredEventIds={registeredEvents.map((e) => e.id)}
-              />
-            }
-          />
+          <Route path="/courses" element={<CoursesPage />} />
           <Route
             path="/travel"
             element={
@@ -141,6 +134,9 @@ function AppShell() {
 
       {/* Shared Footer across all pages */}
       <Footer />
+
+      {/* Shared Fixed Back-to-Top Button across all pages */}
+      <BackToTopButton />
 
       {/* Interactive Schedule Tray */}
       {registeredEvents.length > 0 && (
