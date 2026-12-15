@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import { Calendar, MapPin, Ticket, X, CheckCircle, ArrowLeft } from "lucide-react";
 
@@ -11,7 +11,10 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import FinalCTA from "./components/FinalCTA";
 import PageHead from "./components/PageHead";
-import IntroAnimation from "./components/IntroAnimation";
+import IntroAnimation, {
+  IntroErrorBoundary,
+  isReducedMotionPreferred,
+} from "./components/IntroAnimation";
 import { SITE_BASE_URL, SITE_BRAND_NAME } from "./seoConfig";
 
 import HomePage from "./pages/HomePage";
@@ -246,9 +249,19 @@ function AppShell() {
 }
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState<boolean>(() => !isReducedMotionPreferred());
+
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
   return (
     <>
-      <IntroAnimation />
+      {showIntro && (
+        <IntroErrorBoundary onErrorFallback={handleIntroComplete}>
+          <IntroAnimation onComplete={handleIntroComplete} />
+        </IntroErrorBoundary>
+      )}
       <BrowserRouter>
         <AppShell />
       </BrowserRouter>
