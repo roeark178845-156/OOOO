@@ -1,5 +1,4 @@
-import { Smile, HeartHandshake, ShieldCheck, Milestone, ChevronDown, ChevronUp } from "lucide-react";
-import { COMPANY_ABOUT } from "../data";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useState, useEffect } from "react";
 
@@ -21,66 +20,48 @@ export default function AboutUs() {
     return () => clearInterval(timer);
   }, [isChenHovered, chenImages.length]);
 
-  const coreValues = [
-    {
-      title: "找到健康",
-      desc: "規律參與動靜皆宜的運動與養生課程，維持身心靈的最佳狀態。",
-      icon: ShieldCheck,
-    },
-    {
-      title: "收穫快樂",
-      desc: "在山海大自然中深呼吸，在手作與音符中探索全新自我樂趣。",
-      icon: Smile,
-    },
-    {
-      title: "擁抱歸屬",
-      desc: "走進有溫度的社群，認識熱情、陪伴彼此、共創回憶的長遠夥伴。",
-      icon: HeartHandshake,
-    }
-  ];
-
   return (
     <section id="about" className="py-14 md:py-20 bg-[#FFF9ED]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center space-y-6">
-          <div className="flex justify-center">
-            <span className="rounded-full bg-[#F5C400] px-4 py-1.5 text-base font-bold text-[#263F40] border border-[#F47721]/50 shadow-xs">
-              🌿 探索我們的初心
-            </span>
-          </div>
+        <div className="mx-auto max-w-3xl">
+          {/* New Brand Intro Block */}
+          <div className="text-center space-y-3">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#286B6B] tracking-tight font-wenkai">
+              關於玩美人生團隊
+            </h2>
 
-          <h2 className="text-3xl sm:text-4xl font-black text-[#286B6B] tracking-tight font-wenkai">
-            {COMPANY_ABOUT.title}
-          </h2>
+            <p className="text-xl sm:text-2xl font-bold text-[#F47721] tracking-wide font-wenkai">
+              讓愛發生，讓美好延伸
+            </p>
 
-          <p className="text-2xl font-bold text-[#D45F10] tracking-wide font-wenkai">
-            {COMPANY_ABOUT.subtitle}
-          </p>
-
-          {/* Warm story letter block */}
-          <div className="mt-10 rounded-3xl bg-white p-8 md:p-12 border border-[#4F9D9D]/30 shadow-[0_12px_34px_-14px_rgba(38,63,64,0.10)] relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-1.5 bg-[#4F9D9D]" />
-            <div className="absolute inset-3 rounded-[20px] border border-dashed border-[#F5DFC6] pointer-events-none" />
-
-            <div className="absolute top-5 left-6 text-7xl text-[#F47721]/35 font-serif select-none pointer-events-none">“</div>
-            <div className="absolute bottom-1 right-6 text-7xl text-[#F47721]/35 font-serif select-none pointer-events-none">”</div>
-
-            <div className="relative z-10 space-y-6 text-lg sm:text-xl text-[#263F40] font-medium leading-relaxed px-2">
-              {COMPANY_ABOUT.paragraph.map((p, idx) => (
-                <p key={idx} className="tracking-wide">
-                  {p}
-                </p>
-              ))}
-            </div>
-
-            <div className="relative z-10 mt-8 flex justify-center items-center space-x-2 text-[#286B6B]">
-              <Milestone className="h-5 w-5 text-[#F47721]" />
-              <span className="text-sm font-bold tracking-widest text-[#263F40] uppercase">樂活大家庭・一路溫馨相伴</span>
+            <div className="mx-auto pt-2 flex items-center justify-center gap-1.5" aria-hidden="true">
+              <span className="h-1.5 w-10 rounded-full bg-[#4F9D9D]" />
+              <span className="h-1.5 w-5 rounded-full bg-[#F47721]" />
+              <span className="h-1.5 w-5 rounded-full bg-[#F5C400]" />
+              <span className="h-1.5 w-8 rounded-full bg-[#70B642]" />
             </div>
           </div>
 
-          {/* Guiding sentence below concept card */}
-          <div className="mt-12 text-center">
+          <div className="mt-8 sm:mt-10 space-y-5 text-left text-[17px] sm:text-[18.5px] text-[#263F40] leading-[1.9] font-noto">
+            <p>
+              我們相信：退休不是人生的句點，而是另一段精彩旅程的開始。
+            </p>
+            <p>
+              「玩美人生」致力於推廣樂齡生活，透過多元課程、休閒活動與交流體驗，讓每一位長者在退休後依然能持續學習、拓展生活圈，活出健康、充實且有價值的每一天。
+            </p>
+            <p>
+              除了豐富退休生活，我們更希望將愛與關懷延伸到社會各個角落。透過公益活動、物資募集、弱勢家庭關懷、偏鄉孩童扶助及長者探訪等實際行動，將每一份善意化為溫暖，讓需要幫助的人感受到支持與希望。
+            </p>
+            <p>
+              人生最美好的價值，不只是讓自己過得精彩，更是有能力時願意付出，讓更多生命因為我們而變得更好。
+            </p>
+            <p>
+              未來，玩美人生將持續以樂齡為起點，以公益為使命，串聯更多有愛的人，讓退休生活更有意義，讓善意持續傳遞，讓愛走得更遠。
+            </p>
+          </div>
+
+          {/* Guiding sentence above team member cards */}
+          <div className="mt-12 pt-10 border-t border-[#4F9D9D]/20 text-center">
             <p className="text-lg sm:text-xl font-bold text-[#286B6B] tracking-wide">
               用陪伴與專業，讓每一段樂齡生活更加精彩。
             </p>
@@ -220,52 +201,6 @@ export default function AboutUs() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Core Values Cards Grid */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {coreValues.map((val, idx) => {
-            const Icon = val.icon;
-            const styles = [
-              {
-                topBar: "bg-[#70B642]",
-                border: "border-[#70B642]/30",
-                icon: "bg-[#F7F8F5] text-[#4E8A28] border-[#70B642]/40",
-              },
-              {
-                topBar: "bg-[#F5C400]",
-                border: "border-[#F5C400]/60",
-                icon: "bg-[#FFF9ED] text-[#263F40] border-[#F5C400]",
-              },
-              {
-                topBar: "bg-[#F47721]",
-                border: "border-[#F47721]/30",
-                icon: "bg-[#FFF9ED] text-[#F47721] border-[#F47721]/40",
-              },
-            ];
-            const st = styles[idx % styles.length];
-            return (
-              <div
-                key={idx}
-                className={`relative overflow-hidden flex flex-col items-center text-center p-8 rounded-3xl border bg-white shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:-translate-y-1 transition-all duration-200 ${st.border}`}
-              >
-                <div className={`absolute top-0 inset-x-0 h-1.5 ${st.topBar}`} />
-                <div
-                  className={`mt-1 flex h-16 w-16 items-center justify-center rounded-2xl border ${st.icon}`}
-                >
-                  <Icon className="h-8 w-8" />
-                </div>
-
-                <h3 className="mt-5 text-2xl font-bold text-[#263F40] font-wenkai">
-                  {val.title}
-                </h3>
-
-                <p className="mt-3 text-base text-[#3D5859] font-medium leading-relaxed">
-                  {val.desc}
-                </p>
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>

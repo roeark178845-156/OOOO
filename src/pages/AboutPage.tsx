@@ -1,11 +1,9 @@
-import { Newspaper } from "lucide-react";
 import PageHead from "../components/PageHead";
 import WaveDivider from "../components/WaveDivider";
 import AboutUs from "../components/AboutUs";
 import Timeline from "../components/Timeline";
 import WhyChooseUs from "../components/WhyChooseUs";
-import OurServices from "../components/OurServices";
-import GallerySmiles from "../components/GallerySmiles";
+import MediaReports from "../components/MediaReports";
 import { PAGE_SEO } from "../seoConfig";
 
 export default function AboutPage() {
@@ -43,40 +41,17 @@ export default function AboutPage() {
 
       <WaveDivider variant="gentle" fillColor="#FFF9ED" className="bg-[#FFFFFF]" />
 
-      {/* 1. Team Intro, Core Values, and Team Members (陳柏霖、孫潔馨) */}
+      {/* 1. Team Intro & Team Members (陳柏霖、孫潔馨) */}
       <AboutUs />
 
       {/* 2. Development Journey Timeline (2024 - 2026) */}
       <Timeline />
 
-      {/* 3. Team Promises & Core Services */}
+      {/* 3. Team Promises */}
       <WhyChooseUs />
-      <OurServices />
 
-      {/* 4. Smile Memories Wall */}
-      <GallerySmiles />
-
-      {/* 5. Media Reports (Expandable Placeholder Layout) */}
-      <section className="py-14 md:py-18 bg-[#FFFFFF] border-t border-[#CFE4E4]">
-        <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex items-center space-x-2.5 text-[#286B6B]">
-            <Newspaper className="h-6 w-6 text-[#F47721]" />
-            <h2 className="text-2xl sm:text-3xl font-black font-wenkai">
-              媒體報導
-            </h2>
-          </div>
-
-          <div className="rounded-3xl bg-[#FFF9ED] border-2 border-dashed border-[#F5C400] p-6 sm:p-8 space-y-3">
-            <p className="text-lg font-bold text-[#286B6B]">
-              媒體報導與公開專訪資料整理收錄中
-            </p>
-            <p className="text-base text-[#3D5859] leading-relaxed font-noto">
-              此區塊預留用於後續收錄玩美人生團隊之真實媒體報導、採訪影音與公開文章連結。若尚未公開完整報導資料，本頁不會自行撰寫或刊登未經確認之新聞內容。
-            </p>
-          </div>
-        </div>
-      </section>
-
+      {/* 4. Media Reports */}
+      <MediaReports />
     </>
   );
 }

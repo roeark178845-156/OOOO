@@ -67,9 +67,35 @@ export default function Footer() {
               ))}
             </nav>
 
-            <p className="text-sm text-[#3D5859] font-medium">
-              © 2026 玩美人生 All Rights Reserved.
-            </p>
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-[#3D5859] font-medium">
+                © 2026 玩美人生 All Rights Reserved.
+              </p>
+
+              <nav
+                aria-label="網站法律資訊"
+                className="flex items-center text-sm font-semibold"
+              >
+                <Link
+                  to="/privacy-policy"
+                  onClick={() => handleLinkClick("/privacy-policy")}
+                  className="text-[#286B6B] hover:text-[#4F9D9D] transition-colors duration-200 focus:outline-none focus-visible:underline"
+                >
+                  隱私權政策
+                </Link>
+                <span
+                  aria-hidden="true"
+                  className="mx-2.5 inline-block h-3.5 w-px bg-[#4F9D9D]/70 align-middle select-none"
+                />
+                <Link
+                  to="/terms-of-service"
+                  onClick={() => handleLinkClick("/terms-of-service")}
+                  className="text-[#286B6B] hover:text-[#4F9D9D] transition-colors duration-200 focus:outline-none focus-visible:underline"
+                >
+                  服務條款
+                </Link>
+              </nav>
+            </div>
           </div>
         </div>
       </div>

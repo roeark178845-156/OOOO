@@ -50,6 +50,18 @@ const ROUTE_SEO: Record<string, RouteMeta> = {
       "玩美人生團隊防詐宣導專區，整理常見詐騙手法、投資與網路詐騙防範、個人資料安全提醒與政府官方 165 反詐騙資源連結。",
     canonical: "https://wiselohas.com/anti-fraud",
   },
+  "/privacy-policy": {
+    title: "玩美人生｜隱私權政策",
+    description:
+      "玩美人生官方網站隱私權政策，說明個人資料蒐集方式、蒐集目的、使用與保存期間、安全保護措施、Cookie 使用及當事人權利。",
+    canonical: "https://wiselohas.com/privacy-policy",
+  },
+  "/terms-of-service": {
+    title: "玩美人生｜服務條款",
+    description:
+      "玩美人生官方網站服務條款，說明網站服務內容、使用規範、課程及活動報名、費用付款、取消退費、活動安全注意事項及智慧財產權等相關規範。",
+    canonical: "https://wiselohas.com/terms-of-service",
+  },
 };
 
 function applyRouteMetaToHtml(html: string, reqPath: string): string {
@@ -179,6 +191,18 @@ Sitemap: ${protocol}://${host}/sitemap.xml`);
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/privacy-policy</loc>
+    <lastmod>2025-03-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/terms-of-service</loc>
+    <lastmod>2025-03-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>`);
   });

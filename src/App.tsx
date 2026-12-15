@@ -11,6 +11,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import FinalCTA from "./components/FinalCTA";
 import PageHead from "./components/PageHead";
+import IntroAnimation from "./components/IntroAnimation";
 import { SITE_BASE_URL, SITE_BRAND_NAME } from "./seoConfig";
 
 import HomePage from "./pages/HomePage";
@@ -20,6 +21,8 @@ import TravelDetailPage from "./pages/TravelDetailPage";
 import AboutPage from "./pages/AboutPage";
 import CharityPage from "./pages/CharityPage";
 import AntiFraudPage from "./pages/AntiFraudPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import TermsOfServicePage from "./pages/TermsOfServicePage";
 
 import { EventItem } from "./types";
 
@@ -127,6 +130,8 @@ function AppShell() {
             }
           />
           <Route path="/anti-fraud" element={<AntiFraudPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms-of-service" element={<TermsOfServicePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
@@ -242,8 +247,11 @@ function AppShell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppShell />
-    </BrowserRouter>
+    <>
+      <IntroAnimation />
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </>
   );
 }
