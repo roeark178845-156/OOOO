@@ -4,216 +4,205 @@
  */
 
 import { useState, useEffect } from "react";
-import { 
-  Calendar, 
-  MapPin, 
-  Ticket, 
-  X, 
-  CheckCircle, 
-  Users, 
-  Heart, 
-  Smile, 
-  Compass, 
-  UserPlus 
-} from "lucide-react";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
+import { Calendar, MapPin, Ticket, X, CheckCircle, ArrowLeft } from "lucide-react";
 
 import Header from "./components/Header";
-import Hero from "./components/Hero";
-import ImageSlider from "./components/ImageSlider";
-import AboutUs from "./components/AboutUs";
-import BigFourCategories from "./components/BigFourCategories";
-import Timeline from "./components/Timeline";
-import WhyChooseUs from "./components/WhyChooseUs";
-import LatestEvents from "./components/LatestEvents";
-import GallerySmiles from "./components/GallerySmiles";
-import AntiFraud from "./components/AntiFraud";
-import OurServices from "./components/OurServices";
-import FinalCTA from "./components/FinalCTA";
 import Footer from "./components/Footer";
-import AIConsultantWidget from "./components/AIConsultantWidget";
+import FinalCTA from "./components/FinalCTA";
+import PageHead from "./components/PageHead";
+import { SITE_BASE_URL, SITE_BRAND_NAME } from "./seoConfig";
+
+import HomePage from "./pages/HomePage";
+import CoursesPage from "./pages/CoursesPage";
+import TravelPage from "./pages/TravelPage";
+import TravelDetailPage from "./pages/TravelDetailPage";
+import AboutPage from "./pages/AboutPage";
+import CharityPage from "./pages/CharityPage";
+import AntiFraudPage from "./pages/AntiFraudPage";
+
 import { EventItem } from "./types";
 
-export default function App() {
-  // Navigation states
-  const [activeSection, setActiveSection] = useState("hero");
-  
-  // Registration and modal states
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
+function NotFoundPage() {
+  return (
+    <>
+      <PageHead
+        title={`找不到頁面｜${SITE_BRAND_NAME}`}
+        description="您造訪的網址不存在，歡迎返回玩美人生團隊首頁瀏覽各項服務。"
+        canonical={`${SITE_BASE_URL}/`}
+      />
+      <section className="py-24 bg-[#FFFFFF]">
+        <div className="mx-auto max-w-xl px-5 text-center space-y-6">
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#263F40] font-wenkai">
+            找不到此頁面
+          </h1>
+          <p className="text-base text-[#466162] font-noto">
+            您輸入的網址可能已更動或不存在，請點選下方按鈕返回首頁。
+          </p>
+          <Link
+            to="/"
+            className="inline-flex items-center space-x-2 rounded-2xl bg-[#347878] hover:bg-[#285F5F] text-white px-6 py-3 text-base font-bold transition-colors"
+          >
+            <ArrowLeft className="h-4.5 w-4.5" />
+            <span>回到首頁</span>
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function AppShell() {
   const [registeredEvents, setRegisteredEvents] = useState<EventItem[]>([]);
-  const [filterCategory, setFilterCategory] = useState("all");
   const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
-  const [isAIChatOpen, setIsAIChatOpen] = useState(false);
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
 
-  // Auto-scrolling utility
-  const handleScrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      setActiveSection(id);
-    }
-  };
-
-  // Listen to scrolls to highlight active nav sections
-  useEffect(() => {
-    const sections = ["hero", "about", "four-btn", "timeline", "events", "gallery", "anti-fraud", "services", "contact"];
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 120;
-      for (const sec of sections) {
-        const el = document.getElementById(sec);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(sec);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Handle Event Registration
   const handleRegisterEvent = (event: EventItem) => {
     const isAlreadyReg = registeredEvents.some((e) => e.id === event.id);
     if (isAlreadyReg) {
-      setRegisteredEvents(prev => prev.filter((e) => e.id !== event.id));
+      setRegisteredEvents((prev) => prev.filter((e) => e.id !== event.id));
     } else {
-      setRegisteredEvents(prev => [...prev, event]);
-      // Show notification/open schedule tray
+      setRegisteredEvents((prev) => [...prev, event]);
       setIsScheduleOpen(true);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F3] font-sans antialiased text-gray-800">
-      
-      {/* 1. Header (Navigation) */}
-      <Header 
-        onOpenAIChat={() => setIsAIChatOpen(true)}
-        onScrollToSection={handleScrollToSection}
-        activeSection={activeSection}
-      />
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] font-sans antialiased text-[#263F40]">
+      <ScrollToTop />
 
-      {/* Main Sections */}
-      <main>
-        {/* 2. Hero Section (Section 1) */}
-        <Hero 
-          onScrollToSection={handleScrollToSection}
-          onOpenJoinModal={() => setIsJoinModalOpen(true)}
-        />
+      {/* Shared Navigation Header across all pages */}
+      <Header />
 
-        {/* Hero Slideshow */}
-        <ImageSlider />
-
-        {/* 3. About Us Section (Section 2) */}
-        <AboutUs />
-
-        {/* 4. Four Big Buttons Categories (Section 3) */}
-        <BigFourCategories 
-          onScrollToSection={handleScrollToSection}
-          onFilterLatestEvents={setFilterCategory}
-        />
-
-        {/* 5. Timeline Journey (Section 4) */}
-        <Timeline />
-
-        {/* 6. Why Choose Us (Section 5) */}
-        <WhyChooseUs />
-
-        {/* 7. Latest Events (Section 6) */}
-        <LatestEvents 
-          onRegisterEvent={handleRegisterEvent}
-          registeredEventIds={registeredEvents.map((e) => e.id)}
-          filterCategory={filterCategory}
-          setFilterCategory={setFilterCategory}
-        />
-
-        {/* 8. Smile Gallery (Section 7) */}
-        <GallerySmiles />
-
-        {/* 9. Anti-Fraud Awareness Section (Section 8) */}
-        <AntiFraud />
-
-        {/* 10. Our Services (Section 9) */}
-        <OurServices />
-
-        {/* 10. Call to Action / Join us Form (Section 9) */}
-        <div id="contact">
-          <FinalCTA />
-        </div>
+      {/* Main Page Router Content */}
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/courses"
+            element={
+              <CoursesPage
+                onRegisterEvent={handleRegisterEvent}
+                registeredEventIds={registeredEvents.map((e) => e.id)}
+              />
+            }
+          />
+          <Route
+            path="/travel"
+            element={
+              <TravelPage
+                onRegisterEvent={handleRegisterEvent}
+                registeredEventIds={registeredEvents.map((e) => e.id)}
+                onOpenJoinModal={() => setIsJoinModalOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/travel/:tripId"
+            element={
+              <TravelDetailPage
+                onRegisterEvent={handleRegisterEvent}
+                registeredEventIds={registeredEvents.map((e) => e.id)}
+              />
+            }
+          />
+          <Route path="/about" element={<AboutPage />} />
+          <Route
+            path="/charity"
+            element={
+              <CharityPage
+                onRegisterEvent={handleRegisterEvent}
+                registeredEventIds={registeredEvents.map((e) => e.id)}
+              />
+            }
+          />
+          <Route path="/anti-fraud" element={<AntiFraudPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
 
-      {/* 11. Footer */}
-      <Footer onScrollToSection={handleScrollToSection} />
+      {/* Shared Footer across all pages */}
+      <Footer />
 
-      {/* 12. Floating AI Planner Chatbot */}
-      <AIConsultantWidget 
-        isOpen={isAIChatOpen}
-        onClose={() => setIsAIChatOpen(false)}
-        onOpen={() => setIsAIChatOpen(true)}
-      />
-
-      {/* 13. Interactive "我的樂活行程表" (Schedule Tray) */}
+      {/* Interactive Schedule Tray */}
       {registeredEvents.length > 0 && (
         <div className="fixed bottom-6 left-6 z-40">
           {!isScheduleOpen ? (
             <button
+              type="button"
               onClick={() => setIsScheduleOpen(true)}
-              className="flex items-center space-x-2 rounded-full bg-[#4E7C59] hover:bg-[#3D6646] text-white px-5 py-3.5 shadow-2xl transition-all transform hover:scale-105"
+              className="flex items-center space-x-2 rounded-full bg-[#347878] hover:bg-[#285F5F] text-white px-5 py-3.5 shadow-lg border-2 border-white transition-all hover:scale-105 cursor-pointer"
             >
-              <Ticket className="h-5 w-5 animate-bounce" />
-              <span className="text-base font-black">我的行程表 ({registeredEvents.length})</span>
+              <Ticket className="h-5 w-5" />
+              <span className="text-base font-black">
+                我的行程表 ({registeredEvents.length})
+              </span>
             </button>
           ) : (
-            <div className="w-[90vw] sm:w-[350px] bg-white border border-[#E6E2DA] rounded-3xl p-5 shadow-2xl space-y-4 animate-in slide-in-from-left-6 duration-200">
-              <div className="flex items-center justify-between border-b pb-2">
-                <h4 className="text-lg font-black text-gray-800 flex items-center space-x-1.5">
-                  <Calendar className="h-5 w-5 text-[#4E7C59]" />
-                  <span>🗓️ 我的樂活日程</span>
+            <div className="w-[90vw] sm:w-[350px] bg-white border border-[#CDE2E2] rounded-3xl p-5 shadow-2xl space-y-4">
+              <div className="flex items-center justify-between border-b border-[#CDE2E2] pb-2">
+                <h4 className="text-lg font-black text-[#263F40] flex items-center space-x-1.5">
+                  <Calendar className="h-5 w-5 text-[#347878]" />
+                  <span>我的樂活日程</span>
                 </h4>
-                <button 
+                <button
+                  type="button"
                   onClick={() => setIsScheduleOpen(false)}
-                  className="text-gray-400 hover:text-gray-600"
+                  aria-label="收合行程表"
+                  className="text-[#466162] hover:text-[#263F40] cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              {/* List of registered events */}
               <div className="space-y-3 max-h-[250px] overflow-y-auto pr-1">
                 {registeredEvents.map((evt) => (
-                  <div key={evt.id} className="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#E6E2DA] space-y-1 relative group">
+                  <div
+                    key={evt.id}
+                    className="p-3.5 rounded-xl bg-[#EFF7F7] border border-[#CDE2E2] space-y-1 relative group"
+                  >
                     <button
+                      type="button"
                       onClick={() => handleRegisterEvent(evt)}
-                      className="absolute top-2 right-2 text-xs font-semibold text-rose-500 hover:text-rose-700 opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="absolute top-2 right-2 text-xs font-semibold text-[#347878] hover:text-[#285F5F] cursor-pointer"
                     >
                       取消預約
                     </button>
-                    <p className="text-sm font-black text-gray-800 pr-10">{evt.title}</p>
-                    <div className="flex items-center space-x-1.5 text-xs text-gray-500 font-bold">
-                      <Calendar className="h-3.5 w-3.5 text-[#4E7C59]" />
+                    <p className="text-sm font-black text-[#263F40] pr-16">{evt.title}</p>
+                    <div className="flex items-center space-x-1.5 text-xs text-[#466162] font-bold">
+                      <Calendar className="h-3.5 w-3.5 text-[#347878]" />
                       <span>{evt.date}</span>
                     </div>
-                    <div className="flex items-center space-x-1.5 text-xs text-gray-500 font-semibold">
-                      <MapPin className="h-3.5 w-3.5 text-[#4E7C59]" />
+                    <div className="flex items-center space-x-1.5 text-xs text-[#466162] font-semibold">
+                      <MapPin className="h-3.5 w-3.5 text-[#347878]" />
                       <span className="truncate max-w-[180px]">{evt.location}</span>
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Action callout */}
-              <div className="pt-2 border-t flex flex-col items-center space-y-2">
-                <div className="flex items-center space-x-1 text-[11px] font-bold text-[#4E7C59]">
+              <div className="pt-2 border-t border-[#CDE2E2] flex flex-col items-center space-y-2">
+                <div className="flex items-center space-x-1 text-[11px] font-bold text-[#347878]">
                   <CheckCircle className="h-3.5 w-3.5" />
                   <span>預約成功！報名資訊已幫您妥善暫存。</span>
                 </div>
                 <button
-                  onClick={() => handleScrollToSection("contact")}
-                  className="w-full rounded-xl bg-gradient-to-r from-[#D8A44C] to-amber-500 text-white py-2.5 text-sm font-bold text-center hover:opacity-90 shadow-sm"
+                  type="button"
+                  onClick={() => {
+                    setIsScheduleOpen(false);
+                    setIsJoinModalOpen(true);
+                  }}
+                  className="w-full rounded-xl bg-[#347878] hover:bg-[#285F5F] text-white py-2.5 text-sm font-bold text-center transition-colors shadow-xs cursor-pointer"
                 >
                   確認填寫會員資料，完成保留 ➔
                 </button>
@@ -223,13 +212,21 @@ export default function App() {
         </div>
       )}
 
-      {/* 14. Global Join Membership Modal */}
+      {/* Global Join Membership Modal */}
       {isJoinModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
-            <button 
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          onClick={() => setIsJoinModalOpen(false)}
+        >
+          <div
+            className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
               onClick={() => setIsJoinModalOpen(false)}
-              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/10 hover:bg-black/20 text-gray-600 hover:text-gray-900 shadow"
+              aria-label="關閉加入視窗"
+              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/10 hover:bg-black/20 text-gray-600 hover:text-gray-900 shadow cursor-pointer"
             >
               <X className="h-6 w-6" />
             </button>
@@ -239,7 +236,14 @@ export default function App() {
           </div>
         </div>
       )}
-
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }

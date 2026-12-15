@@ -1,149 +1,79 @@
 import { useState } from "react";
-import { 
-  Home, 
-  Users, 
-  Compass, 
-  BookOpen, 
-  Heart, 
-  Sparkles, 
-  Image, 
-  Phone, 
-  Menu, 
+import { Link, NavLink } from "react-router-dom";
+import {
+  Home,
+  BookOpen,
+  Compass,
+  Users,
+  Heart,
+  ShieldCheck,
+  Menu,
   X,
-  MessageSquare,
-  ShieldCheck
 } from "lucide-react";
 
-interface HeaderProps {
-  onOpenAIChat: () => void;
-  onScrollToSection: (id: string) => void;
-  activeSection: string;
-}
+const NAV_ITEMS = [
+  { path: "/", label: "首頁", icon: Home, end: true },
+  { path: "/courses", label: "玩美課程", icon: BookOpen, end: false },
+  { path: "/travel", label: "國內外旅遊", icon: Compass, end: false },
+  { path: "/about", label: "關於我們", icon: Users, end: false },
+  { path: "/charity", label: "玩美公益", icon: Heart, end: false },
+  { path: "/anti-fraud", label: "防詐宣導", icon: ShieldCheck, end: false },
+];
 
-export default function Header({ onOpenAIChat, onScrollToSection, activeSection }: HeaderProps) {
+export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const navItems = [
-    { id: "hero", label: "首頁", icon: Home },
-    { id: "about", label: "關於我們", icon: Users },
-    { id: "four-btn", label: "四大板塊", icon: Sparkles },
-    { id: "timeline", label: "精彩足跡", icon: Image },
-    { id: "events", label: "最新活動", icon: Compass },
-    { id: "gallery", label: "精彩回憶", icon: Image },
-    { id: "anti-fraud", label: "防詐宣導", icon: ShieldCheck },
-    { id: "services", label: "我們的服務", icon: BookOpen },
-    { id: "contact", label: "聯絡我們", icon: Phone },
-  ];
-
-  const handleNavClick = (id: string) => {
-    onScrollToSection(id);
-    setIsOpen(false);
-  };
-
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#E6DEC8] bg-[#FAF7F0]/92 backdrop-blur-md transition-all duration-300">
-      <div className="mx-auto flex max-w-7xl h-[68px] lg:h-[88px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo and Brand */}
-        <div 
-          onClick={() => handleNavClick("hero")}
-          className="flex cursor-pointer items-center space-x-3 select-none group"
+    <header className="sticky top-0 z-40 w-full bg-[#4F9D9D] text-white">
+      {/* Main Navigation Row */}
+      <div className="mx-auto flex max-w-7xl h-[64px] lg:h-[76px] items-center justify-between gap-2 xl:gap-5 px-4 sm:px-6 lg:px-8 relative z-20">
+        {/* Zone 1: Existing Brand Logo & Title (clicks return to home) */}
+        <Link
+          to="/"
+          onClick={() => setIsOpen(false)}
+          className="flex items-center space-x-2.5 select-none group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xl"
         >
-          <div className="flex h-11 w-11 lg:h-12 lg:w-12 items-center justify-center rounded-2xl bg-[#284936] text-white shadow-sm border border-[#284936]/20 transition-transform duration-300 group-hover:scale-105">
-            <span className="text-xl font-bold font-wenkai">玩</span>
+          <div className="flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-2xl bg-[#347878] border border-white/25 text-white shadow-xs transition-transform duration-200 group-hover:scale-105 shrink-0">
+            <span className="text-lg lg:text-xl font-bold font-wenkai">玩</span>
           </div>
-          <div className="flex flex-col justify-center">
-            <h1 className="text-[19.4px] sm:text-[23.3px] font-black text-[#284936] tracking-tight font-wenkai transition-colors duration-200">
-              玩美人生團隊
-            </h1>
-          </div>
-        </div>
+          <span className="text-[18px] sm:text-[21px] xl:text-[22px] font-black text-white tracking-tight font-wenkai whitespace-nowrap">
+            玩美人生團隊
+          </span>
+        </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center space-x-1">
-          {navItems.map((item) => {
+        {/* Zone 2: Desktop Horizontal Navigation (6 untouched categories & order) */}
+        <nav aria-label="主導覽選單" className="hidden lg:flex items-center gap-1 xl:gap-1.5 min-w-0">
+          {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
-            const isActive = activeSection === item.id;
             return (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`flex items-center space-x-1.5 rounded-xl px-3 py-2 text-[15px] font-medium font-noto whitespace-nowrap transition-all duration-200 ${
-                  isActive 
-                    ? "bg-[#6E9477] text-white shadow-xs font-semibold" 
-                    : "text-[#284936] hover:bg-[#6E9477]/12 hover:text-[#284936]"
-                }`}
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.end}
+                className={({ isActive }) =>
+                  `flex items-center space-x-1.5 rounded-xl px-2.5 xl:px-3.5 py-2 text-[14px] xl:text-[15px] font-noto whitespace-nowrap shrink-0 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                    isActive
+                      ? "bg-[#347878] text-white font-bold shadow-xs"
+                      : "text-white font-semibold hover:bg-white/15 hover:text-white"
+                  }`
+                }
               >
-                <Icon className={`h-4 w-4 ${isActive ? "text-white" : "text-[#6E9477]"}`} />
+                <Icon className="h-4 w-4 shrink-0 text-white" />
                 <span>{item.label}</span>
-              </button>
+              </NavLink>
             );
           })}
-          
-          <button
-            onClick={onOpenAIChat}
-            className="ml-3 flex items-center space-x-2 rounded-2xl bg-[#E9A85D] hover:bg-[#d8964b] text-white px-4 py-2.5 text-sm font-bold font-noto shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-          >
-            <MessageSquare className="h-4 w-4" />
-            <span>AI 退休生活規劃師</span>
-          </button>
         </nav>
 
-        {/* Medium Screen Navigation (lg to xl) */}
-        <div className="hidden lg:flex xl:hidden items-center space-x-1">
+        {/* Zone 3: Mobile Hamburger Control */}
+        <div className="flex items-center lg:hidden shrink-0">
+          {/* Mobile Hamburger Menu Button */}
           <button
-            onClick={() => handleNavClick("hero")}
-            className={`px-2.5 py-1.5 rounded-lg text-sm font-semibold ${activeSection === "hero" ? "bg-[#6E9477] text-white" : "text-[#284936]"}`}
-          >
-            首頁
-          </button>
-          <button
-            onClick={() => handleNavClick("events")}
-            className={`px-2.5 py-1.5 rounded-lg text-sm font-semibold ${activeSection === "events" ? "bg-[#6E9477] text-white" : "text-[#284936]"}`}
-          >
-            最新活動
-          </button>
-          <button
-            onClick={() => handleNavClick("anti-fraud")}
-            className={`px-2.5 py-1.5 rounded-lg text-sm font-semibold ${activeSection === "anti-fraud" ? "bg-[#6E9477] text-white" : "text-[#284936]"}`}
-          >
-            防詐宣導
-          </button>
-          <button
-            onClick={() => handleNavClick("services")}
-            className={`px-2.5 py-1.5 rounded-lg text-sm font-semibold ${activeSection === "services" ? "bg-[#6E9477] text-white" : "text-[#284936]"}`}
-          >
-            我們的服務
-          </button>
-          <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-[#FAF7F0] border border-[#E6DEC8] text-[#284936] text-sm font-semibold hover:bg-[#EAE4D5]"
-          >
-            <Menu className="h-4 w-4 text-[#6E9477]" />
-            <span>更多選單</span>
-          </button>
-          <button
-            onClick={onOpenAIChat}
-            className="ml-2 flex items-center space-x-1.5 rounded-xl bg-[#E9A85D] hover:bg-[#d8964b] text-white px-3 py-2 text-xs font-bold font-noto shadow-sm"
-          >
-            <MessageSquare className="h-3.5 w-3.5" />
-            <span>AI 規劃師</span>
-          </button>
-        </div>
-
-        {/* Mobile menu button */}
-        <div className="flex items-center lg:hidden space-x-2">
-          <button
-            onClick={onOpenAIChat}
-            className="flex items-center space-x-1 rounded-xl bg-[#E9A85D] text-white px-3 py-1.5 text-xs font-bold shadow-xs active:scale-95"
-          >
-            <MessageSquare className="h-3.5 w-3.5" />
-            <span>AI 規劃師</span>
-          </button>
-          
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="rounded-xl p-2.5 text-[#284936] bg-[#F5EFE4] hover:bg-[#EDE5D6] focus:outline-none transition-colors"
-            aria-label="Toggle Menu"
+            className="rounded-xl p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-white bg-[#347878] hover:bg-[#285F5F] border border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors cursor-pointer"
+            aria-label={isOpen ? "關閉導覽選單" : "開啟導覽選單"}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -152,40 +82,60 @@ export default function Header({ onOpenAIChat, onScrollToSection, activeSection 
 
       {/* Mobile Navigation Drawer */}
       {isOpen && (
-        <div className="border-t border-[#E6DEC8] bg-[#FAF7F0] px-4 pt-3 pb-6 shadow-lg animate-in fade-in slide-in-from-top-4 duration-200">
+        <nav
+          aria-label="手機版導覽選單"
+          className="lg:hidden relative z-30 border-t border-white/20 bg-[#EFF7F7] px-4 pt-3 pb-5 shadow-md"
+        >
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-w-7xl mx-auto">
-            {navItems.map((item) => {
+            {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
-              const isActive = activeSection === item.id;
               return (
-                <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item.id)}
-                  className={`flex items-center space-x-2 rounded-xl p-3 text-sm font-semibold font-noto transition-all ${
-                    isActive 
-                      ? "bg-[#6E9477] text-white shadow-xs" 
-                      : "bg-[#FAF7F0] border border-[#E6DEC8] text-[#284936] hover:bg-[#F0EAE0]"
-                  }`}
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.end}
+                  onClick={() => setIsOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center space-x-2 rounded-xl p-3 min-h-[44px] text-sm font-semibold font-noto transition-colors ${
+                      isActive
+                        ? "bg-[#347878] text-white shadow-xs"
+                        : "bg-white border border-[#CDE2E2] text-[#263F40] hover:bg-[#EFF7F7]"
+                    }`
+                  }
                 >
-                  <Icon className={`h-4 w-4 ${isActive ? "text-white" : "text-[#6E9477]"}`} />
-                  <span className="truncate">{item.label}</span>
-                </button>
+                  {({ isActive }) => (
+                    <>
+                      <Icon
+                        className={`h-4 w-4 shrink-0 ${
+                          isActive ? "text-white" : "text-[#4F9D9D]"
+                        }`}
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </>
+                  )}
+                </NavLink>
               );
             })}
           </div>
-          
-          <button
-            onClick={() => {
-              onOpenAIChat();
-              setIsOpen(false);
-            }}
-            className="mt-3 flex w-full max-w-7xl mx-auto items-center justify-center space-x-2 rounded-xl bg-[#E9A85D] hover:bg-[#d8964b] py-3 text-base font-bold text-white shadow-sm"
-          >
-            <MessageSquare className="h-4.5 w-4.5" />
-            <span>立即諮詢 AI 退休生活規劃師</span>
-          </button>
-        </div>
+        </nav>
       )}
+
+      {/* Organic Gentle Wavy Bottom Edge flowing seamlessly over Hero / Page Top (non-blocking) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute left-0 right-0 top-full w-full overflow-hidden leading-none z-10"
+      >
+        <svg
+          viewBox="0 0 1440 28"
+          preserveAspectRatio="none"
+          className="block w-full h-4 sm:h-5 lg:h-[22px]"
+        >
+          <path
+            d="M0,0 L1440,0 L1440,10 C1220,26 1020,4 760,15 C500,26 240,6 0,16 Z"
+            fill={isOpen ? "#EFF7F7" : "#4F9D9D"}
+          />
+        </svg>
+      </div>
     </header>
   );
 }

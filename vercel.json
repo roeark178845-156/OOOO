@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|images/|robots\\.txt|sitemap\\.xml|manifest\\.json|google57664881974e9015\\.html).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

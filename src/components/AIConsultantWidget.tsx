@@ -109,32 +109,30 @@ export default function AIConsultantWidget({ isOpen, onClose, onOpen }: AIConsul
       {/* Floating Launcher Button */}
       {!isOpen && (
         <button
+          type="button"
           onClick={onOpen}
-          className="fixed bottom-6 right-6 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-[#D8A44C] to-amber-500 text-white shadow-2xl hover:shadow-orange-200 transition-all hover:scale-110 focus:outline-none select-none group"
+          className="fixed bottom-6 right-6 z-40 flex h-15 w-15 items-center justify-center rounded-full bg-[#347878] hover:bg-[#285F5F] text-white shadow-lg border-2 border-white transition-all hover:scale-105 focus:outline-none select-none group cursor-pointer"
         >
-          <MessageSquare className="h-7 w-7 group-hover:rotate-12 transition-transform" />
-          <span className="absolute -top-10 right-0 bg-[#D8A44C] border border-[#E6E2DA] text-[#FAF8F3] text-[11px] font-black rounded-lg px-2.5 py-1 whitespace-nowrap shadow-md scale-0 group-hover:scale-100 origin-bottom transition-all">
+          <MessageSquare className="h-6.5 w-6.5" />
+          <span className="absolute -top-10 right-0 bg-[#263F40] border border-[#CDE2E2] text-white text-[11px] font-bold rounded-lg px-2.5 py-1 whitespace-nowrap shadow-md scale-0 group-hover:scale-100 origin-bottom transition-all">
             💬 點我！AI 規劃師為您推薦生活
           </span>
-          {/* Animated pulsing circle */}
-          <span className="absolute inset-0 -z-10 rounded-full bg-amber-500/30 animate-ping" style={{ animationDuration: "2s" }}></span>
         </button>
       )}
 
       {/* Chat Window Dialog */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[92%] sm:w-[420px] h-[580px] bg-white rounded-3xl border border-[#E6E2DA] shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-bottom-6 duration-300">
-          
+        <div className="fixed bottom-6 right-6 z-50 w-[92%] sm:w-[420px] h-[580px] bg-white rounded-3xl border border-[#CDE2E2] shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-bottom-6 duration-300">
           {/* Chat Header */}
-          <div className="bg-gradient-to-r from-[#4E7C59] to-emerald-800 text-white p-4.5 flex items-center justify-between shadow-md">
+          <div className="bg-[#4F9D9D] text-white p-4.5 flex items-center justify-between shadow-xs">
             <div className="flex items-center space-x-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm text-white">
-                <Sparkles className="h-5.5 w-5.5 animate-pulse" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white">
+                <Sparkles className="h-5.5 w-5.5" />
               </div>
               <div>
                 <h3 className="text-lg font-black tracking-wide">樂活 AI 退休規劃師</h3>
-                <p className="text-[10px] text-white/70 font-semibold flex items-center space-x-1">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                <p className="text-[10px] text-white/90 font-semibold flex items-center space-x-1">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-white"></span>
                   <span>陪伴在線中・溫馨解答長輩疑惑</span>
                 </p>
               </div>
@@ -142,16 +140,18 @@ export default function AIConsultantWidget({ isOpen, onClose, onOpen }: AIConsul
 
             <div className="flex items-center space-x-1">
               <button
+                type="button"
                 onClick={handleClearHistory}
                 title="重新對話"
-                className="p-1.5 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-all"
+                className="p-1.5 rounded-lg hover:bg-white/15 text-white/90 hover:text-white transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-4.5 w-4.5" />
               </button>
-              
-              <button 
+
+              <button
+                type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-all"
+                className="p-1.5 rounded-lg hover:bg-white/15 text-white/90 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -159,17 +159,17 @@ export default function AIConsultantWidget({ isOpen, onClose, onOpen }: AIConsul
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 bg-[#FAF8F3]/50 space-y-4">
+          <div className="flex-1 overflow-y-auto p-4 bg-[#EFF7F7]/75 space-y-4">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl p-4 text-base font-bold leading-relaxed shadow-sm whitespace-pre-line border ${
+                  className={`max-w-[85%] rounded-2xl p-4 text-base font-bold leading-relaxed shadow-xs whitespace-pre-line border ${
                     msg.role === "user"
-                      ? "bg-[#4E7C59] border-[#4E7C59] text-white rounded-br-none"
-                      : "bg-white border-[#E6E2DA] text-gray-800 rounded-bl-none"
+                      ? "bg-[#347878] border-[#347878] text-white rounded-br-none"
+                      : "bg-white border-[#CDE2E2] text-[#263F40] rounded-bl-none"
                   }`}
                 >
                   {msg.text}
@@ -180,8 +180,8 @@ export default function AIConsultantWidget({ isOpen, onClose, onOpen }: AIConsul
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-white border border-[#E6E2DA] rounded-2xl rounded-bl-none p-4 shadow-sm flex items-center space-x-2.5 max-w-[85%] text-gray-500 font-bold text-sm">
-                  <Coffee className="h-5 w-5 text-[#D8A44C] animate-bounce" />
+                <div className="bg-white border border-[#CDE2E2] rounded-2xl rounded-bl-none p-4 shadow-xs flex items-center space-x-2.5 max-w-[85%] text-[#466162] font-bold text-sm">
+                  <Coffee className="h-5 w-5 text-[#347878]" />
                   <span>規劃師正在幫您倒杯熱茶、並整理推薦活動喔...</span>
                 </div>
               </div>
@@ -189,7 +189,7 @@ export default function AIConsultantWidget({ isOpen, onClose, onOpen }: AIConsul
 
             {/* Error Message */}
             {errorText && (
-              <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm font-bold text-rose-600 flex items-start space-x-2">
+              <div className="rounded-xl bg-[#EFF7F7] border border-[#4F9D9D] p-3 text-sm font-bold text-[#285F5F] flex items-start space-x-2">
                 <AlertTriangle className="h-4.5 w-4.5 shrink-0 mt-0.5" />
                 <span>{errorText}</span>
               </div>
@@ -199,15 +199,16 @@ export default function AIConsultantWidget({ isOpen, onClose, onOpen }: AIConsul
           </div>
 
           {/* Suggestions Tray (Before input) */}
-          <div className="px-4 py-2 border-t border-[#E6E2DA]/60 bg-[#FAF8F3]/80">
-            <p className="text-[10px] text-gray-400 font-bold mb-1.5">💡 長輩快速點選（免打字）：</p>
+          <div className="px-4 py-2 border-t border-[#CDE2E2] bg-[#EFF7F7]">
+            <p className="text-[10px] text-[#466162] font-bold mb-1.5">💡 長輩快速點選（免打字）：</p>
             <div className="flex flex-wrap gap-1.5">
               {presetSuggestions.map((sug, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => handleSendMessage(sug.text)}
                   disabled={isLoading}
-                  className="rounded-full bg-white border border-[#E6E2DA] px-3 py-1.5 text-xs font-bold text-gray-700 hover:border-[#4E7C59] hover:bg-[#4E7C59]/5 transition-all text-left"
+                  className="rounded-full bg-white border border-[#CDE2E2] px-3 py-1.5 text-xs font-bold text-[#263F40] hover:border-[#347878] hover:bg-[#EFF7F7] transition-colors text-left cursor-pointer"
                 >
                   {sug.label}
                 </button>
@@ -221,7 +222,7 @@ export default function AIConsultantWidget({ isOpen, onClose, onOpen }: AIConsul
               e.preventDefault();
               handleSendMessage(inputValue);
             }}
-            className="p-3 bg-white border-t border-[#E6E2DA] flex items-center space-x-2"
+            className="p-3 bg-white border-t border-[#CDE2E2] flex items-center space-x-2"
           >
             <input
               type="text"
@@ -229,17 +230,16 @@ export default function AIConsultantWidget({ isOpen, onClose, onOpen }: AIConsul
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="請輸入您想問的事情..."
               disabled={isLoading}
-              className="flex-1 bg-gray-50 rounded-xl px-4 py-3 text-base font-bold text-gray-800 placeholder-gray-400 border border-gray-200 focus:outline-none focus:border-[#4E7C59] focus:bg-white disabled:opacity-50"
+              className="flex-1 bg-[#EFF7F7]/70 rounded-xl px-4 py-3 text-base font-bold text-[#263F40] placeholder-[#466162]/60 border border-[#CDE2E2] focus:outline-none focus:border-[#347878] focus:bg-white disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={!inputValue.trim() || isLoading}
-              className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#4E7C59] hover:bg-[#3D6646] text-white shadow-md disabled:opacity-50 disabled:bg-gray-200 disabled:text-gray-400 transition-all focus:outline-none"
+              className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#347878] hover:bg-[#285F5F] text-white shadow-xs disabled:opacity-50 disabled:bg-gray-200 disabled:text-gray-400 transition-colors focus:outline-none cursor-pointer"
             >
               <Send className="h-5 w-5" />
             </button>
           </form>
-
         </div>
       )}
     </>

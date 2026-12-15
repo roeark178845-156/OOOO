@@ -1,21 +1,49 @@
 @import "tailwindcss";
 
+:root {
+  --brand-primary: #4F9D9D;
+  --brand-primary-light: #74B5B5;
+  --bg-primary: #FFFFFF;
+  --bg-soft: #EFF7F7;
+  --bg-hero-stage: #E4F1F1;
+  --text-dark: #263F40;
+  --text-body: #466162;
+  --btn-accent: #347878;
+  --btn-accent-hover: #285F5F;
+  --border-soft: #CDE2E2;
+  --font-noto-sans-tc: "Noto Sans TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme {
+  --font-sans: "Noto Sans TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Noto Sans TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "Noto Sans TC", "Source Han Sans TC", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: var(--font-noto-sans-tc);
+  }
+
   body {
-    font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: #FAF7F0;
-    color: #745846;
+    font-family: var(--font-noto-sans-tc);
+    background-color: var(--bg-primary);
+    color: var(--text-dark);
+    overflow-x: clip;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
   }
 }
 
-.font-wenkai {
-  font-family: "LXGW WenKai TC", "LXGW WenKai", "Kaiti TC", "STKaiti", "BiauKai", "DFKai-SB", "Noto Serif TC", serif;
-}
-
-.font-noto {
-  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
+.font-wenkai,
+.font-noto,
 .font-display {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-noto-sans-tc);
 }

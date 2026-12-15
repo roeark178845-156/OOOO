@@ -1,0 +1,345 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  Compass,
+  Calendar,
+  MapPin,
+  ArrowRight,
+  Check,
+  Plane,
+  Bus,
+  Info,
+} from "lucide-react";
+import PageHead from "../components/PageHead";
+import WaveDivider from "../components/WaveDivider";
+import { PAGE_SEO } from "../seoConfig";
+import {
+  BIG_FOUR_CATEGORIES,
+  GALLERY_IMAGES,
+  LATEST_EVENTS,
+  OUR_SERVICES,
+  TIMELINE_DATA,
+} from "../data";
+import { EventItem } from "../types";
+
+interface TravelPageProps {
+  onRegisterEvent: (event: EventItem) => void;
+  registeredEventIds: string[];
+  onOpenJoinModal: () => void;
+}
+
+export default function TravelPage({
+  onRegisterEvent,
+  registeredEventIds,
+  onOpenJoinModal,
+}: TravelPageProps) {
+  const [activeTab, setActiveTab] = useState<"all" | "domestic" | "international">("all");
+
+  const travelCategory = BIG_FOUR_CATEGORIES.find((c) => c.id === "travel");
+  const domesticService = OUR_SERVICES.find((s) => s.id === "serv-1");
+  const internationalService = OUR_SERVICES.find((s) => s.id === "serv-2");
+  const domesticTrips = LATEST_EVENTS.filter((e) => e.category === "travel");
+  const travelMemories = GALLERY_IMAGES.filter((g) => g.category === "travel");
+
+  return (
+    <>
+      <PageHead
+        title={PAGE_SEO["/travel"].title}
+        description={PAGE_SEO["/travel"].description}
+        canonical={PAGE_SEO["/travel"].canonical}
+      />
+
+      {/* Page Header */}
+      <section className="bg-[#FFFFFF] pt-14 pb-10">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm font-bold text-[#347878] font-noto tracking-wider">
+                走遍台灣・探索世界
+              </p>
+              <h1 className="text-4xl sm:text-5xl font-bold text-[#263F40] font-wenkai">
+                國內外旅遊
+              </h1>
+              <p className="text-lg sm:text-xl text-[#466162] leading-relaxed font-noto">
+                {travelCategory?.description}
+              </p>
+            </div>
+
+            {/* Category Filter Controls */}
+            <div className="flex flex-wrap items-center gap-2 bg-[#EFF7F7] p-1.5 rounded-2xl border border-[#CDE2E2] self-start">
+              <button
+                type="button"
+                onClick={() => setActiveTab("all")}
+                className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
+                  activeTab === "all"
+                    ? "bg-[#347878] text-white"
+                    : "text-[#263F40] hover:bg-white"
+                }`}
+              >
+                全部旅遊分類
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("domestic")}
+                className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
+                  activeTab === "domestic"
+                    ? "bg-[#347878] text-white"
+                    : "text-[#263F40] hover:bg-white"
+                }`}
+              >
+                國內旅遊
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("international")}
+                className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
+                  activeTab === "international"
+                    ? "bg-[#347878] text-white"
+                    : "text-[#263F40] hover:bg-white"
+                }`}
+              >
+                國外旅遊
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <WaveDivider variant="arc" fillColor="#EFF7F7" className="bg-[#FFFFFF]" />
+
+      {/* Domestic Travel Section */}
+      {(activeTab === "all" || activeTab === "domestic") && (
+        <section className="py-14 md:py-18 bg-[#EFF7F7]">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#CDE2E2] pb-5">
+              <div className="space-y-2">
+                <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#347878]">
+                  <Bus className="h-4.5 w-4.5" />
+                  <span>分類一</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#263F40] font-wenkai">
+                  國內旅遊
+                </h2>
+                <p className="text-base text-[#466162] max-w-2xl font-noto">
+                  {domesticService?.description}
+                </p>
+              </div>
+              <p className="text-xs font-semibold text-[#466162]">
+                本站各項旅遊活動與全台樂友旅行社（乙種旅行業）合作承辦
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {domesticTrips.map((trip) => {
+                const isRegistered = registeredEventIds.includes(trip.id);
+                return (
+                  <article
+                    key={trip.id}
+                    className="flex flex-col rounded-3xl bg-white border border-[#CDE2E2] overflow-hidden shadow-[0_6px_20px_-8px_rgba(74,59,64,0.08)] hover:shadow-[0_12px_28px_-10px_rgba(74,59,64,0.14)] hover:-translate-y-1 transition-all duration-200"
+                  >
+                    <div className="aspect-[16/10] w-full bg-[#EFF7F7] overflow-hidden">
+                      <img
+                        src={trip.image}
+                        alt={trip.title}
+                        className="w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/images/travel-001.jpg";
+                        }}
+                      />
+                    </div>
+
+                    <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between space-y-5">
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2 text-sm text-[#347878] font-semibold">
+                          <span>國內旅遊</span>
+                          <span aria-hidden="true">·</span>
+                          <span>剩餘 {trip.slots} / 限 {trip.maxSlots} 位</span>
+                        </div>
+
+                        <h3 className="text-2xl font-bold text-[#263F40] font-wenkai">
+                          {trip.title}
+                        </h3>
+
+                        <div className="space-y-1.5 text-sm text-[#466162] font-medium">
+                          <div className="flex items-center space-x-2">
+                            <Calendar className="h-4 w-4 text-[#347878] shrink-0" />
+                            <span>
+                              {trip.date}（{trip.time}）
+                            </span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <MapPin className="h-4 w-4 text-[#347878] shrink-0" />
+                            <span>{trip.location}</span>
+                          </div>
+                        </div>
+
+                        <p className="text-base text-[#466162] leading-relaxed font-noto">
+                          {trip.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-4 border-t border-[#CDE2E2] flex flex-wrap items-center gap-3">
+                        <Link
+                          to={`/travel/${trip.id}`}
+                          className="flex items-center space-x-1.5 rounded-xl border border-[#347878] text-[#263F40] hover:bg-[#EFF7F7] px-4 py-2.5 text-sm font-bold transition-colors"
+                        >
+                          <span>查看行程詳情</span>
+                          <ArrowRight className="h-4 w-4 text-[#347878]" />
+                        </Link>
+
+                        <button
+                          type="button"
+                          onClick={() => onRegisterEvent(trip)}
+                          className={`flex items-center space-x-1.5 rounded-xl px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer ${
+                            isRegistered
+                              ? "bg-[#EFF7F7] text-[#263F40] border border-[#CDE2E2] hover:bg-[#CDE2E2]"
+                              : "bg-[#347878] hover:bg-[#285F5F] text-white"
+                          }`}
+                        >
+                          {isRegistered && <Check className="h-4 w-4" />}
+                          <span>{isRegistered ? "已加入行程表（取消）" : "報名行程"}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* International Travel Section */}
+      {(activeTab === "all" || activeTab === "international") && (
+        <section className="py-14 md:py-18 bg-[#FFFFFF] border-t border-[#CDE2E2]">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
+            <div className="space-y-2 border-b border-[#CDE2E2] pb-5">
+              <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#347878]">
+                <Plane className="h-4.5 w-4.5" />
+                <span>分類二</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#263F40] font-wenkai">
+                國外旅遊
+              </h2>
+              <p className="text-base text-[#466162] max-w-2xl font-noto">
+                {internationalService?.description}
+              </p>
+            </div>
+
+            <div className="rounded-3xl bg-[#EFF7F7] border border-dashed border-[#4F9D9D] p-6 sm:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-5 rounded-2xl bg-white border border-[#CDE2E2] aspect-[4/3] flex flex-col items-center justify-center p-6 text-center space-y-3">
+                  <Compass className="h-10 w-10 text-[#347878]" />
+                  <p className="text-base font-bold text-[#263F40]">
+                    國外旅遊行程照片預留版位
+                  </p>
+                  <p className="text-sm text-[#466162]">
+                    將用於展示確認出發之海外行程實景圖片
+                  </p>
+                </div>
+
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#347878]">
+                    <Info className="h-4 w-4" />
+                    <span>未來國外行程展示版型</span>
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-[#263F40] font-wenkai">
+                    最新國外旅遊梯次整理籌備中
+                  </h3>
+
+                  <p className="text-base text-[#466162] leading-relaxed font-noto">
+                    待確認實際海外旅遊行程後，本區塊將依序展示「行程名稱」、「行程照片」、「出發日期」、「行程介紹」與「獨立詳情頁面／報名資訊」，目前尚未提供具體梯次，不作預先虛構上架。
+                  </p>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-semibold text-[#466162]">
+                    <div className="rounded-xl bg-white border border-[#CDE2E2] p-3">
+                      行程名稱（預留）
+                    </div>
+                    <div className="rounded-xl bg-white border border-[#CDE2E2] p-3">
+                      行程日期（預留）
+                    </div>
+                    <div className="rounded-xl bg-white border border-[#CDE2E2] p-3">
+                      集合地點（預留）
+                    </div>
+                    <div className="rounded-xl bg-white border border-[#CDE2E2] p-3">
+                      報名詳情（預留）
+                    </div>
+                  </div>
+
+                  <div>
+                    <button
+                      type="button"
+                      onClick={onOpenJoinModal}
+                      className="rounded-xl bg-[#347878] hover:bg-[#285F5F] text-white px-6 py-3 text-sm font-bold transition-colors cursor-pointer"
+                    >
+                      預約接收最新旅遊通知
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Existing Travel Memories & Notes */}
+      <section className="py-14 md:py-18 bg-[#EFF7F7]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
+          <div className="space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#263F40] font-wenkai">
+              既有旅遊紀錄與足跡
+            </h2>
+            <p className="text-base text-[#466162] font-noto">
+              保留網站既有公開之旅遊活動紀錄與照片。
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {travelMemories.map((mem) => (
+              <div
+                key={mem.id}
+                className="rounded-3xl bg-white border border-[#CDE2E2] overflow-hidden shadow-xs"
+              >
+                <div className="aspect-[16/10] bg-[#EFF7F7] overflow-hidden">
+                  <img
+                    src={mem.image}
+                    alt={mem.title}
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="p-6 space-y-2">
+                  <span className="text-xs font-bold text-[#347878]">{mem.date}</span>
+                  <h3 className="text-xl font-bold text-[#263F40]">{mem.title}</h3>
+                  <p className="text-base text-[#466162] leading-relaxed">{mem.description}</p>
+                </div>
+              </div>
+            ))}
+
+            <div className="rounded-3xl bg-white border border-[#CDE2E2] overflow-hidden flex flex-col shadow-xs">
+              <div className="aspect-[16/10] bg-[#EFF7F7] overflow-hidden">
+                <img
+                  src={TIMELINE_DATA[1].image}
+                  alt={TIMELINE_DATA[1].title}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="p-6 space-y-2">
+                <span className="text-xs font-bold text-[#347878]">
+                  {TIMELINE_DATA[1].year} 年度足跡
+                </span>
+                <p className="text-base text-[#466162] leading-relaxed whitespace-pre-line">
+                  {TIMELINE_DATA[1].details[0]}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -72,7 +72,7 @@ export default function ImageSlider() {
   return (
     <section className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div 
-        className="relative w-full h-[320px] md:h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-[#E6E2DA] bg-[#111] group select-none"
+        className="relative w-full h-[320px] md:h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border border-[#CDE2E2] bg-[#1B2D2E] group select-none"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={handleTouchStart}
@@ -100,15 +100,14 @@ export default function ImageSlider() {
               referrerPolicy="no-referrer"
             />
 
-            {/* Gradient Overlay for Text Legibility (~40% bottom height) */}
-            <div className="absolute inset-x-0 bottom-0 h-[60%] md:h-[50%] bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
+            {/* Gradient Overlay for Text Legibility */}
+            <div className="absolute inset-x-0 bottom-0 h-[60%] md:h-[50%] bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none" />
 
             {/* Overlay Text Block */}
             <div 
               className="absolute bottom-6 left-6 md:left-[80px] right-20 md:right-32 z-10 pointer-events-none flex flex-col justify-end"
               style={{ textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)" }}
             >
-              {/* Fade Up Title */}
               <motion.h3
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -118,7 +117,6 @@ export default function ImageSlider() {
                 {currentSlide.title}
               </motion.h3>
 
-              {/* Fade Up Description (delayed 0.4s) */}
               <motion.p
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -133,27 +131,30 @@ export default function ImageSlider() {
 
         {/* Previous Button */}
         <button
+          type="button"
           onClick={handlePrev}
           aria-label="Previous Slide"
-          className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-full bg-white/75 hover:bg-white text-gray-800 shadow-lg backdrop-blur-xs transition-all transform hover:scale-110 active:scale-95 cursor-pointer"
+          className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-full bg-white/90 hover:bg-[#347878] text-[#263F40] hover:text-white shadow-md transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-6 w-6 md:h-7 md:w-7" />
         </button>
 
         {/* Next Button */}
         <button
+          type="button"
           onClick={handleNext}
           aria-label="Next Slide"
-          className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-full bg-white/75 hover:bg-white text-gray-800 shadow-lg backdrop-blur-xs transition-all transform hover:scale-110 active:scale-95 cursor-pointer"
+          className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-full bg-white/90 hover:bg-[#347878] text-[#263F40] hover:text-white shadow-md transition-colors cursor-pointer"
         >
           <ChevronRight className="h-6 w-6 md:h-7 md:w-7" />
         </button>
 
         {/* Indicator Dots */}
-        <div className="absolute bottom-4 right-4 md:bottom-6 md:right-8 z-20 flex items-center space-x-2 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full">
+        <div className="absolute bottom-4 right-4 md:bottom-6 md:right-8 z-20 flex items-center space-x-2 bg-black/45 px-3 py-1.5 rounded-full">
           {slides.map((_, idx) => (
             <button
               key={idx}
+              type="button"
               onClick={() => setCurrentIndex(idx)}
               aria-label={`Go to slide ${idx + 1}`}
               className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${

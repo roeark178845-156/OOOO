@@ -26,62 +26,46 @@ export default function AboutUs() {
       title: "找到健康",
       desc: "規律參與動靜皆宜的運動與養生課程，維持身心靈的最佳狀態。",
       icon: ShieldCheck,
-      color: "bg-green-100 text-green-700"
     },
     {
       title: "收穫快樂",
       desc: "在山海大自然中深呼吸，在手作與音符中探索全新自我樂趣。",
       icon: Smile,
-      color: "bg-orange-100 text-orange-700"
     },
     {
       title: "擁抱歸屬",
       desc: "走進有溫度的社群，認識熱情、陪伴彼此、共創回憶的長遠夥伴。",
       icon: HeartHandshake,
-      color: "bg-blue-100 text-blue-700"
     }
   ];
 
   return (
-    <section id="about" className="py-16 md:py-24 bg-white border-y border-[#FAF8F3]">
+    <section id="about" className="py-14 md:py-20 bg-[#EFF7F7]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center space-y-6">
-          
           <div className="flex justify-center">
-            <span className="rounded-full bg-[#FAF8F3] px-4 py-1.5 text-base font-bold text-[#4E7C59] border border-[#E6E2DA]">
-              🌺 探索我們的初心
+            <span className="rounded-full bg-white px-4 py-1.5 text-base font-bold text-[#347878] border border-[#CDE2E2]">
+              🌿 探索我們的初心
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#263F40] tracking-tight font-wenkai">
             {COMPANY_ABOUT.title}
           </h2>
-          
-          <p className="text-2xl font-bold text-[#D8A44C] tracking-wide">
+
+          <p className="text-2xl font-bold text-[#347878] tracking-wide font-wenkai">
             {COMPANY_ABOUT.subtitle}
           </p>
 
-          {/* Warm story letter block - Modernized with Premium Accent and Inner Border Frame */}
-          <motion.div 
-            className="mt-10 rounded-3xl bg-gradient-to-br from-[#FAF8F3] to-[#F3EDE3] p-8 md:p-12 border border-[#E6E2DA] shadow-[0_20px_50px_rgba(78,124,89,0.06)] relative overflow-hidden group hover:shadow-[0_24px_60px_rgba(78,124,89,0.12)] transition-all duration-500"
-            whileHover={{ y: -4 }}
-          >
-            {/* Elegant Modern Design Elements */}
-            {/* 1. Subtle gold/emerald gradient glow on top border */}
-            <div className="absolute top-0 inset-x-0 h-[4px] bg-gradient-to-r from-[#4E7C59] via-[#D8A44C] to-[#4E7C59]" />
+          {/* Warm story letter block */}
+          <div className="mt-10 rounded-3xl bg-white p-8 md:p-12 border border-[#CDE2E2] shadow-[0_12px_34px_-14px_rgba(38,63,64,0.10)] relative overflow-hidden">
+            <div className="absolute top-0 inset-x-0 h-[4px] bg-[#4F9D9D]" />
+            <div className="absolute inset-3 rounded-[20px] border border-dashed border-[#4F9D9D]/45 pointer-events-none" />
 
-            {/* 2. Delicate dashed inner frame for high-end plaque look */}
-            <div className="absolute inset-3 rounded-[20px] border border-dashed border-[#4E7C59]/15 pointer-events-none group-hover:border-[#4E7C59]/30 transition-colors duration-500" />
+            <div className="absolute top-5 left-6 text-7xl text-[#4F9D9D]/35 font-serif select-none pointer-events-none">“</div>
+            <div className="absolute bottom-1 right-6 text-7xl text-[#4F9D9D]/35 font-serif select-none pointer-events-none">”</div>
 
-            {/* 3. Soft organic decorative light green backdrop ring */}
-            <div className="absolute top-0 right-0 h-32 w-32 translate-x-8 -translate-y-8 rounded-full bg-[#4E7C59]/8 blur-xl group-hover:scale-110 transition-transform duration-700 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 h-32 w-32 -translate-x-8 translate-y-8 rounded-full bg-[#D8A44C]/8 blur-xl group-hover:scale-110 transition-transform duration-700 pointer-events-none" />
-
-            {/* Decorative Quote Marks to focus eyes and look editorial */}
-            <div className="absolute top-5 left-6 text-7xl text-[#4E7C59]/10 font-serif select-none pointer-events-none">“</div>
-            <div className="absolute bottom-1 right-6 text-7xl text-[#4E7C59]/10 font-serif select-none pointer-events-none">”</div>
-
-            <div className="relative z-10 space-y-6 text-lg sm:text-xl text-gray-700 font-medium leading-relaxed px-2">
+            <div className="relative z-10 space-y-6 text-lg sm:text-xl text-[#466162] font-medium leading-relaxed px-2">
               {COMPANY_ABOUT.paragraph.map((p, idx) => (
                 <p key={idx} className="tracking-wide">
                   {p}
@@ -89,15 +73,15 @@ export default function AboutUs() {
               ))}
             </div>
 
-            <div className="relative z-10 mt-8 flex justify-center items-center space-x-2 text-[#4E7C59]">
-              <Milestone className="h-5 w-5 animate-pulse text-[#4E7C59]" />
-              <span className="text-sm font-bold tracking-widest text-[#4E7C59] uppercase">樂活大家庭・一路溫馨相伴</span>
+            <div className="relative z-10 mt-8 flex justify-center items-center space-x-2 text-[#347878]">
+              <Milestone className="h-5 w-5 text-[#347878]" />
+              <span className="text-sm font-bold tracking-widest text-[#263F40] uppercase">樂活大家庭・一路溫馨相伴</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Guiding sentence below concept card */}
           <div className="mt-12 text-center">
-            <p className="text-lg sm:text-xl font-bold text-[#2d6a4f] tracking-wide">
+            <p className="text-lg sm:text-xl font-bold text-[#263F40] tracking-wide">
               用陪伴與專業，讓每一段樂齡生活更加精彩。
             </p>
           </div>
@@ -105,12 +89,10 @@ export default function AboutUs() {
           {/* Team Member Cards Grid */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-left items-stretch">
             {/* Card 1: 陳柏霖 */}
-            <motion.div
-              className="rounded-[24px] bg-[#FAF8F3] border border-[#E6E2DA] shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col h-full"
-            >
+            <div className="rounded-[24px] bg-white border border-[#CDE2E2] shadow-[0_8px_24px_-10px_rgba(38,63,64,0.08)] hover:shadow-[0_14px_32px_-12px_rgba(38,63,64,0.14)] transition-all duration-300 overflow-hidden flex flex-col h-full">
               {/* Photo Area 4:5 Aspect Ratio */}
               <div
-                className="aspect-[4/5] w-full relative overflow-hidden bg-stone-200"
+                className="aspect-[4/5] w-full relative overflow-hidden bg-[#EFF7F7]"
                 onMouseEnter={() => setIsChenHovered(true)}
                 onMouseLeave={() => setIsChenHovered(false)}
               >
@@ -126,19 +108,20 @@ export default function AboutUs() {
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 </AnimatePresence>
-                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FAF8F3] to-transparent pointer-events-none z-10" />
+                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white to-transparent pointer-events-none z-10" />
 
                 {/* Dot Indicators */}
                 <div className="absolute bottom-3 inset-x-0 flex justify-center items-center gap-2 z-20 pointer-events-auto">
                   {chenImages.map((_, idx) => (
                     <button
                       key={idx}
+                      type="button"
                       onClick={() => setChenSlideIndex(idx)}
                       aria-label={`切換至第 ${idx + 1} 張照片`}
-                      className={`w-2.5 h-2.5 rounded-full transition-all duration-300 focus:outline-none ${
+                      className={`w-2.5 h-2.5 rounded-full transition-all duration-300 focus:outline-none cursor-pointer ${
                         idx === chenSlideIndex
-                          ? "bg-[#2d6a4f] scale-110"
-                          : "bg-stone-300 hover:bg-stone-400"
+                          ? "bg-[#347878] scale-110"
+                          : "bg-[#4F9D9D]/55 hover:bg-[#347878]/80"
                       }`}
                     />
                   ))}
@@ -148,29 +131,30 @@ export default function AboutUs() {
               {/* Card Body */}
               <div className="p-6 sm:p-8 flex flex-col flex-grow text-left">
                 <div className="mb-3">
-                  <h3 className="text-[22px] sm:text-[26px] font-bold text-[#2d6a4f] leading-snug">
+                  <h3 className="text-[22px] sm:text-[26px] font-bold text-[#263F40] leading-snug font-wenkai">
                     陳柏霖
                   </h3>
-                  <p className="text-[#D8A44C] font-semibold text-base mt-1">
+                  <p className="text-[#347878] font-semibold text-base mt-1">
                     創辦人 / 樂齡生活推手
                   </p>
                 </div>
 
-                <p className="text-stone-700 leading-[1.8] text-base font-normal">
+                <p className="text-[#466162] leading-[1.8] text-base font-normal">
                   自 2024 年投入樂齡課程與旅遊活動推廣，秉持「學習沒有年齡限制，陪伴讓人生更加精彩」的理念，致力整合學習、健康、休閒、旅行與公益資源，陪伴每一位長者持續成長、拓展視野，享受充實而有意義的樂齡人生。
                 </p>
 
                 {/* Expand Toggle Button */}
                 <div className="mt-4 pt-2">
                   <button
+                    type="button"
                     onClick={() => setIsChenExpanded(!isChenExpanded)}
-                    className="inline-flex items-center gap-1.5 text-[#2d6a4f] hover:text-[#1b4332] font-bold text-base transition-colors focus:outline-none"
+                    className="inline-flex items-center gap-1.5 text-[#347878] hover:text-[#285F5F] font-bold text-base transition-colors focus:outline-none cursor-pointer"
                   >
                     <span>{isChenExpanded ? "收起完整介紹" : "閱讀完整介紹"}</span>
                     {isChenExpanded ? (
-                      <ChevronUp className="w-5 h-5 text-[#2d6a4f]" />
+                      <ChevronUp className="w-5 h-5 text-[#347878]" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-[#2d6a4f]" />
+                      <ChevronDown className="w-5 h-5 text-[#347878]" />
                     )}
                   </button>
                 </div>
@@ -183,7 +167,7 @@ export default function AboutUs() {
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.35, ease: "easeInOut" }}
-                      className="overflow-hidden mt-4 pt-4 border-t border-[#E6E2DA] text-stone-700 leading-[1.8] text-base space-y-4 text-left"
+                      className="overflow-hidden mt-4 pt-4 border-t border-[#CDE2E2] text-[#466162] leading-[1.8] text-base space-y-4 text-left"
                     >
                       <p>
                         自 2024 年投入樂齡課程與旅遊活動推廣以來，陳柏霖始終秉持著「學習沒有年齡限制，陪伴讓人生更加精彩」的理念，致力於打造結合學習、健康、休閒與旅行的樂齡生活平台，希望陪伴每一位長者在人生不同階段持續成長、保持健康、拓展視野，享受充實且有意義的第二人生。
@@ -201,40 +185,38 @@ export default function AboutUs() {
                   )}
                 </AnimatePresence>
               </div>
-            </motion.div>
+            </div>
 
             {/* Card 2: 孫潔馨 */}
-            <motion.div
-              className="rounded-[24px] bg-[#FAF8F3] border border-[#E6E2DA] shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col h-full"
-            >
+            <div className="rounded-[24px] bg-white border border-[#CDE2E2] shadow-[0_8px_24px_-10px_rgba(38,63,64,0.08)] hover:shadow-[0_14px_32px_-12px_rgba(38,63,64,0.14)] transition-all duration-300 overflow-hidden flex flex-col h-full">
               {/* Photo Area 4:5 Aspect Ratio */}
-              <div className="aspect-[4/5] w-full relative overflow-hidden bg-stone-200">
+              <div className="aspect-[4/5] w-full relative overflow-hidden bg-[#EFF7F7]">
                 <img
                   src="/images/sun.jpg"
                   alt="孫潔馨"
                   className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FAF8F3] to-transparent pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white to-transparent pointer-events-none" />
               </div>
 
               {/* Card Body */}
               <div className="p-6 sm:p-8 flex flex-col flex-grow text-left">
                 <div className="mb-3">
-                  <h3 className="text-[22px] sm:text-[26px] font-bold text-[#2d6a4f] leading-snug">
+                  <h3 className="text-[22px] sm:text-[26px] font-bold text-[#263F40] leading-snug font-wenkai">
                     孫潔馨
                   </h3>
-                  <p className="text-[#D8A44C] font-semibold text-base mt-1">
+                  <p className="text-[#347878] font-semibold text-base mt-1">
                     樂齡課程與旅遊企劃
                   </p>
                 </div>
 
-                <div className="text-stone-700 leading-[1.8] text-base font-normal space-y-3">
+                <div className="text-[#466162] leading-[1.8] text-base font-normal space-y-3">
                   <p>大家好，我是潔馨，很高興有機會陪伴大家一起學習、一起旅行！</p>
                   <p>我負責規劃樂齡課程與旅遊活動，希望讓每一位朋友都能在輕鬆愉快的氛圍中學習新知、探索美景、認識新朋友，讓生活更加精彩、有趣。</p>
                   <p>期待在樂活學堂與大家相見，一起把每一天都過得充實又快樂，創造屬於我們的美好回憶！🌸</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
@@ -242,38 +224,26 @@ export default function AboutUs() {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
           {coreValues.map((val, idx) => {
             const Icon = val.icon;
-            const iconDuration = `${2.0 + idx * 0.3}s`;
-            const iconDelay = `${idx * 0.2}s`;
-            const titleDuration = `${2.0 + idx * 0.3}s`;
-            const titleDelay = `${idx * 0.2 + 0.1}s`;
-
             return (
-              <div 
+              <div
                 key={idx}
-                className="flex flex-col items-center text-center p-8 rounded-2xl border border-[#E6E2DA] bg-[#FAF8F3]/50 hover:bg-white hover:shadow-lg hover:border-transparent transition-all duration-300"
+                className="flex flex-col items-center text-center p-8 rounded-3xl border border-[#CDE2E2] bg-white shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:-translate-y-1 transition-all duration-200"
               >
-                <div 
-                  className={`flex h-16 w-16 items-center justify-center rounded-full ${val.color} shadow-inner animate-bounce`}
-                  style={{ animationDuration: iconDuration, animationDelay: iconDelay }}
-                >
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EFF7F7] text-[#347878] border border-[#CDE2E2]">
                   <Icon className="h-8 w-8" />
                 </div>
-                
-                <h3 
-                  className="mt-5 text-2xl font-bold text-gray-800 animate-bounce"
-                  style={{ animationDuration: titleDuration, animationDelay: titleDelay }}
-                >
+
+                <h3 className="mt-5 text-2xl font-bold text-[#263F40] font-wenkai">
                   {val.title}
                 </h3>
-                
-                <p className="mt-3 text-base text-gray-600 font-medium leading-relaxed">
+
+                <p className="mt-3 text-base text-[#466162] font-medium leading-relaxed">
                   {val.desc}
                 </p>
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );
