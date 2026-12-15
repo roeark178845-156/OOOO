@@ -45,16 +45,16 @@ export default function CharityPage({
       />
 
       {/* Page Header */}
-      <section className="relative overflow-hidden bg-[#FFFCF7] pt-14 pb-10">
+      <section className="relative overflow-hidden bg-[#FFFFFF] pt-14 pb-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF1D9]/70"
+          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF9ED]"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center space-x-2">
-              <span className="h-1.5 w-6 rounded-full bg-[#EFA58B]" />
-              <p className="text-sm font-bold text-[#C25E41] font-noto tracking-wider">
+              <span className="h-1.5 w-6 rounded-full bg-[#E65B50]" />
+              <p className="text-sm font-bold text-[#C94137] font-noto tracking-wider">
                 傳遞溫暖・關懷社會
               </p>
             </div>
@@ -68,18 +68,18 @@ export default function CharityPage({
         </div>
       </section>
 
-      <WaveDivider variant="asymmetric" fillColor="#FFF8EC" className="bg-[#FFFCF7]" />
+      <WaveDivider variant="asymmetric" fillColor="#FFF9ED" className="bg-[#FFFFFF]" />
 
       {/* 1. Charity Philosophy */}
-      <section className="py-12 md:py-16 bg-[#FFF8EC]">
+      <section className="py-12 md:py-16 bg-[#FFF9ED]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center space-x-2 text-base font-bold text-[#286B6B]">
-                <Heart className="h-5 w-5 text-[#C25E41]" />
+                <Heart className="h-5 w-5 text-[#E65B50]" />
                 <h2>公益理念</h2>
               </div>
-              <p className="text-lg text-[#3D5859] leading-relaxed font-noto">
+              <p className="text-lg text-[#263F40] leading-relaxed font-noto font-medium">
                 {charityService?.description}
               </p>
               <p className="text-base text-[#3D5859] leading-relaxed font-noto whitespace-pre-line">
@@ -87,8 +87,9 @@ export default function CharityPage({
               </p>
             </div>
 
-            <div className="lg:col-span-5 rounded-3xl bg-white border border-[#F7D9BA] p-6 space-y-3 shadow-xs">
-              <h3 className="text-lg font-bold text-[#286B6B] font-noto">
+            <div className="lg:col-span-5 relative overflow-hidden rounded-3xl bg-[#FFFFFF] border border-[#E65B50]/30 p-6 space-y-3 shadow-xs">
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-[#E65B50]" />
+              <h3 className="text-lg font-bold text-[#286B6B] font-noto pt-1">
                 公益關懷面向
               </h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold text-[#263F40]">
@@ -97,8 +98,8 @@ export default function CharityPage({
                     key={idx}
                     className={`rounded-xl border px-4 py-3 ${
                       idx % 2 === 0
-                        ? "bg-[#FFF1D9]/65 border-[#F7D9BA]"
-                        : "bg-[#EFF7F7] border-[#CDE2E2]"
+                        ? "bg-[#FFF9ED] border-[#E65B50]/35"
+                        : "bg-[#F7F8F5] border-[#4F9D9D]/35"
                     }`}
                   >
                     {item}
@@ -126,11 +127,11 @@ export default function CharityPage({
       </section>
 
       {/* 3. Completed Charity Records */}
-      <section className="py-14 md:py-18 bg-[#EFF7F7]">
+      <section className="py-14 md:py-18 bg-[#F7F8F5]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
-          <div className="space-y-2 border-b border-[#CDE2E2] pb-5">
-            <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#286B6B]">
-              <CheckCircle2 className="h-4.5 w-4.5 text-[#4F9D9D]" />
+          <div className="space-y-2 border-b border-[#4F9D9D]/25 pb-5">
+            <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#4E8A28]">
+              <CheckCircle2 className="h-4.5 w-4.5 text-[#70B642]" />
               <span>已執行完成</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
@@ -142,12 +143,17 @@ export default function CharityPage({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {completedCharityRecords.map((record) => (
+            {completedCharityRecords.map((record, idx) => (
               <article
                 key={record.id}
-                className="rounded-3xl bg-white border border-[#CDE2E2] overflow-hidden flex flex-col shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:-translate-y-1 transition-transform"
+                className="relative rounded-3xl bg-[#FFFFFF] border border-[#CFE4E4] overflow-hidden flex flex-col shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:-translate-y-1 transition-transform"
               >
-                <div className="aspect-[4/3] bg-[#FFF8EC] overflow-hidden">
+                <div
+                  className={`h-1.5 w-full ${
+                    idx % 2 === 0 ? "bg-[#E65B50]" : "bg-[#4F9D9D]"
+                  }`}
+                />
+                <div className="aspect-[4/3] bg-[#FFF9ED] overflow-hidden">
                   <img
                     src={record.image}
                     alt={record.title}
@@ -156,10 +162,14 @@ export default function CharityPage({
                   />
                 </div>
                 <div className="p-6 space-y-2 flex-1">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#C25E41]">
-                    <span>已完成活動</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{record.date}</span>
+                  <div className="flex items-center gap-2 text-xs font-bold">
+                    <span className="rounded-md bg-[#70B642] px-2 py-0.5 text-white">
+                      已完成活動
+                    </span>
+                    <span aria-hidden="true" className="text-[#4F9D9D]">
+                      ·
+                    </span>
+                    <span className="text-[#C94137]">{record.date}</span>
                   </div>
                   <h3 className="text-xl font-bold text-[#263F40] font-wenkai">
                     {record.title}
@@ -172,8 +182,9 @@ export default function CharityPage({
             ))}
           </div>
 
-          <div className="rounded-3xl bg-[#FFFCF7] border border-[#F7D9BA] p-6 sm:p-8 space-y-3">
-            <h3 className="text-xl font-bold text-[#286B6B] font-noto">
+          <div className="relative overflow-hidden rounded-3xl bg-[#FFF9ED] border border-[#E65B50]/30 p-6 sm:p-8 space-y-3">
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-[#E65B50]" />
+            <h3 className="text-xl font-bold text-[#286B6B] font-noto pt-1">
               既有公益行動成果整理
             </h3>
             <ul className="space-y-2 text-base text-[#3D5859] font-noto">
@@ -186,11 +197,11 @@ export default function CharityPage({
       </section>
 
       {/* 4. Planned / Recruiting Charity Projects */}
-      <section className="py-14 md:py-18 bg-[#FFFCF7]">
+      <section className="py-14 md:py-18 bg-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
-          <div className="space-y-2 border-b border-[#F7D9BA] pb-5">
-            <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C25E41]">
-              <Clock className="h-4.5 w-4.5" />
+          <div className="space-y-2 border-b border-[#E65B50]/25 pb-5">
+            <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C94137]">
+              <Clock className="h-4.5 w-4.5 text-[#E65B50]" />
               <span>招募與未來規劃中</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
@@ -207,9 +218,10 @@ export default function CharityPage({
               return (
                 <article
                   key={evt.id}
-                  className="rounded-3xl bg-white border border-[#CDE2E2] overflow-hidden shadow-xs flex flex-col"
+                  className="relative rounded-3xl bg-[#FFFFFF] border border-[#E65B50]/35 overflow-hidden shadow-xs flex flex-col"
                 >
-                  <div className="aspect-[16/10] bg-[#FFF8EC] overflow-hidden">
+                  <div className="h-1.5 w-full bg-[#E65B50]" />
+                  <div className="aspect-[16/10] bg-[#FFF9ED] overflow-hidden">
                     <img
                       src={evt.image}
                       alt={evt.title}
@@ -219,10 +231,16 @@ export default function CharityPage({
                   </div>
                   <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4 bg-white">
                     <div className="space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#C25E41]">
-                        <span>開放志工報名中</span>
-                        <span aria-hidden="true">·</span>
-                        <span>剩餘 {evt.slots} / 限 {evt.maxSlots} 位</span>
+                      <div className="flex items-center gap-2 text-xs font-bold">
+                        <span className="rounded-md bg-[#E65B50] px-2 py-0.5 text-white">
+                          開放志工報名中
+                        </span>
+                        <span aria-hidden="true" className="text-[#4F9D9D]">
+                          ·
+                        </span>
+                        <span className="text-[#D45F10]">
+                          剩餘 {evt.slots} / 限 {evt.maxSlots} 位
+                        </span>
                       </div>
 
                       <h3 className="text-2xl font-bold text-[#263F40] font-wenkai">
@@ -231,13 +249,13 @@ export default function CharityPage({
 
                       <div className="space-y-1 text-sm text-[#3D5859] font-medium">
                         <div className="flex items-center space-x-2">
-                          <Calendar className="h-4 w-4 text-[#286B6B]" />
+                          <Calendar className="h-4 w-4 text-[#4F9D9D]" />
                           <span>
                             {evt.date}（{evt.time}）
                           </span>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <MapPin className="h-4 w-4 text-[#EFA58B]" />
+                          <MapPin className="h-4 w-4 text-[#E65B50]" />
                           <span>{evt.location}</span>
                         </div>
                       </div>
@@ -247,17 +265,17 @@ export default function CharityPage({
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-[#F7D9BA]">
+                    <div className="pt-4 border-t border-[#F7F8F5]">
                       <button
                         type="button"
                         onClick={() => onRegisterEvent(evt)}
                         className={`inline-flex items-center space-x-2 rounded-xl px-6 py-3 text-sm font-bold transition-colors cursor-pointer ${
                           isRegistered
-                            ? "bg-[#EFF7F7] text-[#263F40] border border-[#CDE2E2] hover:bg-[#CDE2E2]"
+                            ? "bg-[#F7F8F5] text-[#263F40] border border-[#4F9D9D] hover:bg-[#EDF4F4]"
                             : "bg-[#286B6B] hover:bg-[#1E5555] text-white"
                         }`}
                       >
-                        {isRegistered && <Check className="h-4 w-4" />}
+                        {isRegistered && <Check className="h-4 w-4 text-[#70B642]" />}
                         <span>{isRegistered ? "已加入行程表（取消）" : "報名參與志工服務"}</span>
                       </button>
                     </div>
@@ -267,10 +285,10 @@ export default function CharityPage({
             })}
 
             {/* Future Charity Expansion Placeholder */}
-            <div className="rounded-3xl bg-[#FFF8EC] border border-dashed border-[#EFA58B] p-6 sm:p-8 flex flex-col justify-center">
+            <div className="rounded-3xl bg-[#FFF9ED] border-2 border-dashed border-[#F5C400] p-6 sm:p-8 flex flex-col justify-center">
               <div className="space-y-3">
-                <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C25E41]">
-                  <Info className="h-4 w-4" />
+                <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C94137]">
+                  <Info className="h-4 w-4 text-[#E65B50]" />
                   <span>未來公益計畫擴充版位</span>
                 </div>
                 <h3 className="text-2xl font-bold text-[#286B6B] font-wenkai">

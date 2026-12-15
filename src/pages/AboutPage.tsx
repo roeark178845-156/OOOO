@@ -18,16 +18,16 @@ export default function AboutPage() {
       />
 
       {/* Page Title Hero */}
-      <section className="relative overflow-hidden bg-[#FFFCF7] pt-14 pb-10">
+      <section className="relative overflow-hidden bg-[#FFFFFF] pt-14 pb-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF1D9]/70"
+          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF9ED]"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center space-x-2">
-              <span className="h-1.5 w-6 rounded-full bg-[#EFA58B]" />
-              <p className="text-sm font-bold text-[#C25E41] font-noto tracking-wider">
+              <span className="h-1.5 w-6 rounded-full bg-[#F47721]" />
+              <p className="text-sm font-bold text-[#D45F10] font-noto tracking-wider">
                 玩美人生團隊・樂活大家庭
               </p>
             </div>
@@ -41,7 +41,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <WaveDivider variant="gentle" fillColor="#FFF8EC" className="bg-[#FFFCF7]" />
+      <WaveDivider variant="gentle" fillColor="#FFF9ED" className="bg-[#FFFFFF]" />
 
       {/* 1. Team Intro, Core Values, and Team Members (陳柏霖、孫潔馨) */}
       <AboutUs />
@@ -57,16 +57,16 @@ export default function AboutPage() {
       <GallerySmiles />
 
       {/* 5. Media Reports (Expandable Placeholder Layout) */}
-      <section className="py-14 md:py-18 bg-[#FFFFFF] border-t border-[#F7D9BA]">
+      <section className="py-14 md:py-18 bg-[#FFFFFF] border-t border-[#CFE4E4]">
         <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8 space-y-6">
           <div className="flex items-center space-x-2.5 text-[#286B6B]">
-            <Newspaper className="h-6 w-6 text-[#EFA58B]" />
+            <Newspaper className="h-6 w-6 text-[#F47721]" />
             <h2 className="text-2xl sm:text-3xl font-black font-wenkai">
               媒體報導
             </h2>
           </div>
 
-          <div className="rounded-3xl bg-[#FFFCF7] border border-dashed border-[#EFA58B] p-6 sm:p-8 space-y-3">
+          <div className="rounded-3xl bg-[#FFF9ED] border-2 border-dashed border-[#F5C400] p-6 sm:p-8 space-y-3">
             <p className="text-lg font-bold text-[#286B6B]">
               媒體報導與公開專訪資料整理收錄中
             </p>

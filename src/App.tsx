@@ -41,7 +41,7 @@ function NotFoundPage() {
         description="您造訪的網址不存在，歡迎返回玩美人生團隊首頁瀏覽各項服務。"
         canonical={`${SITE_BASE_URL}/`}
       />
-      <section className="py-24 bg-[#FFFCF7]">
+      <section className="py-24 bg-[#FFF9ED]">
         <div className="mx-auto max-w-xl px-5 text-center space-y-6">
           <h1 className="text-3xl sm:text-4xl font-bold text-[#286B6B] font-wenkai">
             找不到此頁面
@@ -141,7 +141,7 @@ function AppShell() {
             <button
               type="button"
               onClick={() => setIsScheduleOpen(true)}
-              className="flex items-center space-x-2 rounded-full bg-[#286B6B] hover:bg-[#1E5555] text-white px-5 py-3.5 shadow-lg border-2 border-white transition-all hover:scale-105 cursor-pointer"
+              className="flex items-center space-x-2 rounded-full bg-[#F47721] hover:bg-[#D45F10] text-white px-5 py-3.5 shadow-lg border-2 border-white transition-all hover:scale-105 cursor-pointer"
             >
               <Ticket className="h-5 w-5" />
               <span className="text-base font-black">
@@ -149,10 +149,10 @@ function AppShell() {
               </span>
             </button>
           ) : (
-            <div className="w-[90vw] sm:w-[350px] bg-white border border-[#F7D9BA] rounded-3xl p-5 shadow-2xl space-y-4">
-              <div className="flex items-center justify-between border-b border-[#F7D9BA] pb-2">
+            <div className="w-[90vw] sm:w-[350px] bg-white border border-[#4F9D9D]/40 rounded-3xl p-5 shadow-2xl space-y-4">
+              <div className="flex items-center justify-between border-b border-[#F7F8F5] pb-2">
                 <h4 className="text-lg font-black text-[#286B6B] flex items-center space-x-1.5">
-                  <Calendar className="h-5 w-5 text-[#C25E41]" />
+                  <Calendar className="h-5 w-5 text-[#F47721]" />
                   <span>我的樂活日程</span>
                 </h4>
                 <button
@@ -169,31 +169,31 @@ function AppShell() {
                 {registeredEvents.map((evt) => (
                   <div
                     key={evt.id}
-                    className="p-3.5 rounded-xl bg-[#FFFCF7] border border-[#F7D9BA] space-y-1 relative group"
+                    className="p-3.5 rounded-xl bg-[#FFF9ED] border border-[#F5DFC6] space-y-1 relative group"
                   >
                     <button
                       type="button"
                       onClick={() => handleRegisterEvent(evt)}
-                      className="absolute top-2 right-2 text-xs font-semibold text-[#C25E41] hover:text-[#286B6B] cursor-pointer"
+                      className="absolute top-2 right-2 text-xs font-semibold text-[#C94137] hover:text-[#286B6B] cursor-pointer"
                     >
                       取消預約
                     </button>
                     <p className="text-sm font-black text-[#263F40] pr-16">{evt.title}</p>
                     <div className="flex items-center space-x-1.5 text-xs text-[#3D5859] font-bold">
-                      <Calendar className="h-3.5 w-3.5 text-[#286B6B]" />
+                      <Calendar className="h-3.5 w-3.5 text-[#4F9D9D]" />
                       <span>{evt.date}</span>
                     </div>
                     <div className="flex items-center space-x-1.5 text-xs text-[#3D5859] font-semibold">
-                      <MapPin className="h-3.5 w-3.5 text-[#EFA58B]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#F47721]" />
                       <span className="truncate max-w-[180px]">{evt.location}</span>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-2 border-t border-[#F7D9BA] flex flex-col items-center space-y-2">
-                <div className="flex items-center space-x-1 text-[11px] font-bold text-[#286B6B]">
-                  <CheckCircle className="h-3.5 w-3.5" />
+              <div className="pt-2 border-t border-[#F7F8F5] flex flex-col items-center space-y-2">
+                <div className="flex items-center space-x-1 text-[11px] font-bold text-[#4E8A28]">
+                  <CheckCircle className="h-3.5 w-3.5 text-[#70B642]" />
                   <span>預約成功！報名資訊已幫您妥善暫存。</span>
                 </div>
                 <button

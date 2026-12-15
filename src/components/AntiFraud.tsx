@@ -53,16 +53,17 @@ export default function AntiFraud() {
   }, [isHovered, nextSlide]);
 
   return (
-    <section id="anti-fraud" className="py-14 md:py-20 bg-[#FFF8EC] text-[#263F40] relative overflow-hidden">
+    <section id="anti-fraud" className="py-14 md:py-20 bg-[#F7F8F5] text-[#263F40] relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
         {/* ================= HERO BLOCK ================= */}
         <div className="bg-white rounded-3xl p-8 md:p-12 text-[#263F40] shadow-[0_8px_28px_-12px_rgba(38,63,64,0.12)] border-2 border-[#4F9D9D] relative overflow-hidden">
-          <ShieldCheck className="hidden sm:block absolute -right-6 -bottom-6 w-56 h-56 text-[#FFF1D9]/80 pointer-events-none" />
+          <div className="absolute top-0 inset-x-0 h-1.5 bg-[#4F9D9D]" />
+          <ShieldCheck className="hidden sm:block absolute -right-6 -bottom-6 w-56 h-56 text-[#FFF9ED] pointer-events-none" />
 
           <div className="max-w-3xl space-y-6 relative z-10">
             {/* Top Badge */}
-            <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-[#FFF1D9] border border-[#F7D9BA] text-[#C25E41] text-sm md:text-base font-bold">
-              <ShieldAlert className="w-5 h-5 text-[#C25E41]" />
+            <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-[#F5C400] border border-[#E65B50]/40 text-[#263F40] text-sm md:text-base font-bold shadow-xs">
+              <ShieldAlert className="w-5 h-5 text-[#C94137]" />
               <span>全齡共好・財產防護專區</span>
             </div>
 
@@ -83,8 +84,8 @@ export default function AntiFraud() {
 
             {/* Feature Highlights Bar */}
             <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="flex items-center space-x-3 bg-[#FFFCF7] rounded-2xl p-3.5 border border-[#F7D9BA]">
-                <div className="p-2.5 rounded-xl bg-[#C25E41] text-white font-black">
+              <div className="flex items-center space-x-3 bg-[#FFF9ED] rounded-2xl p-3.5 border border-[#E65B50]/40">
+                <div className="p-2.5 rounded-xl bg-[#E65B50] text-white font-black">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
@@ -93,8 +94,8 @@ export default function AntiFraud() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 bg-[#EFF7F7] rounded-2xl p-3.5 border border-[#CDE2E2]">
-                <div className="p-2.5 rounded-xl bg-[#286B6B] text-white font-black">
+              <div className="flex items-center space-x-3 bg-[#F7F8F5] rounded-2xl p-3.5 border border-[#4F9D9D]/40">
+                <div className="p-2.5 rounded-xl bg-[#4F9D9D] text-white font-black">
                   <Lock className="w-5 h-5" />
                 </div>
                 <div>
@@ -103,8 +104,8 @@ export default function AntiFraud() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 bg-[#FFF1D9] rounded-2xl p-3.5 border border-[#EFA58B]">
-                <div className="p-2.5 rounded-xl bg-[#286B6B] text-white font-black">
+              <div className="flex items-center space-x-3 bg-[#FFF9ED] rounded-2xl p-3.5 border border-[#F5C400]">
+                <div className="p-2.5 rounded-xl bg-[#F5C400] text-[#263F40] font-black">
                   <PhoneCall className="w-5 h-5" />
                 </div>
                 <div>
@@ -117,12 +118,12 @@ export default function AntiFraud() {
         </div>
 
         {/* ================= BLOCK 1: 最新防詐資訊 (Large Carousel) ================= */}
-        <div className="bg-white rounded-3xl p-6 md:p-10 border border-[#CDE2E2] shadow-[0_6px_22px_-10px_rgba(38,63,64,0.08)] space-y-8">
+        <div className="bg-white rounded-3xl p-6 md:p-10 border border-[#CFE4E4] shadow-[0_6px_22px_-10px_rgba(38,63,64,0.08)] space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column Info */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-[#FFF1D9] border border-[#F7D9BA] text-[#C25E41] font-bold text-sm">
-                <Info className="w-4 h-4 text-[#C25E41]" />
+              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-[#F5C400] border border-[#F47721]/40 text-[#263F40] font-bold text-sm">
+                <Info className="w-4 h-4 text-[#D45F10]" />
                 <span>宣導新知</span>
               </div>
 
@@ -136,22 +137,22 @@ export default function AntiFraud() {
 
               {/* Bullet Points for Seniors */}
               <div className="space-y-3.5 pt-2">
-                <div className="flex items-start space-x-3 bg-[#FFFCF7] p-4 rounded-2xl border border-[#F7D9BA]">
-                  <CheckCircle2 className="w-5 h-5 text-[#286B6B] shrink-0 mt-0.5" />
+                <div className="flex items-start space-x-3 bg-[#FFF9ED] p-4 rounded-2xl border border-[#F5DFC6]">
+                  <CheckCircle2 className="w-5 h-5 text-[#E65B50] shrink-0 mt-0.5" />
                   <p className="text-sm sm:text-base text-[#3D5859] font-medium">
                     <strong className="text-[#263F40]">拒絕高獲利誘惑：</strong>凡宣稱「保證獲利」、「穩賺不賠」的投資皆為詐騙陷阱。
                   </p>
                 </div>
 
-                <div className="flex items-start space-x-3 bg-[#FFFCF7] p-4 rounded-2xl border border-[#F7D9BA]">
-                  <CheckCircle2 className="w-5 h-5 text-[#286B6B] shrink-0 mt-0.5" />
+                <div className="flex items-start space-x-3 bg-[#F7F8F5] p-4 rounded-2xl border border-[#CFE4E4]">
+                  <CheckCircle2 className="w-5 h-5 text-[#4F9D9D] shrink-0 mt-0.5" />
                   <p className="text-sm sm:text-base text-[#3D5859] font-medium">
                     <strong className="text-[#263F40]">公家機關不監管帳戶：</strong>檢警或法院絕不會要求操作ATM或將現金交給面交人員。
                   </p>
                 </div>
 
-                <div className="flex items-start space-x-3 bg-[#FFFCF7] p-4 rounded-2xl border border-[#F7D9BA]">
-                  <CheckCircle2 className="w-5 h-5 text-[#286B6B] shrink-0 mt-0.5" />
+                <div className="flex items-start space-x-3 bg-[#FFF9ED] p-4 rounded-2xl border border-[#F5DFC6]">
+                  <CheckCircle2 className="w-5 h-5 text-[#70B642] shrink-0 mt-0.5" />
                   <p className="text-sm sm:text-base text-[#3D5859] font-medium">
                     <strong className="text-[#263F40]">點擊圖片可對照學習：</strong>右側展示最新官方防詐宣導重點圖文，歡迎翻閱了解。
                   </p>
@@ -162,7 +163,7 @@ export default function AntiFraud() {
             {/* Right Column Large Carousel */}
             <div className="lg:col-span-7">
               <div
-                className="relative group rounded-2xl md:rounded-3xl overflow-hidden bg-[#FFFCF7] shadow-sm border border-[#F7D9BA] aspect-[4/3] sm:aspect-[16/10] flex items-center justify-center"
+                className="relative group rounded-2xl md:rounded-3xl overflow-hidden bg-[#FFF9ED] shadow-sm border border-[#4F9D9D]/35 aspect-[4/3] sm:aspect-[16/10] flex items-center justify-center"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
               >
@@ -181,7 +182,7 @@ export default function AntiFraud() {
                 </AnimatePresence>
 
                 {/* Counter Badge */}
-                <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-white/95 text-[#263F40] border border-[#F7D9BA] text-xs sm:text-sm font-bold tracking-wider shadow-xs">
+                <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-white/95 text-[#263F40] border border-[#F5C400] text-xs sm:text-sm font-bold tracking-wider shadow-xs">
                   {currentIndex + 1} / {carouselImages.length}
                 </div>
 
@@ -190,7 +191,7 @@ export default function AntiFraud() {
                   type="button"
                   onClick={prevSlide}
                   aria-label="上一張圖片"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-10 h-11 w-11 rounded-full bg-white/90 hover:bg-[#286B6B] text-[#263F40] hover:text-white border border-[#CDE2E2] flex items-center justify-center transition-colors duration-200 focus:outline-none shadow-sm cursor-pointer"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-10 h-11 w-11 rounded-full bg-white/95 hover:bg-[#F47721] text-[#263F40] hover:text-white border border-[#CFE4E4] flex items-center justify-center transition-colors duration-200 focus:outline-none shadow-sm cursor-pointer"
                 >
                   <ChevronLeft className="h-6 w-6" />
                 </button>
@@ -200,7 +201,7 @@ export default function AntiFraud() {
                   type="button"
                   onClick={nextSlide}
                   aria-label="下一張圖片"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 h-11 w-11 rounded-full bg-white/90 hover:bg-[#286B6B] text-[#263F40] hover:text-white border border-[#CDE2E2] flex items-center justify-center transition-colors duration-200 focus:outline-none shadow-sm cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 h-11 w-11 rounded-full bg-white/95 hover:bg-[#F47721] text-[#263F40] hover:text-white border border-[#CFE4E4] flex items-center justify-center transition-colors duration-200 focus:outline-none shadow-sm cursor-pointer"
                 >
                   <ChevronRight className="h-6 w-6" />
                 </button>
@@ -215,8 +216,8 @@ export default function AntiFraud() {
                       aria-label={`切換至第 ${idx + 1} 張防詐圖解`}
                       className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none cursor-pointer ${
                         idx === currentIndex
-                          ? "w-7 bg-[#4F9D9D] shadow-xs"
-                          : "w-2.5 bg-white/70 hover:bg-white"
+                          ? "w-7 bg-[#F47721] shadow-xs"
+                          : "w-2.5 bg-white/75 hover:bg-[#F5C400]"
                       }`}
                     />
                   ))}
@@ -227,10 +228,10 @@ export default function AntiFraud() {
         </div>
 
         {/* ================= BLOCK 2: 遇到詐騙怎麼做 (165 防詐三步驟) ================= */}
-        <div className="bg-white rounded-3xl p-6 md:p-10 border border-[#F7D9BA] shadow-[0_6px_22px_-10px_rgba(38,63,64,0.08)] space-y-8">
+        <div className="bg-white rounded-3xl p-6 md:p-10 border border-[#E65B50]/30 shadow-[0_6px_22px_-10px_rgba(38,63,64,0.08)] space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-[#FFF1D9] border border-[#F7D9BA] text-[#C25E41] font-bold text-sm">
-              <ShieldAlert className="w-4 h-4 text-[#C25E41]" />
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-[#E65B50] text-white font-bold text-sm">
+              <ShieldAlert className="w-4 h-4 text-white" />
               <span>緊急應對指引</span>
             </div>
 
@@ -247,7 +248,7 @@ export default function AntiFraud() {
           <div className="max-w-4xl mx-auto">
             <div
               onClick={() => setIsLightboxOpen(true)}
-              className="group relative overflow-hidden rounded-2xl md:rounded-3xl shadow-sm border border-[#F7D9BA] bg-[#FFFCF7] cursor-pointer transition-all duration-300 hover:shadow-md hover:border-[#286B6B]"
+              className="group relative overflow-hidden rounded-2xl md:rounded-3xl shadow-sm border border-[#4F9D9D]/40 bg-[#FFF9ED] cursor-pointer transition-all duration-300 hover:shadow-md hover:border-[#F47721]"
             >
               <img
                 src="/images/AA-10.jpg"
@@ -257,8 +258,8 @@ export default function AntiFraud() {
 
               {/* Hover overlay hint */}
               <div className="absolute inset-0 bg-[#263F40]/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <div className="bg-white/95 text-[#263F40] font-bold px-6 py-3 rounded-full shadow-md border border-[#F7D9BA] flex items-center space-x-2">
-                  <Maximize2 className="w-5 h-5 text-[#286B6B]" />
+                <div className="bg-white/95 text-[#263F40] font-bold px-6 py-3 rounded-full shadow-md border border-[#F5C400] flex items-center space-x-2">
+                  <Maximize2 className="w-5 h-5 text-[#F47721]" />
                   <span className="text-base">點擊放大閱讀全圖</span>
                 </div>
               </div>
@@ -284,15 +285,15 @@ export default function AntiFraud() {
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-5xl max-h-[90vh] w-full bg-white rounded-3xl overflow-hidden shadow-2xl p-2 sm:p-4 flex flex-col"
             >
-              <div className="flex items-center justify-between p-3 sm:p-4 border-b border-[#F7D9BA]">
+              <div className="flex items-center justify-between p-3 sm:p-4 border-b border-[#CFE4E4]">
                 <h4 className="text-lg sm:text-xl font-bold text-[#286B6B] flex items-center space-x-2">
-                  <ShieldCheck className="w-5 h-5 text-[#286B6B]" />
+                  <ShieldCheck className="w-5 h-5 text-[#4F9D9D]" />
                   <span>遇到詐騙怎麼做（165 防詐三步驟）</span>
                 </h4>
                 <button
                   type="button"
                   onClick={() => setIsLightboxOpen(false)}
-                  className="p-2 rounded-full bg-[#FFF8EC] hover:bg-[#F7D9BA] text-[#263F40] transition-colors focus:outline-none cursor-pointer"
+                  className="p-2 rounded-full bg-[#FFF9ED] hover:bg-[#F5C400] text-[#263F40] transition-colors focus:outline-none cursor-pointer"
                   aria-label="關閉"
                 >
                   <X className="w-6 h-6" />
@@ -307,8 +308,8 @@ export default function AntiFraud() {
                 />
               </div>
 
-              <div className="p-3 bg-[#FFFCF7] border-t border-[#F7D9BA] text-center text-sm font-semibold text-[#3D5859]">
-                如有懷疑，請立即撥打反詐騙專線 <strong className="text-[#263F40]">165</strong> 或 <strong className="text-[#263F40]">110</strong> 報案求助。
+              <div className="p-3 bg-[#FFF9ED] border-t border-[#F5DFC6] text-center text-sm font-semibold text-[#3D5859]">
+                如有懷疑，請立即撥打反詐騙專線 <strong className="text-[#C94137]">165</strong> 或 <strong className="text-[#C94137]">110</strong> 報案求助。
               </div>
             </motion.div>
           </motion.div>

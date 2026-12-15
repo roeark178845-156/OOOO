@@ -40,11 +40,11 @@ export default function AboutUs() {
   ];
 
   return (
-    <section id="about" className="py-14 md:py-20 bg-[#FFF8EC]">
+    <section id="about" className="py-14 md:py-20 bg-[#FFF9ED]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center space-y-6">
           <div className="flex justify-center">
-            <span className="rounded-full bg-[#FFF1D9] px-4 py-1.5 text-base font-bold text-[#C25E41] border border-[#F7D9BA]">
+            <span className="rounded-full bg-[#F5C400] px-4 py-1.5 text-base font-bold text-[#263F40] border border-[#F47721]/50 shadow-xs">
               🌿 探索我們的初心
             </span>
           </div>
@@ -53,19 +53,19 @@ export default function AboutUs() {
             {COMPANY_ABOUT.title}
           </h2>
 
-          <p className="text-2xl font-bold text-[#C25E41] tracking-wide font-wenkai">
+          <p className="text-2xl font-bold text-[#D45F10] tracking-wide font-wenkai">
             {COMPANY_ABOUT.subtitle}
           </p>
 
           {/* Warm story letter block */}
-          <div className="mt-10 rounded-3xl bg-white p-8 md:p-12 border border-[#F7D9BA] shadow-[0_12px_34px_-14px_rgba(38,63,64,0.10)] relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-[4px] bg-[#EFA58B]" />
-            <div className="absolute inset-3 rounded-[20px] border border-dashed border-[#F7D9BA] pointer-events-none" />
+          <div className="mt-10 rounded-3xl bg-white p-8 md:p-12 border border-[#4F9D9D]/30 shadow-[0_12px_34px_-14px_rgba(38,63,64,0.10)] relative overflow-hidden">
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-[#4F9D9D]" />
+            <div className="absolute inset-3 rounded-[20px] border border-dashed border-[#F5DFC6] pointer-events-none" />
 
-            <div className="absolute top-5 left-6 text-7xl text-[#EFA58B]/45 font-serif select-none pointer-events-none">“</div>
-            <div className="absolute bottom-1 right-6 text-7xl text-[#EFA58B]/45 font-serif select-none pointer-events-none">”</div>
+            <div className="absolute top-5 left-6 text-7xl text-[#F47721]/35 font-serif select-none pointer-events-none">“</div>
+            <div className="absolute bottom-1 right-6 text-7xl text-[#F47721]/35 font-serif select-none pointer-events-none">”</div>
 
-            <div className="relative z-10 space-y-6 text-lg sm:text-xl text-[#3D5859] font-medium leading-relaxed px-2">
+            <div className="relative z-10 space-y-6 text-lg sm:text-xl text-[#263F40] font-medium leading-relaxed px-2">
               {COMPANY_ABOUT.paragraph.map((p, idx) => (
                 <p key={idx} className="tracking-wide">
                   {p}
@@ -74,7 +74,7 @@ export default function AboutUs() {
             </div>
 
             <div className="relative z-10 mt-8 flex justify-center items-center space-x-2 text-[#286B6B]">
-              <Milestone className="h-5 w-5 text-[#C25E41]" />
+              <Milestone className="h-5 w-5 text-[#F47721]" />
               <span className="text-sm font-bold tracking-widest text-[#263F40] uppercase">樂活大家庭・一路溫馨相伴</span>
             </div>
           </div>
@@ -89,10 +89,11 @@ export default function AboutUs() {
           {/* Team Member Cards Grid */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-left items-stretch">
             {/* Card 1: 陳柏霖 */}
-            <div className="rounded-[24px] bg-white border border-[#CDE2E2] shadow-[0_8px_24px_-10px_rgba(38,63,64,0.08)] hover:shadow-[0_14px_32px_-12px_rgba(38,63,64,0.14)] transition-all duration-300 overflow-hidden flex flex-col h-full">
+            <div className="relative rounded-[24px] bg-white border border-[#4F9D9D]/35 shadow-[0_8px_24px_-10px_rgba(38,63,64,0.08)] hover:shadow-[0_14px_32px_-12px_rgba(38,63,64,0.14)] transition-all duration-300 overflow-hidden flex flex-col h-full">
+              <div className="h-1.5 w-full bg-[#4F9D9D]" />
               {/* Photo Area 4:5 Aspect Ratio */}
               <div
-                className="aspect-[4/5] w-full relative overflow-hidden bg-[#FFFCF7]"
+                className="aspect-[4/5] w-full relative overflow-hidden bg-[#F7F8F5]"
                 onMouseEnter={() => setIsChenHovered(true)}
                 onMouseLeave={() => setIsChenHovered(false)}
               >
@@ -120,7 +121,7 @@ export default function AboutUs() {
                       aria-label={`切換至第 ${idx + 1} 張照片`}
                       className={`w-2.5 h-2.5 rounded-full transition-all duration-300 focus:outline-none cursor-pointer ${
                         idx === chenSlideIndex
-                          ? "bg-[#286B6B] scale-110"
+                          ? "bg-[#F47721] scale-110"
                           : "bg-[#4F9D9D]/55 hover:bg-[#286B6B]/80"
                       }`}
                     />
@@ -134,7 +135,7 @@ export default function AboutUs() {
                   <h3 className="text-[22px] sm:text-[26px] font-bold text-[#263F40] leading-snug font-wenkai">
                     陳柏霖
                   </h3>
-                  <p className="text-[#C25E41] font-semibold text-base mt-1">
+                  <p className="text-[#D45F10] font-semibold text-base mt-1">
                     創辦人 / 樂齡生活推手
                   </p>
                 </div>
@@ -148,11 +149,11 @@ export default function AboutUs() {
                   <button
                     type="button"
                     onClick={() => setIsChenExpanded(!isChenExpanded)}
-                    className="inline-flex items-center gap-1.5 text-[#286B6B] hover:text-[#1E5555] font-bold text-base transition-colors focus:outline-none cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-[#286B6B] hover:text-[#F47721] font-bold text-base transition-colors focus:outline-none cursor-pointer"
                   >
                     <span>{isChenExpanded ? "收起完整介紹" : "閱讀完整介紹"}</span>
                     {isChenExpanded ? (
-                      <ChevronUp className="w-5 h-5 text-[#286B6B]" />
+                      <ChevronUp className="w-5 h-5 text-[#F47721]" />
                     ) : (
                       <ChevronDown className="w-5 h-5 text-[#286B6B]" />
                     )}
@@ -167,7 +168,7 @@ export default function AboutUs() {
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.35, ease: "easeInOut" }}
-                      className="overflow-hidden mt-4 pt-4 border-t border-[#F7D9BA] text-[#3D5859] leading-[1.8] text-base space-y-4 text-left"
+                      className="overflow-hidden mt-4 pt-4 border-t border-[#F7F8F5] text-[#3D5859] leading-[1.8] text-base space-y-4 text-left"
                     >
                       <p>
                         自 2024 年投入樂齡課程與旅遊活動推廣以來，陳柏霖始終秉持著「學習沒有年齡限制，陪伴讓人生更加精彩」的理念，致力於打造結合學習、健康、休閒與旅行的樂齡生活平台，希望陪伴每一位長者在人生不同階段持續成長、保持健康、拓展視野，享受充實且有意義的第二人生。
@@ -188,9 +189,10 @@ export default function AboutUs() {
             </div>
 
             {/* Card 2: 孫潔馨 */}
-            <div className="rounded-[24px] bg-white border border-[#F7D9BA] shadow-[0_8px_24px_-10px_rgba(38,63,64,0.08)] hover:shadow-[0_14px_32px_-12px_rgba(38,63,64,0.14)] transition-all duration-300 overflow-hidden flex flex-col h-full">
+            <div className="relative rounded-[24px] bg-white border border-[#F47721]/35 shadow-[0_8px_24px_-10px_rgba(38,63,64,0.08)] hover:shadow-[0_14px_32px_-12px_rgba(38,63,64,0.14)] transition-all duration-300 overflow-hidden flex flex-col h-full">
+              <div className="h-1.5 w-full bg-[#F47721]" />
               {/* Photo Area 4:5 Aspect Ratio */}
-              <div className="aspect-[4/5] w-full relative overflow-hidden bg-[#FFFCF7]">
+              <div className="aspect-[4/5] w-full relative overflow-hidden bg-[#F7F8F5]">
                 <img
                   src="/images/sun.jpg"
                   alt="孫潔馨"
@@ -205,7 +207,7 @@ export default function AboutUs() {
                   <h3 className="text-[22px] sm:text-[26px] font-bold text-[#263F40] leading-snug font-wenkai">
                     孫潔馨
                   </h3>
-                  <p className="text-[#C25E41] font-semibold text-base mt-1">
+                  <p className="text-[#D45F10] font-semibold text-base mt-1">
                     樂齡課程與旅遊企劃
                   </p>
                 </div>
@@ -224,20 +226,32 @@ export default function AboutUs() {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
           {coreValues.map((val, idx) => {
             const Icon = val.icon;
-            const isWarm = idx % 2 === 0;
+            const styles = [
+              {
+                topBar: "bg-[#70B642]",
+                border: "border-[#70B642]/30",
+                icon: "bg-[#F7F8F5] text-[#4E8A28] border-[#70B642]/40",
+              },
+              {
+                topBar: "bg-[#F5C400]",
+                border: "border-[#F5C400]/60",
+                icon: "bg-[#FFF9ED] text-[#263F40] border-[#F5C400]",
+              },
+              {
+                topBar: "bg-[#F47721]",
+                border: "border-[#F47721]/30",
+                icon: "bg-[#FFF9ED] text-[#F47721] border-[#F47721]/40",
+              },
+            ];
+            const st = styles[idx % styles.length];
             return (
               <div
                 key={idx}
-                className={`flex flex-col items-center text-center p-8 rounded-3xl border bg-white shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:-translate-y-1 transition-all duration-200 ${
-                  isWarm ? "border-[#F7D9BA]" : "border-[#CDE2E2]"
-                }`}
+                className={`relative overflow-hidden flex flex-col items-center text-center p-8 rounded-3xl border bg-white shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:-translate-y-1 transition-all duration-200 ${st.border}`}
               >
+                <div className={`absolute top-0 inset-x-0 h-1.5 ${st.topBar}`} />
                 <div
-                  className={`flex h-16 w-16 items-center justify-center rounded-2xl border ${
-                    isWarm
-                      ? "bg-[#FFF1D9] text-[#C25E41] border-[#F7D9BA]"
-                      : "bg-[#EFF7F7] text-[#286B6B] border-[#CDE2E2]"
-                  }`}
+                  className={`mt-1 flex h-16 w-16 items-center justify-center rounded-2xl border ${st.icon}`}
                 >
                   <Icon className="h-8 w-8" />
                 </div>

@@ -165,20 +165,20 @@ export default function FinalCTA({ isModalMode = false, onCloseModal }: FinalCTA
                   歡迎加入樂活大家庭，一起旅行、一起學習、一起歡笑，讓退休生活更加精彩。
                 </p>
 
-                <div className="pt-2 border-t border-[#F7D9BA] space-y-3 text-left hidden lg:block text-xs font-semibold text-[#3D5859]">
+                <div className="pt-2 border-t border-[#F7F8F5] space-y-3 text-left hidden lg:block text-xs font-semibold text-[#3D5859]">
                   <div className="flex items-center space-x-2">
-                    <ShieldCheck className="h-4 w-4 text-[#286B6B]" />
+                    <ShieldCheck className="h-4 w-4 text-[#4F9D9D]" />
                     <span>個資安全保護・無任何推銷騷擾</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Award className="h-4 w-4 text-[#C25E41]" />
+                    <Award className="h-4 w-4 text-[#F47721]" />
                     <span>快和我們一起參與有趣的活動</span>
                   </div>
                 </div>
               </div>
 
               {/* Form Input Column */}
-              <div className="lg:col-span-7 bg-[#FFFCF7] p-6 sm:p-8 rounded-2xl border border-[#F7D9BA]">
+              <div className="lg:col-span-7 bg-[#FFF9ED] p-6 sm:p-8 rounded-2xl border border-[#F5DFC6]">
                 <h4 className="text-xl font-extrabold text-[#286B6B] text-center mb-6 font-wenkai">
                   立即加入我們的行列
                 </h4>
@@ -188,17 +188,17 @@ export default function FinalCTA({ isModalMode = false, onCloseModal }: FinalCTA
                     {/* Name */}
                     <div>
                       <label className="block text-sm font-bold text-[#263F40] mb-1">
-                        尊姓大名 <span className="text-[#C25E41]">*</span>
+                        尊姓大名 <span className="text-[#E65B50]">*</span>
                       </label>
                       <div className="relative">
-                        <User className="absolute left-3 top-3.5 h-4.5 w-4.5 text-[#286B6B]" />
+                        <User className="absolute left-3 top-3.5 h-4.5 w-4.5 text-[#4F9D9D]" />
                         <input
                           type="text"
                           required
                           placeholder="例如：王小明"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="w-full rounded-xl border border-[#F7D9BA] bg-white pl-10 pr-3 py-3 text-base font-bold text-[#263F40] focus:border-[#286B6B] focus:outline-none"
+                          className="w-full rounded-xl border border-[#CFE4E4] bg-white pl-10 pr-3 py-3 text-base font-bold text-[#263F40] focus:border-[#286B6B] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -206,17 +206,17 @@ export default function FinalCTA({ isModalMode = false, onCloseModal }: FinalCTA
                     {/* Phone */}
                     <div>
                       <label className="block text-sm font-bold text-[#263F40] mb-1">
-                        聯絡電話 <span className="text-[#C25E41]">*</span>
+                        聯絡電話 <span className="text-[#E65B50]">*</span>
                       </label>
                       <div className="relative">
-                        <Phone className="absolute left-3 top-3.5 h-4.5 w-4.5 text-[#286B6B]" />
+                        <Phone className="absolute left-3 top-3.5 h-4.5 w-4.5 text-[#4F9D9D]" />
                         <input
                           type="tel"
                           required
                           placeholder="例如：0912-345678"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          className="w-full rounded-xl border border-[#F7D9BA] bg-white pl-10 pr-3 py-3 text-base font-bold text-[#263F40] focus:border-[#286B6B] focus:outline-none"
+                          className="w-full rounded-xl border border-[#CFE4E4] bg-white pl-10 pr-3 py-3 text-base font-bold text-[#263F40] focus:border-[#286B6B] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -236,7 +236,7 @@ export default function FinalCTA({ isModalMode = false, onCloseModal }: FinalCTA
                           className={`py-2 rounded-xl text-sm font-bold border transition-colors cursor-pointer ${
                             ageRange === age
                               ? "bg-[#286B6B] border-[#286B6B] text-white shadow-xs"
-                              : "bg-white border-[#F7D9BA] text-[#263F40] hover:bg-[#FFF8EC]"
+                              : "bg-white border-[#CFE4E4] text-[#263F40] hover:bg-[#F7F8F5]"
                           }`}
                         >
                           {age === "70+" ? "70 歲以上" : `${age} 歲`}
@@ -260,15 +260,15 @@ export default function FinalCTA({ isModalMode = false, onCloseModal }: FinalCTA
                             onClick={() => handleInterestToggle(opt.id)}
                             className={`flex items-center p-3 gap-2.5 rounded-xl border text-sm font-bold transition-colors cursor-pointer ${
                               isSel
-                                ? "bg-[#FFF1D9] border-[#EFA58B] text-[#263F40]"
-                                : "bg-white border-[#F7D9BA] text-[#263F40] hover:bg-[#FFF8EC]"
+                                ? "bg-[#F5C400]/25 border-[#F47721] text-[#263F40]"
+                                : "bg-white border-[#CFE4E4] text-[#263F40] hover:bg-[#F7F8F5]"
                             }`}
                           >
                             <span
                               className={`h-4 w-4 rounded-full border flex items-center justify-center shrink-0 text-[9px] ${
                                 isSel
-                                  ? "bg-[#286B6B] border-[#286B6B] text-white"
-                                  : "border-[#286B6B]/50"
+                                  ? "bg-[#F47721] border-[#F47721] text-white"
+                                  : "border-[#4F9D9D]"
                               }`}
                             >
                               {isSel ? "✓" : ""}
@@ -292,7 +292,7 @@ export default function FinalCTA({ isModalMode = false, onCloseModal }: FinalCTA
                   </div>
                 </form>
 
-                <p className="text-[10px] text-[#466162] font-semibold text-center mt-4">
+                <p className="text-[10px] text-[#3D5859] font-semibold text-center mt-4">
                   🔒 所有送出資訊均經加密處理，僅供樂活秘書核對入會資格與聯絡，絕不對外洩漏。
                 </p>
               </div>

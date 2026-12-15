@@ -82,16 +82,16 @@ export default function AntiFraudPage() {
       />
 
       {/* Page Title Hero */}
-      <section className="relative overflow-hidden bg-[#FFFCF7] pt-14 pb-10">
+      <section className="relative overflow-hidden bg-[#FFFFFF] pt-14 pb-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF1D9]/70"
+          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF9ED]"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center space-x-2">
-              <span className="h-1.5 w-6 rounded-full bg-[#EFA58B]" />
-              <p className="text-sm font-bold text-[#C25E41] font-noto tracking-wider">
+              <span className="h-1.5 w-6 rounded-full bg-[#E65B50]" />
+              <p className="text-sm font-bold text-[#C94137] font-noto tracking-wider">
                 全齡共好・財產防護教育專區
               </p>
             </div>
@@ -105,13 +105,13 @@ export default function AntiFraudPage() {
         </div>
       </section>
 
-      <WaveDivider variant="gentle" fillColor="#FFF8EC" className="bg-[#FFFCF7]" />
+      <WaveDivider variant="gentle" fillColor="#F7F8F5" className="bg-[#FFFFFF]" />
 
       {/* Existing AntiFraud Visual Carousel & 165 Steps Lightbox */}
       <AntiFraud />
 
       {/* Four Educational Guides */}
-      <section className="py-14 md:py-18 bg-[#FFFFFF] border-t border-[#F7D9BA]">
+      <section className="py-14 md:py-18 bg-[#FFFFFF] border-t border-[#CFE4E4]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
@@ -125,43 +125,54 @@ export default function AntiFraudPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {EDUCATION_TOPICS.map((topic, index) => {
               const Icon = topic.icon;
-              const isWarm = index % 2 === 0;
+              const themes = [
+                {
+                  topBar: "bg-[#E65B50]",
+                  border: "border-[#E65B50]/30",
+                  iconBg: "bg-[#FFF9ED] border-[#E65B50]/40 text-[#E65B50]",
+                  dot: "text-[#E65B50]",
+                },
+                {
+                  topBar: "bg-[#F47721]",
+                  border: "border-[#F47721]/30",
+                  iconBg: "bg-[#FFF9ED] border-[#F47721]/40 text-[#F47721]",
+                  dot: "text-[#F47721]",
+                },
+                {
+                  topBar: "bg-[#4F9D9D]",
+                  border: "border-[#4F9D9D]/30",
+                  iconBg: "bg-[#F7F8F5] border-[#4F9D9D]/40 text-[#286B6B]",
+                  dot: "text-[#4F9D9D]",
+                },
+                {
+                  topBar: "bg-[#70B642]",
+                  border: "border-[#70B642]/30",
+                  iconBg: "bg-[#F7F8F5] border-[#70B642]/40 text-[#4E8A28]",
+                  dot: "text-[#70B642]",
+                },
+              ];
+              const theme = themes[index % themes.length];
               return (
                 <article
                   key={topic.id}
-                  className={`rounded-3xl border p-6 sm:p-8 space-y-4 ${
-                    isWarm
-                      ? "bg-[#FFFCF7] border-[#F7D9BA]"
-                      : "bg-[#EFF7F7] border-[#CDE2E2]"
-                  }`}
+                  className={`relative overflow-hidden rounded-3xl bg-[#F7F8F5] border ${theme.border} p-6 sm:p-8 space-y-4`}
                 >
-                  <div className="flex items-center space-x-3">
+                  <div className={`absolute top-0 inset-x-0 h-1.5 ${theme.topBar}`} />
+                  <div className="flex items-center space-x-3 pt-1">
                     <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-white border ${
-                        isWarm ? "border-[#F7D9BA]" : "border-[#CDE2E2]"
-                      }`}
+                      className={`flex h-11 w-11 items-center justify-center rounded-2xl border ${theme.iconBg}`}
                     >
-                      <Icon
-                        className={`h-5.5 w-5.5 ${
-                          isWarm ? "text-[#C25E41]" : "text-[#286B6B]"
-                        }`}
-                      />
+                      <Icon className="h-5.5 w-5.5" />
                     </div>
                     <h3 className="text-xl sm:text-2xl font-bold text-[#263F40] font-wenkai">
                       {topic.title}
                     </h3>
                   </div>
 
-                  <ul className="space-y-3 text-base text-[#3D5859] leading-relaxed font-noto">
+                  <ul className="space-y-3 text-base text-[#263F40] leading-relaxed font-noto">
                     {topic.points.map((point, idx) => (
                       <li key={idx} className="flex items-start space-x-2">
-                        <span
-                          className={`font-bold mt-0.5 ${
-                            isWarm ? "text-[#EFA58B]" : "text-[#286B6B]"
-                          }`}
-                        >
-                          •
-                        </span>
+                        <span className={`font-bold mt-0.5 ${theme.dot}`}>•</span>
                         <span>{point}</span>
                       </li>
                     ))}
@@ -174,7 +185,7 @@ export default function AntiFraudPage() {
       </section>
 
       {/* Official Anti-Fraud Government Resources */}
-      <section className="py-14 md:py-18 bg-[#FFF8EC] border-t border-[#F7D9BA]">
+      <section className="py-14 md:py-18 bg-[#FFF9ED] border-t border-[#F5DFC6]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
@@ -186,8 +197,8 @@ export default function AntiFraudPage() {
               </p>
             </div>
 
-            <div className="inline-flex items-center space-x-2.5 rounded-2xl bg-[#FFF1D9] border border-[#EFA58B] px-5 py-3 text-[#263F40] font-bold">
-              <PhoneCall className="h-5 w-5 text-[#C25E41]" />
+            <div className="inline-flex items-center space-x-2.5 rounded-2xl bg-[#F5C400] border border-[#E65B50] px-5 py-3 text-[#263F40] font-black shadow-xs">
+              <PhoneCall className="h-5 w-5 text-[#C94137]" />
               <span>24 小時反詐騙諮詢專線：165 ／ 報案專線：110</span>
             </div>
           </div>
@@ -199,14 +210,15 @@ export default function AntiFraudPage() {
                 href={res.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-3xl bg-white border border-[#CDE2E2] p-6 sm:p-7 flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:border-[#286B6B] hover:-translate-y-0.5 transition-all"
+                className="group relative overflow-hidden rounded-3xl bg-white border border-[#4F9D9D]/30 p-6 sm:p-7 flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:border-[#4F9D9D] hover:-translate-y-0.5 transition-all"
               >
-                <div className="space-y-2">
+                <div className="absolute top-0 inset-x-0 h-1.5 bg-[#4F9D9D]" />
+                <div className="space-y-2 pt-1">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-lg font-bold text-[#263F40] group-hover:text-[#286B6B] transition-colors">
                       {res.name}
                     </h3>
-                    <ExternalLink className="h-4.5 w-4.5 text-[#286B6B] shrink-0" />
+                    <ExternalLink className="h-4.5 w-4.5 text-[#F47721] shrink-0" />
                   </div>
                   <p className="text-sm text-[#3D5859] leading-relaxed font-noto">
                     {res.description}

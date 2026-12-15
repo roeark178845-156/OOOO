@@ -50,17 +50,17 @@ export default function TravelPage({
       />
 
       {/* Page Header */}
-      <section className="relative overflow-hidden bg-[#FFFCF7] pt-14 pb-10">
+      <section className="relative overflow-hidden bg-[#FFFFFF] pt-14 pb-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF1D9]/70"
+          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#F7F8F5]"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center space-x-2">
-                <span className="h-1.5 w-6 rounded-full bg-[#EFA58B]" />
-                <p className="text-sm font-bold text-[#C25E41] font-noto tracking-wider">
+                <span className="h-1.5 w-6 rounded-full bg-[#70B642]" />
+                <p className="text-sm font-bold text-[#4E8A28] font-noto tracking-wider">
                   走遍台灣・探索世界
                 </p>
               </div>
@@ -73,7 +73,7 @@ export default function TravelPage({
             </div>
 
             {/* Category Filter Controls */}
-            <div className="flex flex-wrap items-center gap-2 bg-[#FFF1D9] p-1.5 rounded-2xl border border-[#F7D9BA] self-start">
+            <div className="flex flex-wrap items-center gap-2 bg-[#F7F8F5] p-1.5 rounded-2xl border border-[#70B642]/30 self-start">
               <button
                 type="button"
                 onClick={() => setActiveTab("all")}
@@ -90,7 +90,7 @@ export default function TravelPage({
                 onClick={() => setActiveTab("domestic")}
                 className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
                   activeTab === "domestic"
-                    ? "bg-[#286B6B] text-white shadow-xs"
+                    ? "bg-[#70B642] text-white shadow-xs"
                     : "text-[#263F40] hover:bg-white"
                 }`}
               >
@@ -101,7 +101,7 @@ export default function TravelPage({
                 onClick={() => setActiveTab("international")}
                 className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
                   activeTab === "international"
-                    ? "bg-[#286B6B] text-white shadow-xs"
+                    ? "bg-[#4F9D9D] text-white shadow-xs"
                     : "text-[#263F40] hover:bg-white"
                 }`}
               >
@@ -112,16 +112,16 @@ export default function TravelPage({
         </div>
       </section>
 
-      <WaveDivider variant="arc" fillColor="#FFF8EC" className="bg-[#FFFCF7]" />
+      <WaveDivider variant="arc" fillColor="#F7F8F5" className="bg-[#FFFFFF]" />
 
       {/* Domestic Travel Section */}
       {(activeTab === "all" || activeTab === "domestic") && (
-        <section className="py-14 md:py-18 bg-[#FFF8EC]">
+        <section className="py-14 md:py-18 bg-[#F7F8F5]">
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#F7D9BA] pb-5">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#70B642]/25 pb-5">
               <div className="space-y-2">
-                <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C25E41]">
-                  <Bus className="h-4.5 w-4.5" />
+                <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#4E8A28]">
+                  <Bus className="h-4.5 w-4.5 text-[#70B642]" />
                   <span>分類一</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
@@ -142,9 +142,10 @@ export default function TravelPage({
                 return (
                   <article
                     key={trip.id}
-                    className="flex flex-col rounded-3xl bg-white border border-[#CDE2E2] overflow-hidden shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:shadow-[0_12px_28px_-10px_rgba(38,63,64,0.14)] hover:border-[#4F9D9D] hover:-translate-y-1 transition-all duration-200"
+                    className="relative flex flex-col rounded-3xl bg-[#FFFFFF] border border-[#70B642]/30 overflow-hidden shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:shadow-[0_12px_28px_-10px_rgba(38,63,64,0.14)] hover:border-[#70B642] hover:-translate-y-1 transition-all duration-200"
                   >
-                    <div className="aspect-[16/10] w-full bg-[#FFF8EC] overflow-hidden">
+                    <div className="h-1.5 w-full bg-[#70B642]" />
+                    <div className="aspect-[16/10] w-full bg-[#F7F8F5] overflow-hidden">
                       <img
                         src={trip.image}
                         alt={trip.title}
@@ -159,10 +160,16 @@ export default function TravelPage({
 
                     <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between space-y-5">
                       <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-sm text-[#C25E41] font-bold">
-                          <span>國內旅遊</span>
-                          <span aria-hidden="true">·</span>
-                          <span>剩餘 {trip.slots} / 限 {trip.maxSlots} 位</span>
+                        <div className="flex items-center gap-2 text-sm font-bold">
+                          <span className="rounded-md bg-[#70B642] px-2 py-0.5 text-white">
+                            國內旅遊
+                          </span>
+                          <span aria-hidden="true" className="text-[#4F9D9D]">
+                            ·
+                          </span>
+                          <span className="text-[#D45F10]">
+                            剩餘 {trip.slots} / 限 {trip.maxSlots} 位
+                          </span>
                         </div>
 
                         <h3 className="text-2xl font-bold text-[#263F40] font-wenkai">
@@ -171,13 +178,13 @@ export default function TravelPage({
 
                         <div className="space-y-1.5 text-sm text-[#3D5859] font-medium">
                           <div className="flex items-center space-x-2">
-                            <Calendar className="h-4 w-4 text-[#286B6B] shrink-0" />
+                            <Calendar className="h-4 w-4 text-[#4F9D9D] shrink-0" />
                             <span>
                               {trip.date}（{trip.time}）
                             </span>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <MapPin className="h-4 w-4 text-[#EFA58B] shrink-0" />
+                            <MapPin className="h-4 w-4 text-[#70B642] shrink-0" />
                             <span>{trip.location}</span>
                           </div>
                         </div>
@@ -187,13 +194,13 @@ export default function TravelPage({
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-[#F7D9BA] flex flex-wrap items-center gap-3">
+                      <div className="pt-4 border-t border-[#F7F8F5] flex flex-wrap items-center gap-3">
                         <Link
                           to={`/travel/${trip.id}`}
-                          className="flex items-center space-x-1.5 rounded-xl bg-[#FFF8EC] border border-[#EFA58B] text-[#263F40] hover:bg-[#FFF1D9] px-4 py-2.5 text-sm font-bold transition-colors"
+                          className="flex items-center space-x-1.5 rounded-xl bg-[#F47721] hover:bg-[#D45F10] text-white px-4 py-2.5 text-sm font-bold transition-colors"
                         >
                           <span>查看行程詳情</span>
-                          <ArrowRight className="h-4 w-4 text-[#C25E41]" />
+                          <ArrowRight className="h-4 w-4 text-white" />
                         </Link>
 
                         <button
@@ -201,11 +208,11 @@ export default function TravelPage({
                           onClick={() => onRegisterEvent(trip)}
                           className={`flex items-center space-x-1.5 rounded-xl px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer ${
                             isRegistered
-                              ? "bg-[#EFF7F7] text-[#263F40] border border-[#CDE2E2] hover:bg-[#CDE2E2]"
+                              ? "bg-[#F7F8F5] text-[#263F40] border border-[#70B642] hover:bg-[#EDF4F4]"
                               : "bg-[#286B6B] hover:bg-[#1E5555] text-white"
                           }`}
                         >
-                          {isRegistered && <Check className="h-4 w-4" />}
+                          {isRegistered && <Check className="h-4 w-4 text-[#70B642]" />}
                           <span>{isRegistered ? "已加入行程表（取消）" : "報名行程"}</span>
                         </button>
                       </div>
@@ -220,11 +227,11 @@ export default function TravelPage({
 
       {/* International Travel Section */}
       {(activeTab === "all" || activeTab === "international") && (
-        <section className="py-14 md:py-18 bg-[#FFFFFF] border-t border-[#F7D9BA]">
+        <section className="py-14 md:py-18 bg-[#FFF9ED] border-t border-[#F5DFC6]">
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
-            <div className="space-y-2 border-b border-[#F7D9BA] pb-5">
-              <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C25E41]">
-                <Plane className="h-4.5 w-4.5" />
+            <div className="space-y-2 border-b border-[#4F9D9D]/25 pb-5">
+              <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#286B6B]">
+                <Plane className="h-4.5 w-4.5 text-[#4F9D9D]" />
                 <span>分類二</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
@@ -235,10 +242,10 @@ export default function TravelPage({
               </p>
             </div>
 
-            <div className="rounded-3xl bg-[#FFFCF7] border border-dashed border-[#EFA58B] p-6 sm:p-10">
+            <div className="rounded-3xl bg-[#FFFFFF] border-2 border-dashed border-[#70B642]/50 p-6 sm:p-10 shadow-xs">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-5 rounded-2xl bg-white border border-[#F7D9BA] aspect-[4/3] flex flex-col items-center justify-center p-6 text-center space-y-3">
-                  <Compass className="h-10 w-10 text-[#C25E41]" />
+                <div className="lg:col-span-5 rounded-2xl bg-[#F7F8F5] border border-[#70B642]/30 aspect-[4/3] flex flex-col items-center justify-center p-6 text-center space-y-3">
+                  <Compass className="h-10 w-10 text-[#70B642]" />
                   <p className="text-base font-bold text-[#263F40]">
                     國外旅遊行程照片預留版位
                   </p>
@@ -248,8 +255,8 @@ export default function TravelPage({
                 </div>
 
                 <div className="lg:col-span-7 space-y-5">
-                  <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C25E41]">
-                    <Info className="h-4 w-4" />
+                  <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#4E8A28]">
+                    <Info className="h-4 w-4 text-[#70B642]" />
                     <span>未來國外行程展示版型</span>
                   </div>
 
@@ -261,17 +268,17 @@ export default function TravelPage({
                     待確認實際海外旅遊行程後，本區塊將依序展示「行程名稱」、「行程照片」、「出發日期」、「行程介紹」與「獨立詳情頁面／報名資訊」，目前尚未提供具體梯次，不作預先虛構上架。
                   </p>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-semibold text-[#3D5859]">
-                    <div className="rounded-xl bg-white border border-[#F7D9BA] p-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-semibold text-[#263F40]">
+                    <div className="rounded-xl bg-[#F7F8F5] border border-[#CFE4E4] p-3">
                       行程名稱（預留）
                     </div>
-                    <div className="rounded-xl bg-white border border-[#F7D9BA] p-3">
+                    <div className="rounded-xl bg-[#F7F8F5] border border-[#CFE4E4] p-3">
                       行程日期（預留）
                     </div>
-                    <div className="rounded-xl bg-white border border-[#F7D9BA] p-3">
+                    <div className="rounded-xl bg-[#F7F8F5] border border-[#CFE4E4] p-3">
                       集合地點（預留）
                     </div>
-                    <div className="rounded-xl bg-white border border-[#F7D9BA] p-3">
+                    <div className="rounded-xl bg-[#F7F8F5] border border-[#CFE4E4] p-3">
                       報名詳情（預留）
                     </div>
                   </div>
@@ -280,7 +287,7 @@ export default function TravelPage({
                     <button
                       type="button"
                       onClick={onOpenJoinModal}
-                      className="rounded-xl bg-[#286B6B] hover:bg-[#1E5555] text-white px-6 py-3 text-sm font-bold transition-colors cursor-pointer"
+                      className="rounded-xl bg-[#70B642] hover:bg-[#4E8A28] text-white px-6 py-3 text-sm font-bold transition-colors cursor-pointer"
                     >
                       預約接收最新旅遊通知
                     </button>
@@ -293,7 +300,7 @@ export default function TravelPage({
       )}
 
       {/* Existing Travel Memories & Notes */}
-      <section className="py-14 md:py-18 bg-[#EFF7F7]">
+      <section className="py-14 md:py-18 bg-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2">
             <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
@@ -308,9 +315,10 @@ export default function TravelPage({
             {travelMemories.map((mem) => (
               <div
                 key={mem.id}
-                className="rounded-3xl bg-white border border-[#CDE2E2] overflow-hidden shadow-xs"
+                className="relative rounded-3xl bg-[#F7F8F5] border border-[#70B642]/30 overflow-hidden shadow-xs"
               >
-                <div className="aspect-[16/10] bg-[#FFF8EC] overflow-hidden">
+                <div className="h-1.5 w-full bg-[#4F9D9D]" />
+                <div className="aspect-[16/10] bg-[#FFF9ED] overflow-hidden">
                   <img
                     src={mem.image}
                     alt={mem.title}
@@ -318,16 +326,17 @@ export default function TravelPage({
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <div className="p-6 space-y-2">
-                  <span className="text-xs font-bold text-[#C25E41]">{mem.date}</span>
+                <div className="p-6 space-y-2 bg-white">
+                  <span className="text-xs font-bold text-[#4E8A28]">{mem.date}</span>
                   <h3 className="text-xl font-bold text-[#263F40]">{mem.title}</h3>
                   <p className="text-base text-[#3D5859] leading-relaxed">{mem.description}</p>
                 </div>
               </div>
             ))}
 
-            <div className="rounded-3xl bg-white border border-[#CDE2E2] overflow-hidden flex flex-col shadow-xs">
-              <div className="aspect-[16/10] bg-[#FFF8EC] overflow-hidden">
+            <div className="relative rounded-3xl bg-[#F7F8F5] border border-[#F5C400] overflow-hidden flex flex-col shadow-xs">
+              <div className="h-1.5 w-full bg-[#F5C400]" />
+              <div className="aspect-[16/10] bg-[#FFF9ED] overflow-hidden">
                 <img
                   src={TIMELINE_DATA[1].image}
                   alt={TIMELINE_DATA[1].title}
@@ -335,8 +344,8 @@ export default function TravelPage({
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="p-6 space-y-2">
-                <span className="text-xs font-bold text-[#C25E41]">
+              <div className="p-6 space-y-2 bg-white flex-1">
+                <span className="text-xs font-bold text-[#D45F10]">
                   {TIMELINE_DATA[1].year} 年度足跡
                 </span>
                 <p className="text-base text-[#3D5859] leading-relaxed whitespace-pre-line">
