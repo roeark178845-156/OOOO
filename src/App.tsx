@@ -41,17 +41,17 @@ function NotFoundPage() {
         description="您造訪的網址不存在，歡迎返回玩美人生團隊首頁瀏覽各項服務。"
         canonical={`${SITE_BASE_URL}/`}
       />
-      <section className="py-24 bg-[#FFFFFF]">
+      <section className="py-24 bg-[#FFFCF7]">
         <div className="mx-auto max-w-xl px-5 text-center space-y-6">
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#263F40] font-wenkai">
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#286B6B] font-wenkai">
             找不到此頁面
           </h1>
-          <p className="text-base text-[#466162] font-noto">
+          <p className="text-base text-[#3D5859] font-noto">
             您輸入的網址可能已更動或不存在，請點選下方按鈕返回首頁。
           </p>
           <Link
             to="/"
-            className="inline-flex items-center space-x-2 rounded-2xl bg-[#347878] hover:bg-[#285F5F] text-white px-6 py-3 text-base font-bold transition-colors"
+            className="inline-flex items-center space-x-2 rounded-2xl bg-[#286B6B] hover:bg-[#1E5555] text-white px-6 py-3 text-base font-bold transition-colors"
           >
             <ArrowLeft className="h-4.5 w-4.5" />
             <span>回到首頁</span>
@@ -141,7 +141,7 @@ function AppShell() {
             <button
               type="button"
               onClick={() => setIsScheduleOpen(true)}
-              className="flex items-center space-x-2 rounded-full bg-[#347878] hover:bg-[#285F5F] text-white px-5 py-3.5 shadow-lg border-2 border-white transition-all hover:scale-105 cursor-pointer"
+              className="flex items-center space-x-2 rounded-full bg-[#286B6B] hover:bg-[#1E5555] text-white px-5 py-3.5 shadow-lg border-2 border-white transition-all hover:scale-105 cursor-pointer"
             >
               <Ticket className="h-5 w-5" />
               <span className="text-base font-black">
@@ -149,17 +149,17 @@ function AppShell() {
               </span>
             </button>
           ) : (
-            <div className="w-[90vw] sm:w-[350px] bg-white border border-[#CDE2E2] rounded-3xl p-5 shadow-2xl space-y-4">
-              <div className="flex items-center justify-between border-b border-[#CDE2E2] pb-2">
-                <h4 className="text-lg font-black text-[#263F40] flex items-center space-x-1.5">
-                  <Calendar className="h-5 w-5 text-[#347878]" />
+            <div className="w-[90vw] sm:w-[350px] bg-white border border-[#F7D9BA] rounded-3xl p-5 shadow-2xl space-y-4">
+              <div className="flex items-center justify-between border-b border-[#F7D9BA] pb-2">
+                <h4 className="text-lg font-black text-[#286B6B] flex items-center space-x-1.5">
+                  <Calendar className="h-5 w-5 text-[#C25E41]" />
                   <span>我的樂活日程</span>
                 </h4>
                 <button
                   type="button"
                   onClick={() => setIsScheduleOpen(false)}
                   aria-label="收合行程表"
-                  className="text-[#466162] hover:text-[#263F40] cursor-pointer"
+                  className="text-[#3D5859] hover:text-[#263F40] cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -169,30 +169,30 @@ function AppShell() {
                 {registeredEvents.map((evt) => (
                   <div
                     key={evt.id}
-                    className="p-3.5 rounded-xl bg-[#EFF7F7] border border-[#CDE2E2] space-y-1 relative group"
+                    className="p-3.5 rounded-xl bg-[#FFFCF7] border border-[#F7D9BA] space-y-1 relative group"
                   >
                     <button
                       type="button"
                       onClick={() => handleRegisterEvent(evt)}
-                      className="absolute top-2 right-2 text-xs font-semibold text-[#347878] hover:text-[#285F5F] cursor-pointer"
+                      className="absolute top-2 right-2 text-xs font-semibold text-[#C25E41] hover:text-[#286B6B] cursor-pointer"
                     >
                       取消預約
                     </button>
                     <p className="text-sm font-black text-[#263F40] pr-16">{evt.title}</p>
-                    <div className="flex items-center space-x-1.5 text-xs text-[#466162] font-bold">
-                      <Calendar className="h-3.5 w-3.5 text-[#347878]" />
+                    <div className="flex items-center space-x-1.5 text-xs text-[#3D5859] font-bold">
+                      <Calendar className="h-3.5 w-3.5 text-[#286B6B]" />
                       <span>{evt.date}</span>
                     </div>
-                    <div className="flex items-center space-x-1.5 text-xs text-[#466162] font-semibold">
-                      <MapPin className="h-3.5 w-3.5 text-[#347878]" />
+                    <div className="flex items-center space-x-1.5 text-xs text-[#3D5859] font-semibold">
+                      <MapPin className="h-3.5 w-3.5 text-[#EFA58B]" />
                       <span className="truncate max-w-[180px]">{evt.location}</span>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-2 border-t border-[#CDE2E2] flex flex-col items-center space-y-2">
-                <div className="flex items-center space-x-1 text-[11px] font-bold text-[#347878]">
+              <div className="pt-2 border-t border-[#F7D9BA] flex flex-col items-center space-y-2">
+                <div className="flex items-center space-x-1 text-[11px] font-bold text-[#286B6B]">
                   <CheckCircle className="h-3.5 w-3.5" />
                   <span>預約成功！報名資訊已幫您妥善暫存。</span>
                 </div>
@@ -202,7 +202,7 @@ function AppShell() {
                     setIsScheduleOpen(false);
                     setIsJoinModalOpen(true);
                   }}
-                  className="w-full rounded-xl bg-[#347878] hover:bg-[#285F5F] text-white py-2.5 text-sm font-bold text-center transition-colors shadow-xs cursor-pointer"
+                  className="w-full rounded-xl bg-[#286B6B] hover:bg-[#1E5555] text-white py-2.5 text-sm font-bold text-center transition-colors shadow-xs cursor-pointer"
                 >
                   確認填寫會員資料，完成保留 ➔
                 </button>

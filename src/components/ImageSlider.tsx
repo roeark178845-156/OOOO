@@ -134,7 +134,7 @@ export default function ImageSlider() {
           type="button"
           onClick={handlePrev}
           aria-label="Previous Slide"
-          className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-full bg-white/90 hover:bg-[#347878] text-[#263F40] hover:text-white shadow-md transition-colors cursor-pointer"
+          className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-full bg-white/90 hover:bg-[#286B6B] text-[#263F40] hover:text-white shadow-md transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-6 w-6 md:h-7 md:w-7" />
         </button>
@@ -144,7 +144,7 @@ export default function ImageSlider() {
           type="button"
           onClick={handleNext}
           aria-label="Next Slide"
-          className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-full bg-white/90 hover:bg-[#347878] text-[#263F40] hover:text-white shadow-md transition-colors cursor-pointer"
+          className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-full bg-white/90 hover:bg-[#286B6B] text-[#263F40] hover:text-white shadow-md transition-colors cursor-pointer"
         >
           <ChevronRight className="h-6 w-6 md:h-7 md:w-7" />
         </button>

@@ -27,17 +27,17 @@ export default function Footer() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           {/* Upper Left-Aligned Brand Intro */}
           <div className="max-w-3xl space-y-4 text-left">
-            <h2 className="text-2xl sm:text-[26px] font-bold text-[#263F40] tracking-tight">
+            <h2 className="text-2xl sm:text-[26px] font-bold text-[#286B6B] tracking-tight">
               玩美人生團隊
             </h2>
 
-            <p className="text-base sm:text-[17px] text-[#466162] leading-[1.85] font-normal">
+            <p className="text-base sm:text-[17px] text-[#3D5859] leading-[1.85] font-normal">
               玩美人生致力於推廣多元樂齡生活、豐富課程活動與公益關懷，透過學習、交流與實際行動，讓每個人都能活出精彩，也讓愛與善意延伸到社會每個角落。
             </p>
           </div>
 
           {/* Horizontal Divider */}
-          <hr className="my-8 border-t border-[#CDE2E2]" />
+          <hr className="my-8 border-t border-[#BBD8D8]" />
 
           {/* Lower Four Navigation Links & Copyright */}
           <div className="space-y-4 text-left">
@@ -56,7 +56,7 @@ export default function Footer() {
                   <Link
                     to={item.to}
                     onClick={() => handleLinkClick(item.to)}
-                    className="text-[#263F40] hover:text-[#347878] transition-colors duration-200 focus:outline-none focus-visible:underline"
+                    className="text-[#263F40] hover:text-[#286B6B] transition-colors duration-200 focus:outline-none focus-visible:underline"
                   >
                     {item.label}
                   </Link>
@@ -64,7 +64,7 @@ export default function Footer() {
               ))}
             </nav>
 
-            <p className="text-sm text-[#466162] font-medium">
+            <p className="text-sm text-[#3D5859] font-medium">
               © 2026 玩美人生 All Rights Reserved.
             </p>
           </div>

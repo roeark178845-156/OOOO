@@ -74,19 +74,19 @@ export default function GallerySmiles() {
   };
 
   return (
-    <section id="gallery" className="py-16 md:py-24 bg-[#EFF7F7] relative">
+    <section id="gallery" className="py-16 md:py-24 bg-[#FFF8EC] relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Header Block */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-[#CDE2E2]">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-[#F7D9BA]">
           <div className="space-y-4 text-center md:text-left">
-            <div className="inline-flex items-center space-x-2 rounded-full bg-white border border-[#CDE2E2] px-4 py-1 text-sm font-bold text-[#347878]">
+            <div className="inline-flex items-center space-x-2 rounded-full bg-[#FFF1D9] border border-[#F7D9BA] px-4 py-1 text-sm font-bold text-[#C25E41]">
               <span>😊 留下幸福・點亮精彩</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#263F40] tracking-tight font-wenkai">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#286B6B] tracking-tight font-wenkai">
               大家的笑容
             </h2>
-            <p className="text-base text-[#466162] font-semibold max-w-lg">
+            <p className="text-base text-[#3D5859] font-semibold max-w-lg">
               看見每一張燦爛的笑臉、專注的眼神，這就是我們攜手旅行與學習最棒的收穫。
             </p>
           </div>
@@ -95,7 +95,7 @@ export default function GallerySmiles() {
             <button
               type="button"
               onClick={() => setIsUploadOpen(!isUploadOpen)}
-              className="flex items-center space-x-2 rounded-2xl bg-[#347878] hover:bg-[#285F5F] text-white px-5 py-3 text-base font-bold shadow-xs transition-colors cursor-pointer"
+              className="flex items-center space-x-2 rounded-2xl bg-[#286B6B] hover:bg-[#1E5555] text-white px-5 py-3 text-base font-bold shadow-xs transition-colors cursor-pointer"
             >
               <PlusCircle className="h-5 w-5" />
               <span>分享我的精彩笑容</span>
@@ -112,8 +112,8 @@ export default function GallerySmiles() {
               onClick={() => setActiveCategory(tab.id)}
               className={`flex items-center space-x-1.5 px-4.5 py-2.5 rounded-full text-base font-bold transition-colors border cursor-pointer ${
                 activeCategory === tab.id
-                  ? "bg-[#347878] border-[#347878] text-white shadow-xs"
-                  : "bg-white border-[#CDE2E2] text-[#263F40] hover:bg-white/80"
+                  ? "bg-[#286B6B] border-[#286B6B] text-white shadow-xs"
+                  : "bg-white border-[#F7D9BA] text-[#263F40] hover:bg-[#FFF1D9]/60"
               }`}
             >
               <span>{tab.emoji}</span>
@@ -124,16 +124,16 @@ export default function GallerySmiles() {
 
         {/* Upload Form (Expandable) */}
         {isUploadOpen && (
-          <div className="mt-8 p-6 sm:p-8 bg-white border border-[#CDE2E2] rounded-3xl max-w-2xl mx-auto shadow-lg">
-            <div className="flex items-center justify-between border-b border-[#CDE2E2] pb-3 mb-6">
-              <h3 className="text-xl font-bold text-[#263F40] flex items-center space-x-2">
-                <Smile className="h-6 w-6 text-[#347878]" />
+          <div className="mt-8 p-6 sm:p-8 bg-white border border-[#F7D9BA] rounded-3xl max-w-2xl mx-auto shadow-lg">
+            <div className="flex items-center justify-between border-b border-[#F7D9BA] pb-3 mb-6">
+              <h3 className="text-xl font-bold text-[#286B6B] flex items-center space-x-2">
+                <Smile className="h-6 w-6 text-[#C25E41]" />
                 <span>分享您的樂活精彩瞬間</span>
               </h3>
               <button 
                 type="button"
                 onClick={() => setIsUploadOpen(false)}
-                className="text-[#466162] hover:text-[#263F40] cursor-pointer"
+                className="text-[#3D5859] hover:text-[#263F40] cursor-pointer"
               >
                 <X className="h-6 w-6" />
               </button>
@@ -142,7 +142,7 @@ export default function GallerySmiles() {
             <form onSubmit={handleMockUpload} className="space-y-4">
               <div>
                 <label className="block text-sm font-bold text-[#263F40] mb-1">
-                  📸 回憶標題 <span className="text-[#347878]">*</span>
+                  📸 回憶標題 <span className="text-[#C25E41]">*</span>
                 </label>
                 <input
                   type="text"
@@ -150,7 +150,7 @@ export default function GallerySmiles() {
                   placeholder="例如：第一次挑戰書法大合影"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full rounded-xl border border-[#CDE2E2] p-3 text-base font-medium text-[#263F40] focus:border-[#347878] focus:outline-none"
+                  className="w-full rounded-xl border border-[#F7D9BA] p-3 text-base font-medium text-[#263F40] focus:border-[#286B6B] focus:outline-none"
                 />
               </div>
 
@@ -162,7 +162,7 @@ export default function GallerySmiles() {
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
-                    className="w-full rounded-xl border border-[#CDE2E2] p-3 text-base font-bold text-[#263F40] focus:border-[#347878] focus:outline-none"
+                    className="w-full rounded-xl border border-[#F7D9BA] p-3 text-base font-bold text-[#263F40] focus:border-[#286B6B] focus:outline-none"
                   >
                     <option value="travel">✈️ 樂活旅遊</option>
                     <option value="course">📚 樂活課程</option>
@@ -181,14 +181,14 @@ export default function GallerySmiles() {
                     placeholder="可貼上任何公開的圖片網址"
                     value={newImgUrl}
                     onChange={(e) => setNewImgUrl(e.target.value)}
-                    className="w-full rounded-xl border border-[#CDE2E2] p-3 text-sm font-medium text-[#263F40] focus:border-[#347878] focus:outline-none"
+                    className="w-full rounded-xl border border-[#F7D9BA] p-3 text-sm font-medium text-[#263F40] focus:border-[#286B6B] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-bold text-[#263F40] mb-1">
-                  ✍️ 感動心情與分享說明 <span className="text-[#347878]">*</span>
+                  ✍️ 感動心情與分享說明 <span className="text-[#C25E41]">*</span>
                 </label>
                 <textarea
                   required
@@ -196,21 +196,21 @@ export default function GallerySmiles() {
                   placeholder="跟大家分享這個活動好玩、感動的地方吧！"
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
-                  className="w-full rounded-xl border border-[#CDE2E2] p-3 text-base font-medium text-[#263F40] focus:border-[#347878] focus:outline-none"
+                  className="w-full rounded-xl border border-[#F7D9BA] p-3 text-base font-medium text-[#263F40] focus:border-[#286B6B] focus:outline-none"
                 ></textarea>
               </div>
 
               <div className="flex space-x-3 pt-2">
                 <button
                   type="submit"
-                  className="flex-1 rounded-xl bg-[#347878] hover:bg-[#285F5F] text-white py-3 text-base font-bold shadow-xs transition-colors cursor-pointer"
+                  className="flex-1 rounded-xl bg-[#286B6B] hover:bg-[#1E5555] text-white py-3 text-base font-bold shadow-xs transition-colors cursor-pointer"
                 >
                   確認上傳，同步到下方回憶牆 ➔
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsUploadOpen(false)}
-                  className="rounded-xl border border-[#CDE2E2] text-[#263F40] px-6 py-3 text-base font-bold hover:bg-[#EFF7F7] cursor-pointer"
+                  className="rounded-xl border border-[#F7D9BA] text-[#263F40] px-6 py-3 text-base font-bold hover:bg-[#FFF8EC] cursor-pointer"
                 >
                   取消
                 </button>
@@ -227,7 +227,7 @@ export default function GallerySmiles() {
               <div 
                 key={item.id}
                 onClick={() => setSelectedPhoto(item)}
-                className="group relative cursor-pointer overflow-hidden rounded-3xl border border-[#CDE2E2] bg-white shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:shadow-[0_12px_28px_-10px_rgba(38,63,64,0.14)] hover:-translate-y-1 transition-all duration-300"
+                className="group relative cursor-pointer overflow-hidden rounded-3xl border border-[#F7D9BA] bg-white shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:shadow-[0_12px_28px_-10px_rgba(38,63,64,0.14)] hover:border-[#4F9D9D] hover:-translate-y-1 transition-all duration-300"
               >
                 {/* Photo frame */}
                 <div className="relative aspect-4/3 w-full overflow-hidden bg-gray-100">
@@ -310,30 +310,30 @@ export default function GallerySmiles() {
 
                 {/* Info Overlay Panel */}
                 <div className="p-5 space-y-2">
-                  <div className="flex items-center justify-between text-xs text-[#466162]/85 font-bold">
+                  <div className="flex items-center justify-between text-xs text-[#3D5859]/85 font-bold">
                     <div className="flex items-center space-x-1">
-                      <Calendar className="h-3.5 w-3.5 text-[#347878]" />
+                      <Calendar className="h-3.5 w-3.5 text-[#286B6B]" />
                       <span>{item.date}</span>
                     </div>
                     <span>點擊放大</span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#263F40] line-clamp-1 group-hover:text-[#347878] transition-colors">
+                  <h3 className="text-lg font-bold text-[#263F40] line-clamp-1 group-hover:text-[#286B6B] transition-colors">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm text-[#466162] font-medium line-clamp-2">
+                  <p className="text-sm text-[#3D5859] font-medium line-clamp-2">
                     {item.description || "大家玩得不亦樂乎，幸福回憶留在心中。"}
                   </p>
 
                   {/* Like Button */}
-                  <div className="flex justify-end pt-2 border-t border-[#CDE2E2]/60 mt-2">
+                  <div className="flex justify-end pt-2 border-t border-[#F7D9BA]/70 mt-2">
                     <button
                       type="button"
                       onClick={(e) => handleLike(item.id, e)}
-                      className="flex items-center space-x-1.5 rounded-full px-3 py-1 bg-[#EFF7F7] text-[#347878] border border-[#CDE2E2] hover:bg-[#4F9D9D]/20 text-xs font-bold transition-colors cursor-pointer"
+                      className="flex items-center space-x-1.5 rounded-full px-3 py-1 bg-[#FFF1D9] text-[#C25E41] border border-[#F7D9BA] hover:bg-[#F7D9BA]/70 text-xs font-bold transition-colors cursor-pointer"
                     >
-                      <Heart className="h-3.5 w-3.5 fill-[#347878]" />
+                      <Heart className="h-3.5 w-3.5 fill-[#EFA58B] text-[#C25E41]" />
                       <span>送花按讚 ({likeCount})</span>
                     </button>
                   </div>
@@ -345,10 +345,10 @@ export default function GallerySmiles() {
 
         {/* Empty placeholder */}
         {filteredMemories.length === 0 && (
-          <div className="mt-12 text-center p-12 bg-white rounded-3xl border border-[#CDE2E2] max-w-md mx-auto">
+          <div className="mt-12 text-center p-12 bg-white rounded-3xl border border-[#F7D9BA] max-w-md mx-auto">
             <span className="text-5xl">📷</span>
             <p className="mt-4 text-lg font-bold text-[#263F40]">這個分類目前還沒有回憶喔</p>
-            <p className="text-sm text-[#466162] font-semibold mt-1">歡迎點擊上方按鈕，分享您的第一張燦爛笑臉！</p>
+            <p className="text-sm text-[#3D5859] font-semibold mt-1">歡迎點擊上方按鈕，分享您的第一張燦爛笑臉！</p>
           </div>
         )}
 
@@ -435,36 +435,36 @@ export default function GallerySmiles() {
                 {/* Details side Panel */}
                 <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                   <div className="space-y-4">
-                    <span className="inline-block rounded-xl bg-[#EFF7F7] border border-[#CDE2E2] text-xs font-bold text-[#347878] px-3 py-1">
+                    <span className="inline-block rounded-xl bg-[#FFF1D9] border border-[#F7D9BA] text-xs font-bold text-[#C25E41] px-3 py-1">
                       樂活大家庭回憶錄
                     </span>
                     
-                    <h3 className="text-2xl font-extrabold text-[#263F40] leading-tight font-wenkai">
+                    <h3 className="text-2xl font-extrabold text-[#286B6B] leading-tight font-wenkai">
                       {selectedPhoto.title}
                     </h3>
 
-                    <div className="flex items-center space-x-2 text-sm text-[#466162] font-bold">
-                      <Calendar className="h-4.5 w-4.5 text-[#347878]" />
+                    <div className="flex items-center space-x-2 text-sm text-[#3D5859] font-bold">
+                      <Calendar className="h-4.5 w-4.5 text-[#286B6B]" />
                       <span>記錄時間：{selectedPhoto.date}</span>
                     </div>
 
-                    <p className="text-base text-[#466162] font-medium leading-relaxed bg-[#EFF7F7] p-4 rounded-2xl border border-[#CDE2E2]">
+                    <p className="text-base text-[#3D5859] font-medium leading-relaxed bg-[#FFFCF7] p-4 rounded-2xl border border-[#F7D9BA]">
                       {selectedPhoto.description || "大家在這個活動中度過了無與倫比的美好時光，心連著心，共同寫下暖意洋洋的樂活故事。"}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-[#CDE2E2]">
-                    <div className="flex items-center space-x-1.5 text-[#347878] font-bold text-sm">
-                      <Smile className="h-5 w-5" />
+                  <div className="flex items-center justify-between pt-4 border-t border-[#F7D9BA]">
+                    <div className="flex items-center space-x-1.5 text-[#286B6B] font-bold text-sm">
+                      <Smile className="h-5 w-5 text-[#EFA58B]" />
                       <span>樂活幸福學堂</span>
                     </div>
 
                     <button
                       type="button"
                       onClick={(e) => handleLike(selectedPhoto.id, e)}
-                      className="flex items-center space-x-1.5 rounded-full px-4 py-2 bg-[#EFF7F7] text-[#347878] border border-[#CDE2E2] hover:bg-[#4F9D9D]/20 text-sm font-bold transition-colors cursor-pointer"
+                      className="flex items-center space-x-1.5 rounded-full px-4 py-2 bg-[#FFF1D9] text-[#C25E41] border border-[#F7D9BA] hover:bg-[#F7D9BA]/70 text-sm font-bold transition-colors cursor-pointer"
                     >
-                      <Heart className="h-4 w-4 fill-[#347878]" />
+                      <Heart className="h-4 w-4 fill-[#EFA58B] text-[#C25E41]" />
                       <span>真棒！送朵小紅花 ({likes[selectedPhoto.id] || 0})</span>
                     </button>
                   </div>

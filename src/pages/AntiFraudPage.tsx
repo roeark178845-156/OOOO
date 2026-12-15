@@ -82,60 +82,86 @@ export default function AntiFraudPage() {
       />
 
       {/* Page Title Hero */}
-      <section className="bg-[#FFFFFF] pt-14 pb-10">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-[#FFFCF7] pt-14 pb-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF1D9]/70"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-sm font-bold text-[#347878] font-noto tracking-wider">
-              全齡共好・財產防護教育專區
-            </p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#263F40] font-wenkai">
+            <div className="inline-flex items-center space-x-2">
+              <span className="h-1.5 w-6 rounded-full bg-[#EFA58B]" />
+              <p className="text-sm font-bold text-[#C25E41] font-noto tracking-wider">
+                全齡共好・財產防護教育專區
+              </p>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-black text-[#286B6B] font-wenkai">
               防詐宣導
             </h1>
-            <p className="text-lg sm:text-xl text-[#466162] leading-relaxed font-noto">
+            <p className="text-lg sm:text-xl text-[#3D5859] leading-relaxed font-noto">
               提供樂齡族群與家庭實用的防詐教育觀念、圖解宣導與政府官方防詐查詢入口。
             </p>
           </div>
         </div>
       </section>
 
-      <WaveDivider variant="gentle" fillColor="#EFF7F7" className="bg-[#FFFFFF]" />
+      <WaveDivider variant="gentle" fillColor="#FFF8EC" className="bg-[#FFFCF7]" />
 
       {/* Existing AntiFraud Visual Carousel & 165 Steps Lightbox */}
       <AntiFraud />
 
       {/* Four Educational Guides */}
-      <section className="py-14 md:py-18 bg-[#FFFFFF] border-t border-[#CDE2E2]">
+      <section className="py-14 md:py-18 bg-[#FFFFFF] border-t border-[#F7D9BA]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#263F40] font-wenkai">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
               防詐教育與安全守則
             </h2>
-            <p className="text-base text-[#466162] font-noto">
+            <p className="text-base text-[#3D5859] font-noto">
               掌握常見詐騙手法與保護個人資料原則，與家人共同建立安全防線。
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {EDUCATION_TOPICS.map((topic) => {
+            {EDUCATION_TOPICS.map((topic, index) => {
               const Icon = topic.icon;
+              const isWarm = index % 2 === 0;
               return (
                 <article
                   key={topic.id}
-                  className="rounded-3xl bg-[#EFF7F7] border border-[#CDE2E2] p-6 sm:p-8 space-y-4"
+                  className={`rounded-3xl border p-6 sm:p-8 space-y-4 ${
+                    isWarm
+                      ? "bg-[#FFFCF7] border-[#F7D9BA]"
+                      : "bg-[#EFF7F7] border-[#CDE2E2]"
+                  }`}
                 >
                   <div className="flex items-center space-x-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white border border-[#CDE2E2] text-[#263F40]">
-                      <Icon className="h-5.5 w-5.5 text-[#347878]" />
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-white border ${
+                        isWarm ? "border-[#F7D9BA]" : "border-[#CDE2E2]"
+                      }`}
+                    >
+                      <Icon
+                        className={`h-5.5 w-5.5 ${
+                          isWarm ? "text-[#C25E41]" : "text-[#286B6B]"
+                        }`}
+                      />
                     </div>
                     <h3 className="text-xl sm:text-2xl font-bold text-[#263F40] font-wenkai">
                       {topic.title}
                     </h3>
                   </div>
 
-                  <ul className="space-y-3 text-base text-[#466162] leading-relaxed font-noto">
+                  <ul className="space-y-3 text-base text-[#3D5859] leading-relaxed font-noto">
                     {topic.points.map((point, idx) => (
                       <li key={idx} className="flex items-start space-x-2">
-                        <span className="text-[#347878] font-bold mt-0.5">•</span>
+                        <span
+                          className={`font-bold mt-0.5 ${
+                            isWarm ? "text-[#EFA58B]" : "text-[#286B6B]"
+                          }`}
+                        >
+                          •
+                        </span>
                         <span>{point}</span>
                       </li>
                     ))}
@@ -148,20 +174,20 @@ export default function AntiFraudPage() {
       </section>
 
       {/* Official Anti-Fraud Government Resources */}
-      <section className="py-14 md:py-18 bg-[#EFF7F7] border-t border-[#CDE2E2]">
+      <section className="py-14 md:py-18 bg-[#FFF8EC] border-t border-[#F7D9BA]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#263F40] font-wenkai">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
                 官方防詐資源
               </h2>
-              <p className="text-base text-[#466162] font-noto">
+              <p className="text-base text-[#3D5859] font-noto">
                 以下連結前往中華民國政府主管機關公開防詐網站供民眾查證參考（本頁面僅提供公開資訊宣導與導覽，非屬官方授權或合作背書）。
               </p>
             </div>
 
-            <div className="inline-flex items-center space-x-2.5 rounded-2xl bg-white border border-[#CDE2E2] px-5 py-3 text-[#263F40] font-bold">
-              <PhoneCall className="h-5 w-5 text-[#347878]" />
+            <div className="inline-flex items-center space-x-2.5 rounded-2xl bg-[#FFF1D9] border border-[#EFA58B] px-5 py-3 text-[#263F40] font-bold">
+              <PhoneCall className="h-5 w-5 text-[#C25E41]" />
               <span>24 小時反詐騙諮詢專線：165 ／ 報案專線：110</span>
             </div>
           </div>
@@ -173,21 +199,21 @@ export default function AntiFraudPage() {
                 href={res.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-3xl bg-white border border-[#CDE2E2] p-6 sm:p-7 flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:border-[#347878] hover:-translate-y-0.5 transition-all"
+                className="group rounded-3xl bg-white border border-[#CDE2E2] p-6 sm:p-7 flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:border-[#286B6B] hover:-translate-y-0.5 transition-all"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-bold text-[#263F40] group-hover:text-[#347878] transition-colors">
+                    <h3 className="text-lg font-bold text-[#263F40] group-hover:text-[#286B6B] transition-colors">
                       {res.name}
                     </h3>
-                    <ExternalLink className="h-4.5 w-4.5 text-[#347878] shrink-0" />
+                    <ExternalLink className="h-4.5 w-4.5 text-[#286B6B] shrink-0" />
                   </div>
-                  <p className="text-sm text-[#466162] leading-relaxed font-noto">
+                  <p className="text-sm text-[#3D5859] leading-relaxed font-noto">
                     {res.description}
                   </p>
                 </div>
 
-                <span className="text-xs font-bold text-[#347878] break-all">
+                <span className="text-xs font-bold text-[#286B6B] break-all">
                   {res.url}
                 </span>
               </a>

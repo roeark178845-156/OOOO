@@ -3,14 +3,23 @@
 :root {
   --brand-primary: #4F9D9D;
   --brand-primary-light: #74B5B5;
+  --brand-deep: #286B6B;
+  --brand-deep-hover: #1E5555;
   --bg-primary: #FFFFFF;
+  --bg-warm-white: #FFFCF7;
+  --bg-cream: #FFF8EC;
+  --bg-cream-strong: #FFF1D9;
   --bg-soft: #EFF7F7;
-  --bg-hero-stage: #E4F1F1;
+  --bg-hero-stage: #4F9D9D;
+  --accent-coral: #EFA58B;
+  --accent-coral-text: #C25E41;
+  --accent-apricot: #F7D9BA;
   --text-dark: #263F40;
-  --text-body: #466162;
-  --btn-accent: #347878;
-  --btn-accent-hover: #285F5F;
+  --text-body: #3D5859;
+  --btn-accent: #286B6B;
+  --btn-accent-hover: #1E5555;
   --border-soft: #CDE2E2;
+  --border-warm: #F7D9BA;
   --font-noto-sans-tc: "Noto Sans TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 

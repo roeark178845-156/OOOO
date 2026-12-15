@@ -54,50 +54,61 @@ export default function CoursesPage({
       />
 
       {/* Page Title Hero */}
-      <section className="bg-[#FFFFFF] pt-14 pb-10">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-[#FFFCF7] pt-14 pb-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF1D9]/70"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-sm font-bold text-[#347878] font-noto tracking-wider">
-              多元學習・收穫滿滿
-            </p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#263F40] font-wenkai">
+            <div className="inline-flex items-center space-x-2">
+              <span className="h-1.5 w-6 rounded-full bg-[#EFA58B]" />
+              <p className="text-sm font-bold text-[#C25E41] font-noto tracking-wider">
+                多元學習・收穫滿滿
+              </p>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-black text-[#286B6B] font-wenkai">
               玩美課程
             </h1>
-            <p className="text-lg sm:text-xl text-[#466162] leading-relaxed font-noto">
+            <p className="text-lg sm:text-xl text-[#3D5859] leading-relaxed font-noto">
               {courseCategory?.description}
             </p>
           </div>
         </div>
       </section>
 
-      <WaveDivider variant="gentle" fillColor="#EFF7F7" className="bg-[#FFFFFF]" />
+      <WaveDivider variant="gentle" fillColor="#FFF8EC" className="bg-[#FFFCF7]" />
 
       {/* Course Intro Block */}
-      <section className="py-12 md:py-16 bg-[#EFF7F7]">
+      <section className="py-12 md:py-16 bg-[#FFF8EC]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center space-x-2 text-base font-bold text-[#263F40]">
-                <BookOpen className="h-5 w-5 text-[#347878]" />
+              <div className="inline-flex items-center space-x-2 text-base font-bold text-[#286B6B]">
+                <BookOpen className="h-5 w-5 text-[#C25E41]" />
                 <h2>課程介紹</h2>
               </div>
-              <p className="text-lg text-[#466162] leading-relaxed font-noto">
+              <p className="text-lg text-[#3D5859] leading-relaxed font-noto">
                 {courseService?.description}
               </p>
-              <p className="text-base text-[#466162] leading-relaxed font-noto">
+              <p className="text-base text-[#3D5859] leading-relaxed font-noto">
                 小班制教學，講師親切溫柔有耐心。課堂上互相陪伴、課後攜手旅遊，結識相伴一生的真摯摯友。
               </p>
             </div>
 
-            <div className="lg:col-span-5 rounded-3xl bg-white border border-[#CDE2E2] p-6 space-y-3 shadow-xs">
-              <h3 className="text-lg font-bold text-[#263F40] font-noto">
+            <div className="lg:col-span-5 rounded-3xl bg-white border border-[#F7D9BA] p-6 space-y-3 shadow-xs">
+              <h3 className="text-lg font-bold text-[#286B6B] font-noto">
                 課程特色方向
               </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base font-semibold text-[#466162]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base font-semibold text-[#263F40]">
                 {courseCategory?.details.map((item, idx) => (
                   <li
                     key={idx}
-                    className="bg-[#EFF7F7] rounded-xl border border-[#CDE2E2] px-4 py-3"
+                    className={`rounded-xl border px-4 py-3 ${
+                      idx % 2 === 0
+                        ? "bg-[#FFF1D9]/65 border-[#F7D9BA]"
+                        : "bg-[#EFF7F7] border-[#CDE2E2]"
+                    }`}
                   >
                     {item}
                   </li>
@@ -111,12 +122,12 @@ export default function CoursesPage({
       {/* Course List Container & Detail Entry */}
       <section className="py-14 md:py-20 bg-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-10">
-          <div className="border-b border-[#CDE2E2] pb-5">
+          <div className="border-b border-[#F7D9BA] pb-5">
             <div className="space-y-1.5">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#263F40] font-wenkai">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
                 課程列表
               </h2>
-              <p className="text-base text-[#466162] font-noto">
+              <p className="text-base text-[#3D5859] font-noto">
                 保留目前網站已公布之課程資料；點擊「查看課程詳情」可瀏覽完整資訊與報名入口。
               </p>
             </div>
@@ -128,7 +139,7 @@ export default function CoursesPage({
               return (
                 <article
                   key={course.id}
-                  className="flex flex-col rounded-3xl bg-[#EFF7F7] border border-[#CDE2E2] overflow-hidden shadow-[0_6px_20px_-8px_rgba(74,59,64,0.08)] hover:shadow-[0_12px_28px_-10px_rgba(74,59,64,0.14)] hover:-translate-y-1 transition-all duration-200"
+                  className="flex flex-col rounded-3xl bg-[#FFFCF7] border border-[#CDE2E2] overflow-hidden shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:shadow-[0_12px_28px_-10px_rgba(38,63,64,0.14)] hover:border-[#4F9D9D] hover:-translate-y-1 transition-all duration-200"
                 >
                   <div className="aspect-[16/10] w-full bg-white overflow-hidden">
                     <img
@@ -145,7 +156,7 @@ export default function CoursesPage({
 
                   <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between space-y-5 bg-white">
                     <div className="space-y-3">
-                      <div className="flex items-center gap-2 text-sm text-[#347878] font-semibold">
+                      <div className="flex items-center gap-2 text-sm text-[#C25E41] font-bold">
                         <span>樂活課程</span>
                         <span aria-hidden="true">·</span>
                         <span>剩餘 {course.slots} / 限 {course.maxSlots} 位</span>
@@ -155,32 +166,32 @@ export default function CoursesPage({
                         {course.title}
                       </h3>
 
-                      <div className="space-y-1.5 text-sm text-[#466162] font-medium">
+                      <div className="space-y-1.5 text-sm text-[#3D5859] font-medium">
                         <div className="flex items-center space-x-2">
-                          <Calendar className="h-4 w-4 text-[#347878] shrink-0" />
+                          <Calendar className="h-4 w-4 text-[#286B6B] shrink-0" />
                           <span>
                             {course.date}（{course.time}）
                           </span>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <MapPin className="h-4 w-4 text-[#347878] shrink-0" />
+                          <MapPin className="h-4 w-4 text-[#EFA58B] shrink-0" />
                           <span>{course.location}</span>
                         </div>
                       </div>
 
-                      <p className="text-base text-[#466162] leading-relaxed font-noto">
+                      <p className="text-base text-[#3D5859] leading-relaxed font-noto">
                         {course.description}
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-[#CDE2E2] flex flex-wrap items-center gap-3">
+                    <div className="pt-4 border-t border-[#F7D9BA] flex flex-wrap items-center gap-3">
                       <button
                         type="button"
                         onClick={() => setSelectedCourse(course)}
-                        className="flex items-center space-x-1.5 rounded-xl border border-[#347878] text-[#263F40] hover:bg-[#EFF7F7] px-4 py-2.5 text-sm font-bold transition-colors cursor-pointer"
+                        className="flex items-center space-x-1.5 rounded-xl bg-[#FFF8EC] border border-[#EFA58B] text-[#263F40] hover:bg-[#FFF1D9] px-4 py-2.5 text-sm font-bold transition-colors cursor-pointer"
                       >
                         <span>查看課程詳情</span>
-                        <ArrowRight className="h-4 w-4 text-[#347878]" />
+                        <ArrowRight className="h-4 w-4 text-[#C25E41]" />
                       </button>
 
                       <button
@@ -189,7 +200,7 @@ export default function CoursesPage({
                         className={`flex items-center space-x-1.5 rounded-xl px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer ${
                           isRegistered
                             ? "bg-[#EFF7F7] text-[#263F40] border border-[#CDE2E2] hover:bg-[#CDE2E2]"
-                            : "bg-[#347878] hover:bg-[#285F5F] text-white"
+                            : "bg-[#286B6B] hover:bg-[#1E5555] text-white"
                         }`}
                       >
                         {isRegistered && <Check className="h-4 w-4" />}
@@ -202,16 +213,16 @@ export default function CoursesPage({
             })}
 
             {/* Expandable Placeholder Container for Future Courses */}
-            <div className="flex flex-col justify-center rounded-3xl border border-dashed border-[#4F9D9D] bg-[#EFF7F7]/70 p-6 sm:p-8">
+            <div className="flex flex-col justify-center rounded-3xl border border-dashed border-[#EFA58B] bg-[#FFFCF7] p-6 sm:p-8">
               <div className="space-y-3">
-                <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#347878]">
+                <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C25E41]">
                   <Info className="h-4 w-4" />
                   <span>後續課程擴充版位</span>
                 </div>
-                <h3 className="text-2xl font-bold text-[#263F40] font-wenkai">
+                <h3 className="text-2xl font-bold text-[#286B6B] font-wenkai">
                   更多新課程資料籌備更新中
                 </h3>
-                <p className="text-base text-[#466162] leading-relaxed font-noto">
+                <p className="text-base text-[#3D5859] leading-relaxed font-noto">
                   此區塊預留為後續新增各期玩美課程之展示容器（包含課程名稱、開課日期、地點、名額與報名詳情入口），待團隊正式確認新課程後即會更新上架。
                 </p>
               </div>
@@ -224,10 +235,10 @@ export default function CoursesPage({
       <section className="py-14 md:py-20 bg-[#EFF7F7]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-12">
           <div className="space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#263F40] font-wenkai">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
               既有課程紀錄與學習足跡
             </h2>
-            <p className="text-base text-[#466162] font-noto">
+            <p className="text-base text-[#3D5859] font-noto">
               整理自目前網站已公開之課程剪影與年度紀錄。
             </p>
           </div>
@@ -238,7 +249,7 @@ export default function CoursesPage({
                 key={item.id}
                 className="rounded-3xl bg-white border border-[#CDE2E2] overflow-hidden flex flex-col sm:flex-row shadow-xs hover:-translate-y-0.5 transition-transform"
               >
-                <div className="sm:w-48 aspect-4/3 sm:aspect-auto shrink-0 bg-[#EFF7F7]">
+                <div className="sm:w-48 aspect-4/3 sm:aspect-auto shrink-0 bg-[#FFF8EC]">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -247,9 +258,9 @@ export default function CoursesPage({
                   />
                 </div>
                 <div className="p-5 flex flex-col justify-center space-y-2">
-                  <span className="text-xs font-bold text-[#347878]">{item.date}</span>
+                  <span className="text-xs font-bold text-[#C25E41]">{item.date}</span>
                   <h3 className="text-lg font-bold text-[#263F40]">{item.title}</h3>
-                  <p className="text-sm text-[#466162] leading-relaxed">{item.description}</p>
+                  <p className="text-sm text-[#3D5859] leading-relaxed">{item.description}</p>
                 </div>
               </div>
             ))}
@@ -259,10 +270,10 @@ export default function CoursesPage({
             {courseTimelineNotes.map((note) => (
               <div
                 key={note.year}
-                className="rounded-2xl bg-white border border-[#CDE2E2] p-6 space-y-2 shadow-xs"
+                className="rounded-2xl bg-white border border-[#F7D9BA] p-6 space-y-2 shadow-xs"
               >
-                <span className="text-lg font-bold text-[#347878]">{note.year}</span>
-                <p className="text-sm text-[#466162] leading-relaxed whitespace-pre-line">
+                <span className="text-lg font-black text-[#286B6B]">{note.year}</span>
+                <p className="text-sm text-[#3D5859] leading-relaxed whitespace-pre-line">
                   {note.text}
                 </p>
               </div>
@@ -278,19 +289,19 @@ export default function CoursesPage({
           onClick={() => setSelectedCourse(null)}
         >
           <div
-            className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#CDE2E2]"
+            className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#F7D9BA]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedCourse(null)}
               aria-label="關閉課程詳情"
-              className="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-white/95 text-[#263F40] flex items-center justify-center shadow hover:bg-[#EFF7F7] cursor-pointer"
+              className="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-white/95 text-[#263F40] flex items-center justify-center shadow hover:bg-[#FFF8EC] cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="aspect-[16/9] w-full bg-[#EFF7F7]">
+            <div className="aspect-[16/9] w-full bg-[#FFF8EC]">
               <img
                 src={selectedCourse.image}
                 alt={selectedCourse.title}
@@ -301,46 +312,45 @@ export default function CoursesPage({
 
             <div className="p-6 sm:p-8 space-y-5">
               <div className="space-y-2">
-                <span className="text-xs font-bold text-[#347878]">課程詳情</span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#263F40] font-wenkai">
+                <span className="text-xs font-bold text-[#C25E41]">課程詳情</span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#286B6B] font-wenkai">
                   {selectedCourse.title}
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#466162] bg-[#EFF7F7] p-4 rounded-2xl border border-[#CDE2E2]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#3D5859] bg-[#FFF8EC] p-4 rounded-2xl border border-[#F7D9BA]">
                 <div className="flex items-center space-x-2">
-                  <Calendar className="h-4 w-4 text-[#347878] shrink-0" />
+                  <Calendar className="h-4 w-4 text-[#286B6B] shrink-0" />
                   <span>開課日期：{selectedCourse.date}</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Clock className="h-4 w-4 text-[#347878] shrink-0" />
+                  <Clock className="h-4 w-4 text-[#286B6B] shrink-0" />
                   <span>上課時段：{selectedCourse.time}</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <MapPin className="h-4 w-4 text-[#347878] shrink-0" />
+                  <MapPin className="h-4 w-4 text-[#C25E41] shrink-0" />
                   <span>上課地點：{selectedCourse.location}</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Users className="h-4 w-4 text-[#347878] shrink-0" />
+                  <Users className="h-4 w-4 text-[#286B6B] shrink-0" />
                   <span>
                     名額狀況：剩餘 {selectedCourse.slots} / 限 {selectedCourse.maxSlots} 位
                   </span>
                 </div>
               </div>
 
-              <p className="text-base text-[#466162] leading-relaxed font-noto">
+              <p className="text-base text-[#3D5859] leading-relaxed font-noto">
                 {selectedCourse.description}
               </p>
 
-              <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-[#CDE2E2]">
-
+              <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-[#F7D9BA]">
                 <button
                   type="button"
                   onClick={() => {
                     onRegisterEvent(selectedCourse);
                     setSelectedCourse(null);
                   }}
-                  className="rounded-xl bg-[#347878] hover:bg-[#285F5F] text-white px-6 py-3 text-sm font-bold transition-colors cursor-pointer"
+                  className="rounded-xl bg-[#286B6B] hover:bg-[#1E5555] text-white px-6 py-3 text-sm font-bold transition-colors cursor-pointer"
                 >
                   {registeredEventIds.includes(selectedCourse.id)
                     ? "取消預約此課程"
