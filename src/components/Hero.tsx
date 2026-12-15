@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, useCallback, TouchEvent } from "react";
 import { ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
 import WaveDivider from "./WaveDivider";
 
 export interface HeroSlideItem {
@@ -50,16 +49,16 @@ export const HERO_SLIDES: HeroSlideItem[] = [
 ];
 
 /**
- * 首頁輪播目前僅顯示本次上傳的兩張滿版橫幅（AA-2223 → AA-2233 循環切換）：
- * 1. /images/AA-2223.png（1280x852）
- * 2. /images/AA-2233.png（1280x850）
+ * 首頁輪播目前僅顯示兩張指定圖片（AA-2223 與 AA-2233）：
+ * 1. /images/AA-2223.png
+ * 2. /images/AA-2233.png
  * 原有 HERO_SLIDES 的 22 筆素材仍完整保留於專案中，未刪除或覆蓋。
  */
 export const ACTIVE_HERO_SLIDES: HeroSlideItem[] = [
   {
     id: "home-aa-2223",
     src: "/images/AA-2223.png",
-    alt: "玩美人生 樂齡課程熱烈招生中",
+    alt: "玩美人生 樂齡生活精彩呈現",
   },
   {
     id: "home-aa-2233",
@@ -105,8 +104,6 @@ function HeroPhotoSlider() {
     touchStartX.current = null;
   };
 
-  const currentSlide = slides[index] || slides[0];
-
   return (
     <div
       className="relative w-full select-none overflow-hidden bg-[#4F9D9D]"
@@ -117,30 +114,40 @@ function HeroPhotoSlider() {
     >
       {/* Full-bleed responsive 3:2 banner stage: fills browser width edge-to-edge, seamlessly meets #4F9D9D wavy header with zero white gap */}
       <div className="relative w-full aspect-[3/2] overflow-hidden bg-[#4F9D9D]">
-        <AnimatePresence mode="sync">
-          {currentSlide?.src ? (
-            <motion.img
-              key={currentSlide.id}
-              src={currentSlide.src}
-              alt={currentSlide.alt}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.65, ease: "easeInOut" }}
-              className="absolute inset-0 block w-full h-full object-contain"
-              referrerPolicy="no-referrer"
-            />
-          ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#FFF9ED] px-5 text-center space-y-3">
+        {slides.map((slide, i) => {
+          const isActive = i === index;
+          const visibilityClass = isActive
+            ? "opacity-100 z-10"
+            : "opacity-0 z-0 pointer-events-none";
+
+          if (slide.src) {
+            return (
+              <img
+                key={slide.id}
+                src={slide.src}
+                alt={slide.alt}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 block w-full h-full object-contain border-0 rounded-none shadow-none m-0 p-0 transition-opacity duration-500 ease-in-out ${visibilityClass}`}
+                referrerPolicy="no-referrer"
+              />
+            );
+          }
+
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 flex flex-col items-center justify-center bg-[#FFF9ED] px-5 text-center space-y-3 transition-opacity duration-500 ease-in-out ${visibilityClass}`}
+            >
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-[#CFE4E4] text-[#4F9D9D]">
                 <ImageIcon className="h-7 w-7" />
               </div>
               <p className="text-base font-bold text-[#263F40]">
-                {currentSlide?.placeholderLabel}
+                {slide.placeholderLabel}
               </p>
             </div>
-          )}
-        </AnimatePresence>
+          );
+        })}
 
         {/* Left Arrow */}
         <button
@@ -149,7 +156,7 @@ function HeroPhotoSlider() {
             e.stopPropagation();
             prevSlide();
           }}
-          aria-label="上一張照片"
+          aria-label="上一張"
           className="absolute left-2.5 sm:left-5 lg:left-8 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-11 sm:w-11 lg:h-12 lg:w-12 rounded-full bg-white/95 hover:bg-[#F47721] text-[#263F40] hover:text-white border border-[#F5C400] shadow-sm flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#286B6B]"
         >
           <ChevronLeft className="h-4.5 w-4.5 sm:h-5.5 sm:w-5.5 lg:h-6 lg:w-6" />
@@ -162,7 +169,7 @@ function HeroPhotoSlider() {
             e.stopPropagation();
             nextSlide();
           }}
-          aria-label="下一張照片"
+          aria-label="下一張"
           className="absolute right-2.5 sm:right-5 lg:right-8 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-11 sm:w-11 lg:h-12 lg:w-12 rounded-full bg-white/95 hover:bg-[#F47721] text-[#263F40] hover:text-white border border-[#F5C400] shadow-sm flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#286B6B]"
         >
           <ChevronRight className="h-4.5 w-4.5 sm:h-5.5 sm:w-5.5 lg:h-6 lg:w-6" />
@@ -175,7 +182,7 @@ function HeroPhotoSlider() {
               key={slide.id}
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={`切換至第 ${i + 1} 張照片`}
+              aria-label={`切換至第 ${i + 1} 格`}
               className={`h-2.5 rounded-full transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#286B6B] ${
                 i === index
                   ? "w-8 bg-[#F47721] shadow-xs"
