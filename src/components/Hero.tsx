@@ -51,21 +51,21 @@ export const HERO_SLIDES: HeroSlideItem[] = [
 ];
 
 /**
- * 首頁輪播目前僅顯示本次上傳的兩張滿版橫幅（AA-222 → AA-223 循環切換）：
- * 1. /images/AA-222.png（1280x850）
- * 2. /images/AA-223.png（1280x854）
+ * 首頁輪播目前僅顯示本次上傳的兩張滿版橫幅（AA-2223 → AA-2233 循環切換）：
+ * 1. /images/AA-2223.png（1280x852）
+ * 2. /images/AA-2233.png（1280x850）
  * 原有 HERO_SLIDES 的 22 筆素材仍完整保留於專案中，未刪除或覆蓋。
  */
 export const ACTIVE_HERO_SLIDES: HeroSlideItem[] = [
   {
-    id: "home-aa-222",
-    src: "/images/AA-222.png",
-    alt: "玩美人生 讓生活有更多色彩",
+    id: "home-aa-2223",
+    src: "/images/AA-2223.png",
+    alt: "玩美人生 樂齡課程熱烈招生中",
   },
   {
-    id: "home-aa-223",
-    src: "/images/AA-223.png",
-    alt: "玩美人生 年齡只是數字・精彩沒有年齡限制",
+    id: "home-aa-2233",
+    src: "/images/AA-2233.png",
+    alt: "玩美人生 讓愛發生，讓美好延伸",
   },
 ];
 

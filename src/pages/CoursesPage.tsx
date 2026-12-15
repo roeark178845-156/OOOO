@@ -54,7 +54,7 @@ export default function CoursesPage({
       />
 
       {/* Page Title Hero */}
-      <section className="relative overflow-hidden bg-[#FFFCF7] pt-14 pb-10">
+      <section className="relative overflow-hidden bg-[#FFFCF7] pt-14 pb-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF1D9]/70"
@@ -73,6 +73,26 @@ export default function CoursesPage({
             <p className="text-lg sm:text-xl text-[#3D5859] leading-relaxed font-noto">
               {courseCategory?.description}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Course Preface Block */}
+      <section className="bg-[#FFFCF7] pt-2 pb-10 sm:pb-12">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-4xl rounded-3xl bg-[#FFF8EC] border border-[#F7D9BA] border-l-4 border-l-[#4F9D9D] p-6 sm:p-9 shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)]">
+            <div aria-hidden="true" className="mb-5 flex items-center gap-1.5">
+              <span className="h-1 w-12 rounded-full bg-[#4F9D9D]" />
+              <span className="h-1 w-3 rounded-full bg-[#EFA58B]" />
+            </div>
+            <div className="space-y-5 text-[16px] sm:text-[18px] leading-[1.9] text-[#263F40] font-noto font-medium">
+              <p>
+                從2024年的初次相遇，到2026年的一路同行，樂活學堂陪伴大家走過無數充滿歡笑與感動的時光。起初，大家帶著陌生與靦腆踏入教室，如今卻成為彼此生活中最溫暖的夥伴，一起學習、一起成長，也一起創造了無數難忘的回憶。
+              </p>
+              <p>
+                因為有您，每一天都更加幸福；因為相遇，我們的人生更加精彩。期待下一次相聚，繼續一起寫下更多美好的回憶！
+              </p>
+            </div>
           </div>
         </div>
       </section>
