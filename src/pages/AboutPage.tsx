@@ -44,14 +44,14 @@ export default function AboutPage() {
       {/* 1. Team Intro & Team Members (陳柏霖、孫潔馨) */}
       <AboutUs />
 
-      {/* 2. Development Journey Timeline (2024 - 2026) */}
+      {/* 2. Media Reports directly beneath Team Members */}
+      <MediaReports />
+
+      {/* 3. Development Journey Timeline (2024 - 2026) */}
       <Timeline />
 
-      {/* 3. Team Promises */}
+      {/* 4. Team Promises */}
       <WhyChooseUs />
-
-      {/* 4. Media Reports */}
-      <MediaReports />
     </>
   );
 }

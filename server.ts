@@ -62,6 +62,48 @@ const ROUTE_SEO: Record<string, RouteMeta> = {
       "玩美人生官方網站服務條款，說明網站服務內容、使用規範、課程及活動報名、費用付款、取消退費、活動安全注意事項及智慧財產權等相關規範。",
     canonical: "https://wiselohas.com/terms-of-service",
   },
+  "/senior-knowledge": {
+    title: "樂齡新知站｜玩美人生團隊",
+    description:
+      "玩美人生團隊樂齡新知站，精選早晨起床健康指南、樂齡營養早餐、清淡美味飲食、免費健康檢查、敬老卡申請與長者交通優惠實用資訊，陪伴長輩健康樂活每一天。",
+    canonical: "https://wiselohas.com/senior-knowledge",
+  },
+  "/senior-knowledge/morning-routine": {
+    title: "早晨起床健康指南｜樂齡新知站｜玩美人生團隊",
+    description:
+      "早上醒來先別急著下床！認識睡醒伸展、側身慢慢坐起、補充水分與早晨安全活動的樂齡健康指南，幫助長輩安心開啟每一天。",
+    canonical: "https://wiselohas.com/senior-knowledge/morning-routine",
+  },
+  "/senior-knowledge/healthy-breakfast": {
+    title: "樂齡營養早餐｜樂齡新知站｜玩美人生團隊",
+    description:
+      "年紀大了早餐怎麼吃更健康？整理蛋白質、主食、蔬果與水分的樂齡早餐搭配原則及簡單早餐推薦，讓長輩天天吃出營養與活力。",
+    canonical: "https://wiselohas.com/senior-knowledge/healthy-breakfast",
+  },
+  "/senior-knowledge/healthy-cooking": {
+    title: "清淡飲食也能美味｜樂齡新知站｜玩美人生團隊",
+    description:
+      "清淡飲食不必只能吃水煮菜！善用天然辛香料、蒸煮料理與食材天然甜味，搭配簡單家常菜推薦，讓樂齡飲食少鹽又美味。",
+    canonical: "https://wiselohas.com/senior-knowledge/healthy-cooking",
+  },
+  "/senior-knowledge/health-checkup": {
+    title: "免費健康檢查｜樂齡新知站｜玩美人生團隊",
+    description:
+      "認識國民健康署成人預防保健服務與 65 歲以上長者免費健康檢查項目，包括基本身體、血液、尿液檢查與癌症篩檢查詢提醒。",
+    canonical: "https://wiselohas.com/senior-knowledge/health-checkup",
+  },
+  "/senior-knowledge/senior-card": {
+    title: "敬老卡申請與使用｜樂齡新知站｜玩美人生團隊",
+    description:
+      "年滿 65 歲敬老卡申請資格、應備資料、申請地點及常見大眾運輸與運動藝文場所補助用途說明，幫助長者善用政府福利。",
+    canonical: "https://wiselohas.com/senior-knowledge/senior-card",
+  },
+  "/senior-knowledge/transport-discounts": {
+    title: "長者交通優惠｜樂齡新知站｜玩美人生團隊",
+    description:
+      "整理臺灣高鐵、臺鐵敬老半價票、國內航空與各縣市公車捷運敬老優惠及出門前注意事項，讓年滿 65 歲長者輕鬆安心出遊。",
+    canonical: "https://wiselohas.com/senior-knowledge/transport-discounts",
+  },
 };
 
 function applyRouteMetaToHtml(html: string, reqPath: string): string {
@@ -191,6 +233,48 @@ Sitemap: ${protocol}://${host}/sitemap.xml`);
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/senior-knowledge</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/senior-knowledge/morning-routine</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/senior-knowledge/healthy-breakfast</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/senior-knowledge/healthy-cooking</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/senior-knowledge/health-checkup</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/senior-knowledge/senior-card</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/senior-knowledge/transport-discounts</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>${baseUrl}/privacy-policy</loc>

@@ -27,6 +27,8 @@ import CharityPage from "./pages/CharityPage";
 import AntiFraudPage from "./pages/AntiFraudPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsOfServicePage from "./pages/TermsOfServicePage";
+import SeniorKnowledgePage from "./pages/SeniorKnowledgePage";
+import SeniorKnowledgeArticlePage from "./pages/SeniorKnowledgeArticlePage";
 
 import { EventItem } from "./types";
 
@@ -126,6 +128,31 @@ function AppShell() {
             }
           />
           <Route path="/anti-fraud" element={<AntiFraudPage />} />
+          <Route path="/senior-knowledge" element={<SeniorKnowledgePage />} />
+          <Route
+            path="/senior-knowledge/morning-routine"
+            element={<SeniorKnowledgeArticlePage slug="morning-routine" />}
+          />
+          <Route
+            path="/senior-knowledge/healthy-breakfast"
+            element={<SeniorKnowledgeArticlePage slug="healthy-breakfast" />}
+          />
+          <Route
+            path="/senior-knowledge/healthy-cooking"
+            element={<SeniorKnowledgeArticlePage slug="healthy-cooking" />}
+          />
+          <Route
+            path="/senior-knowledge/health-checkup"
+            element={<SeniorKnowledgeArticlePage slug="health-checkup" />}
+          />
+          <Route
+            path="/senior-knowledge/senior-card"
+            element={<SeniorKnowledgeArticlePage slug="senior-card" />}
+          />
+          <Route
+            path="/senior-knowledge/transport-discounts"
+            element={<SeniorKnowledgeArticlePage slug="transport-discounts" />}
+          />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
           <Route path="*" element={<NotFoundPage />} />

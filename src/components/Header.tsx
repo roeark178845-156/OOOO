@@ -7,6 +7,7 @@ import {
   Users,
   Heart,
   ShieldCheck,
+  Lightbulb,
   Menu,
   X,
 } from "lucide-react";
@@ -18,6 +19,7 @@ const NAV_ITEMS = [
   { path: "/about", label: "關於我們", icon: Users, end: false },
   { path: "/charity", label: "玩美公益", icon: Heart, end: false },
   { path: "/anti-fraud", label: "防詐宣導", icon: ShieldCheck, end: false },
+  { path: "/senior-knowledge", label: "樂齡新知站", icon: Lightbulb, end: false },
 ];
 
 export default function Header() {
@@ -51,7 +53,7 @@ export default function Header() {
                 to={item.path}
                 end={item.end}
                 className={({ isActive }) =>
-                  `flex items-center space-x-1.5 rounded-xl px-2.5 xl:px-3.5 py-2 text-[14px] xl:text-[15px] font-noto whitespace-nowrap shrink-0 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  `flex items-center space-x-1.5 rounded-xl px-2 xl:px-3 py-2 text-[13.5px] xl:text-[15px] font-noto whitespace-nowrap shrink-0 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                     isActive
                       ? "bg-[#FFFFFF] text-[#286B6B] font-bold shadow-xs border-b-2 border-[#F47721]"
                       : "text-white font-semibold hover:bg-[#F47721] hover:text-white"
