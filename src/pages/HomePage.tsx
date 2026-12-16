@@ -8,6 +8,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import Hero from "../components/Hero";
+import LatestNewsCarousel from "../components/LatestNewsCarousel";
 import PageHead from "../components/PageHead";
 import { PAGE_SEO } from "../seoConfig";
 
@@ -96,7 +97,10 @@ export default function HomePage() {
       {/* 1. Full-Bleed Brand Hero Carousel, Brand Intro & Full-Bleed aa-3333 Visual */}
       <Hero />
 
-      {/* 2. Five Dedicated Category Page Portals (#F7F8F5 Light Gray-White Background) */}
+      {/* 2. Latest News Auto-Sliding Carousel */}
+      <LatestNewsCarousel />
+
+      {/* 3. Five Dedicated Category Page Portals (#F7F8F5 Light Gray-White Background) */}
       <section id="portal-hub" className="py-14 md:py-20 bg-[#F7F8F5]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">

@@ -104,6 +104,25 @@ const ROUTE_SEO: Record<string, RouteMeta> = {
       "整理臺灣高鐵、臺鐵敬老半價票、國內航空與各縣市公車捷運敬老優惠及出門前注意事項，讓年滿 65 歲長者輕鬆安心出遊。",
     canonical: "https://wiselohas.com/senior-knowledge/transport-discounts",
   },
+  "/news/course-discount": {
+    title: "玩美課程限時優惠！指定課程半價開放報名中｜玩美人生團隊",
+    description:
+      "玩美人生推出指定玩美課程半價優惠，涵蓋舞蹈、歌唱、手作創作與健康養生課程，陪伴長者在輕鬆愉快的氛圍中培養興趣、結識新朋友。",
+    canonical: "https://wiselohas.com/news/course-discount",
+  },
+  "/news/founder-visits": {
+    title: "用陪伴傳遞溫暖！創辦人走訪各區關懷長者｜玩美人生團隊",
+    description:
+      "玩美人生創辦人持續走訪不同地區親自探視長者，透過面對面交流與陪伴傾聽，把實際關懷與溫暖送到每個社區角落。",
+    canonical: "https://wiselohas.com/news/founder-visits",
+  },
+  "/news/2027-charity-new-year-meals": {
+    title:
+      "喜憨兒基金會2027年菜預購開跑！吃好料過好年，讓愛一起上桌｜玩美人生團隊",
+    description:
+      "迎接 2027 年農曆新年，邀請大家支持喜憨兒基金會年節商品及公益年菜募集活動，以實際行動支持身心障礙朋友就業並溫暖弱勢家庭。",
+    canonical: "https://wiselohas.com/news/2027-charity-new-year-meals",
+  },
 };
 
 function applyRouteMetaToHtml(html: string, reqPath: string): string {
@@ -275,6 +294,24 @@ Sitemap: ${protocol}://${host}/sitemap.xml`);
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/news/course-discount</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/news/founder-visits</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/news/2027-charity-new-year-meals</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/privacy-policy</loc>

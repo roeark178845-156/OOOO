@@ -159,6 +159,36 @@ export default function TravelPage(_props: TravelPageProps) {
           </div>
         </div>
       </section>
+
+      {/* Closing Section Below Four Travel Activities */}
+      <section className="bg-[#FFF9ED] py-12 sm:py-16 font-noto border-t border-[#F5DFC6]/80">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8 text-left space-y-5">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-1.5 w-10 rounded-full bg-[#4F9D9D]" />
+            <span className="h-1.5 w-5 rounded-full bg-[#F47721]" />
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#286B6B] leading-snug">
+            有時候，生活就是需要一趟旅行！
+          </h2>
+
+          <p className="text-[17px] sm:text-[18.5px] text-[#263F40] leading-[1.9]">
+            離開熟悉的環境，到不同的地方走走、看看，吃點好吃的，欣賞沿途的風景，和朋友聊聊天，光是這些小小的幸福，就足以讓心情變得很好。
+          </p>
+
+          <p className="text-[17px] sm:text-[18.5px] text-[#263F40] leading-[1.9]">
+            不管是國內的小旅行，還是出國看看不一樣的世界，只要願意出發，每一天都能有新的體驗。
+          </p>
+
+          <p className="text-[17px] sm:text-[18.5px] text-[#263F40] leading-[1.9]">
+            希望未來的日子裡，我們都能保有一顆愛玩的心，想去哪裡就一起去，想看什麼風景就一起出發！
+          </p>
+
+          <p className="pt-1 text-lg sm:text-xl font-bold text-[#4F9D9D] leading-relaxed">
+            好風景不嫌晚，精彩的人生，隨時都能開始！
+          </p>
+        </div>
+      </section>
     </>
   );
 }

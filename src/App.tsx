@@ -29,6 +29,7 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsOfServicePage from "./pages/TermsOfServicePage";
 import SeniorKnowledgePage from "./pages/SeniorKnowledgePage";
 import SeniorKnowledgeArticlePage from "./pages/SeniorKnowledgeArticlePage";
+import NewsDetailPage from "./pages/NewsDetailPage";
 
 import { EventItem } from "./types";
 
@@ -152,6 +153,18 @@ function AppShell() {
           <Route
             path="/senior-knowledge/transport-discounts"
             element={<SeniorKnowledgeArticlePage slug="transport-discounts" />}
+          />
+          <Route
+            path="/news/course-discount"
+            element={<NewsDetailPage slug="course-discount" />}
+          />
+          <Route
+            path="/news/founder-visits"
+            element={<NewsDetailPage slug="founder-visits" />}
+          />
+          <Route
+            path="/news/2027-charity-new-year-meals"
+            element={<NewsDetailPage slug="2027-charity-new-year-meals" />}
           />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
