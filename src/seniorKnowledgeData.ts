@@ -5,7 +5,9 @@ export type ArticleBlock =
   | { type: "bulletList"; items: string[] }
   | { type: "orderedList"; items: string[] }
   | { type: "plainList"; items: string[] }
-  | { type: "reminder"; lead: string; text: string };
+  | { type: "reminder"; lead: string; text: string }
+  | { type: "callout"; title: string; paragraphs: string[] }
+  | { type: "reference"; text: string };
 
 export interface SeniorArticle {
   id: string;
@@ -428,6 +430,223 @@ export const SENIOR_KNOWLEDGE_ARTICLES: SeniorArticle[] = [
       {
         type: "paragraph",
         text: "多利用長者交通優惠，想去的地方就安排時間走走，讓生活多一些風景，也多一些美好回憶！",
+      },
+    ],
+  },
+  {
+    id: "respiratory-health",
+    number: "07",
+    slug: "respiratory-health",
+    path: "/senior-knowledge/respiratory-health",
+    buttonLabel: "07｜秋冬呼吸道健康防護",
+    title: "秋冬氣溫變化大！長者呼吸道感染風險不可輕忽",
+    seoTitle: "秋冬呼吸道健康防護｜樂齡新知站｜玩美人生團隊",
+    seoDescription:
+      "每到秋冬季節氣溫變化大，認識長者呼吸道感染常見症狀與日常做好六件事的健康防護重點，守護長輩安心過冬。",
+    accentBar: "bg-[#4F9D9D]",
+    badgeBg: "bg-[#4F9D9D]",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "每到秋冬季節，天氣忽冷忽熱，容易增加流感、新冠肺炎及其他呼吸道感染的風險。尤其年長朋友或本身有慢性疾病的人，更要特別留意身體狀況。",
+      },
+      {
+        type: "subheading",
+        text: "一、常見的感染症狀",
+      },
+      {
+        type: "paragraph",
+        text: "呼吸道感染可能出現以下症狀：",
+      },
+      {
+        type: "bulletList",
+        items: [
+          "發燒、咳嗽、喉嚨痛",
+          "流鼻水、鼻塞",
+          "肌肉痠痛、全身疲倦",
+          "食慾下降、精神不佳",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "如果出現呼吸困難、胸痛、意識不清等情況，應儘速就醫。",
+      },
+      {
+        type: "subheading",
+        text: "二、日常做好六件事",
+      },
+      {
+        type: "bulletList",
+        items: [
+          "注意保暖，早晚外出記得添加衣物。",
+          "勤洗手，減少接觸病菌的機會。",
+          "人多或通風不佳的地方，建議配戴口罩。",
+          "保持室內通風，避免長時間緊閉門窗。",
+          "均衡飲食、睡眠充足，維持良好體力。",
+          "可向醫師詢問流感及新冠疫苗接種建議。",
+        ],
+      },
+      {
+        type: "callout",
+        title: "玩美人生小提醒",
+        paragraphs: [
+          "天氣變冷，別忘了好好照顧自己。平時做好保暖、保持良好生活習慣，身體不舒服時也不要拖延就醫。",
+          "健康從日常做起，讓自己安心過冬，享受每一天的美好生活。",
+        ],
+      },
+      {
+        type: "reference",
+        text: "資料參考：衛生福利部疾病管制署。",
+      },
+    ],
+  },
+  {
+    id: "six-capacities",
+    number: "08",
+    slug: "six-capacities",
+    path: "/senior-knowledge/six-capacities",
+    buttonLabel: "08｜長者量六力健康評估",
+    title: "長者健康不只看體重！「量六力」評估身體六大功能",
+    seoTitle: "長者量六力健康評估｜樂齡新知站｜玩美人生團隊",
+    seoDescription:
+      "認識國民健康署推廣的「長者量六力」評估，從認知力、行動力、營養力、視力、聽力到情緒力，及早掌握長輩身體健康變化。",
+    accentBar: "bg-[#F47721]",
+    badgeBg: "bg-[#F47721]",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "年紀增長，不代表身體所有能力都一定會退化。除了體重、血壓，記憶力、行動力、視力及情緒也都是重要的健康指標。",
+      },
+      {
+        type: "paragraph",
+        text: "國民健康署推廣「長者量六力」，透過六大面向了解自己的身體狀況，及早發現可能的健康變化。",
+      },
+      {
+        type: "subheading",
+        text: "一、什麼是長者量六力？",
+      },
+      {
+        type: "leadItem",
+        lead: "認知力：",
+        text: "記憶力、思考能力是否有明顯改變。",
+      },
+      {
+        type: "leadItem",
+        lead: "行動力：",
+        text: "走路、上下樓梯是否越來越吃力。",
+      },
+      {
+        type: "leadItem",
+        lead: "營養力：",
+        text: "食慾是否下降，體重是否明顯減輕。",
+      },
+      {
+        type: "leadItem",
+        lead: "視力：",
+        text: "看東西是否模糊，是否需要定期檢查眼睛。",
+      },
+      {
+        type: "leadItem",
+        lead: "聽力：",
+        text: "與人聊天時是否經常聽不清楚。",
+      },
+      {
+        type: "leadItem",
+        lead: "情緒力：",
+        text: "是否經常心情低落、失去生活興趣。",
+      },
+      {
+        type: "subheading",
+        text: "二、平常如何維持健康？",
+      },
+      {
+        type: "bulletList",
+        items: [
+          "多散步、伸展，培養規律運動習慣。",
+          "閱讀、下棋、學習新事物，保持大腦活動。",
+          "均衡飲食，攝取足夠營養。",
+          "定期檢查視力與聽力。",
+          "多與朋友交流，保持愉快心情。",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "也可以透過LINE搜尋「@hpaicope」，使用國民健康署提供的長者量六力自我評估工具。",
+      },
+    ],
+  },
+  {
+    id: "bone-health",
+    number: "09",
+    slug: "bone-health",
+    path: "/senior-knowledge/bone-health",
+    buttonLabel: "09｜骨質疏鬆與骨密度檢查",
+    title: "別等骨折才發現！骨質疏鬆與骨密度檢查受到重視",
+    seoTitle: "骨質疏鬆與骨密度檢查｜樂齡新知站｜玩美人生團隊",
+    seoDescription:
+      "了解哪些人需要特別注意骨質疏鬆、認識 DXA 骨密度檢查方式與日常鈣質、維生素 D 及運動保養骨骼重點，守護長者行動力。",
+    accentBar: "bg-[#70B642]",
+    badgeBg: "bg-[#70B642]",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "隨著年齡增長，骨質可能逐漸流失，但骨質疏鬆初期通常沒有明顯症狀，許多人都是跌倒或骨折後，才發現自己的骨骼已經變得脆弱。",
+      },
+      {
+        type: "paragraph",
+        text: "因此，平時就要開始注意骨骼健康，尤其是年長者及停經後女性，更應留意骨質變化。",
+      },
+      {
+        type: "subheading",
+        text: "一、哪些人需要特別注意？",
+      },
+      {
+        type: "bulletList",
+        items: [
+          "65歲以上長者。",
+          "停經後女性。",
+          "曾經發生骨折的人。",
+          "體重過輕或長期營養不足的人。",
+          "有骨質疏鬆家族史的人。",
+        ],
+      },
+      {
+        type: "subheading",
+        text: "二、如何檢查骨質健康？",
+      },
+      {
+        type: "paragraph",
+        text: "目前常見的骨密度檢查方式是DXA，可以測量腰椎及髖部骨密度，協助醫師評估是否有骨質疏鬆及骨折風險。",
+      },
+      {
+        type: "paragraph",
+        text: "如果有相關風險，可以與醫師討論是否需要安排檢查。",
+      },
+      {
+        type: "subheading",
+        text: "三、日常如何保養骨骼？",
+      },
+      {
+        type: "bulletList",
+        items: [
+          "適量攝取鈣質，例如牛奶、豆腐、小魚乾及深綠色蔬菜。",
+          "注意維生素D攝取，適度接觸陽光。",
+          "補充足夠蛋白質，維持肌肉與身體功能。",
+          "培養運動習慣，適度健走及進行肌力訓練。",
+          "注意居家安全，減少跌倒風險。",
+        ],
+      },
+      {
+        type: "callout",
+        title: "玩美人生小提醒",
+        paragraphs: [
+          "骨骼健康需要長期照顧，不要等到跌倒或骨折才開始重視。",
+          "從均衡飲食、規律運動及定期檢查做起，讓自己走得更穩、活動更自在，享受健康充實的每一天。",
+        ],
+      },
+      {
+        type: "reference",
+        text: "資料參考：衛生福利部國民健康署骨質疏鬆相關衛教資訊。",
       },
     ],
   },

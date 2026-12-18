@@ -6,6 +6,24 @@ import WhyChooseUs from "../components/WhyChooseUs";
 import MediaReports from "../components/MediaReports";
 import { PAGE_SEO } from "../seoConfig";
 
+const ABOUT_PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://wiselohas.com/#founder-chen-bolin",
+  name: "陳柏霖",
+  jobTitle: "創辦人",
+  description:
+    "玩美人生團隊創辦人，推動樂齡課程、生活體驗、長者關懷與公益活動，秉持讓愛發生，讓美好延伸的理念。",
+  image: "https://wiselohas.com/images/chen-01.jpg",
+  url: "https://wiselohas.com/about",
+  worksFor: {
+    "@type": "Organization",
+    "@id": "https://wiselohas.com/#organization",
+    name: "玩美人生團隊",
+    url: "https://wiselohas.com/",
+  },
+};
+
 export default function AboutPage() {
   return (
     <>
@@ -13,6 +31,7 @@ export default function AboutPage() {
         title={PAGE_SEO["/about"].title}
         description={PAGE_SEO["/about"].description}
         canonical={PAGE_SEO["/about"].canonical}
+        jsonLd={ABOUT_PERSON_SCHEMA}
       />
 
       {/* Page Title Hero */}

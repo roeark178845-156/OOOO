@@ -15,39 +15,39 @@ interface RouteMeta {
 
 const ROUTE_SEO: Record<string, RouteMeta> = {
   "/": {
-    title: "玩美人生團隊",
+    title: "玩美人生團隊｜創辦人陳柏霖・樂齡課程・公益活動・國內外旅遊",
     description:
-      "玩美人生團隊是專為退休族與樂齡族打造的幸福陪伴社群，提供慢活旅遊、學習課程、溫馨公益服務與樂齡聯誼聚會。結合 AI 智慧退休規劃師，協助長者規劃充實、健康、快樂的退休生活，開啟人生的美好新起點！",
+      "玩美人生團隊由創辦人陳柏霖推動，秉持讓愛發生，讓美好延伸的理念，提供樂齡課程、國內外旅遊、玩美公益及樂齡生活新知，陪伴大家學習成長、享受精彩人生。",
     canonical: "https://wiselohas.com/",
   },
   "/courses": {
-    title: "玩美課程｜玩美人生團隊",
+    title: "玩美課程｜玩美人生團隊・樂齡學習與興趣課程",
     description:
-      "玩美人生團隊樂齡學習課程介紹，包含古典舞蹈基礎課程、書法、瑜珈、花藝等多元學習活動資訊，陪伴長輩快樂學習、拓展生活視野。",
+      "玩美人生團隊提供多元樂齡課程與學習活動，包含樂齡桌上園藝、身心平衡、金嗓歌唱、日語學習、陶藝、插花、飄扇舞蹈及八段錦養生功法，陪伴大家快樂學習與成長。",
     canonical: "https://wiselohas.com/courses",
   },
   "/travel": {
-    title: "國內外旅遊｜玩美人生團隊",
+    title: "國內外旅遊｜玩美人生團隊・樂齡旅遊活動",
     description:
-      "玩美人生團隊提供適合樂齡族群的國內旅遊與國外旅遊規劃，以平緩無障礙步道與慢活步調設計旅程，讓長輩安心出遊、留下美好回憶。",
+      "玩美人生團隊規劃適合樂齡族群的國內外旅遊活動，包含北海岸山海小旅行、阿里山賞楓之旅、台灣環島六日遊與杉林溪森林療癒，在陪伴中探索世界美好風景。",
     canonical: "https://wiselohas.com/travel",
   },
   "/about": {
-    title: "關於我們｜玩美人生團隊",
+    title: "創辦人陳柏霖｜玩美人生團隊・讓愛發生，讓美好延伸",
     description:
-      "認識玩美人生團隊與核心理念，了解團隊成員、發展歷程與聯絡資訊。我們用陪伴與專業，讓每一段樂齡生活更加精彩。",
+      "認識玩美人生團隊創辦人陳柏霖，了解團隊推動樂齡學習、長者關懷、公益活動與生活體驗的理念，讓愛發生，讓美好延伸，陪伴更多人活出精彩人生。",
     canonical: "https://wiselohas.com/about",
   },
   "/charity": {
-    title: "玩美公益｜玩美人生團隊",
+    title: "玩美公益｜玩美人生團隊・讓愛發生，讓美好延伸",
     description:
-      "玩美人生團隊公益關懷紀錄與服務行動，包含社區清潔、偏鄉物資送暖、災害關懷與獨居長輩愛心送餐，邀請夥伴一同傳遞社會溫暖。",
+      "玩美公益由玩美人生團隊推動，秉持讓愛發生，讓美好延伸的理念，關注長者陪伴、弱勢家庭扶助、偏鄉孩童關懷、愛心物資募集與社區公益，讓善意持續傳遞。",
     canonical: "https://wiselohas.com/charity",
   },
   "/anti-fraud": {
-    title: "防詐宣導｜玩美人生團隊",
+    title: "防詐宣導｜玩美人生團隊・安心參與活動",
     description:
-      "玩美人生團隊防詐宣導專區，整理常見詐騙手法、投資與網路詐騙防範、個人資料安全提醒與政府官方 165 反詐騙資源連結。",
+      "玩美人生防詐宣導專區，提醒參與課程與活動的朋友認明官方聯絡方式、防範冒用團隊名義，保護個人及金融資料安全，安心參與每一項活動。",
     canonical: "https://wiselohas.com/anti-fraud",
   },
   "/privacy-policy": {
@@ -63,9 +63,9 @@ const ROUTE_SEO: Record<string, RouteMeta> = {
     canonical: "https://wiselohas.com/terms-of-service",
   },
   "/senior-knowledge": {
-    title: "樂齡新知站｜玩美人生團隊",
+    title: "樂齡新知站｜玩美人生健康生活與樂齡知識",
     description:
-      "玩美人生團隊樂齡新知站，精選早晨起床健康指南、樂齡營養早餐、清淡美味飲食、免費健康檢查、敬老卡申請與長者交通優惠實用資訊，陪伴長輩健康樂活每一天。",
+      "玩美人生樂齡新知站整理樂齡健康生活、飲食營養、免費健康檢查、敬老卡申請、交通優惠與日常防護知識，陪伴大家一起學習與成長。",
     canonical: "https://wiselohas.com/senior-knowledge",
   },
   "/senior-knowledge/morning-routine": {
@@ -104,6 +104,24 @@ const ROUTE_SEO: Record<string, RouteMeta> = {
       "整理臺灣高鐵、臺鐵敬老半價票、國內航空與各縣市公車捷運敬老優惠及出門前注意事項，讓年滿 65 歲長者輕鬆安心出遊。",
     canonical: "https://wiselohas.com/senior-knowledge/transport-discounts",
   },
+  "/senior-knowledge/respiratory-health": {
+    title: "秋冬呼吸道健康防護｜樂齡新知站｜玩美人生團隊",
+    description:
+      "每到秋冬季節氣溫變化大，認識長者呼吸道感染常見症狀與日常做好六件事的健康防護重點，守護長輩安心過冬。",
+    canonical: "https://wiselohas.com/senior-knowledge/respiratory-health",
+  },
+  "/senior-knowledge/six-capacities": {
+    title: "長者量六力健康評估｜樂齡新知站｜玩美人生團隊",
+    description:
+      "認識國民健康署推廣的「長者量六力」評估，從認知力、行動力、營養力、視力、聽力到情緒力，及早掌握長輩身體健康變化。",
+    canonical: "https://wiselohas.com/senior-knowledge/six-capacities",
+  },
+  "/senior-knowledge/bone-health": {
+    title: "骨質疏鬆與骨密度檢查｜樂齡新知站｜玩美人生團隊",
+    description:
+      "了解哪些人需要特別注意骨質疏鬆、認識 DXA 骨密度檢查方式與日常鈣質、維生素 D 及運動保養骨骼重點，守護長者行動力。",
+    canonical: "https://wiselohas.com/senior-knowledge/bone-health",
+  },
   "/news/course-discount": {
     title: "玩美課程限時優惠！指定課程半價開放報名中｜玩美人生團隊",
     description:
@@ -123,6 +141,12 @@ const ROUTE_SEO: Record<string, RouteMeta> = {
       "迎接 2027 年農曆新年，邀請大家支持喜憨兒基金會年節商品及公益年菜募集活動，以實際行動支持身心障礙朋友就業並溫暖弱勢家庭。",
     canonical: "https://wiselohas.com/news/2027-charity-new-year-meals",
   },
+  "/news/international-volunteer-year-2026": {
+    title: "2026國際志工永續發展年｜玩美人生公益行動",
+    description:
+      "響應2026國際志工永續發展年，玩美人生持續推動長者關懷、弱勢家庭陪伴及社區公益，讓每一份善意成為改變世界的力量。",
+    canonical: "https://wiselohas.com/news/international-volunteer-year-2026",
+  },
 };
 
 function applyRouteMetaToHtml(html: string, reqPath: string): string {
@@ -131,40 +155,68 @@ function applyRouteMetaToHtml(html: string, reqPath: string): string {
     ROUTE_SEO[cleanPath] ||
     (cleanPath.startsWith("/travel/") ? ROUTE_SEO["/travel"] : ROUTE_SEO["/"]);
 
-  return html
-    .replace(/<title>.*?<\/title>/, `<title>${meta.title}</title>`)
+  let updatedHtml = html
+    .replace(/<title>.*?<\/title>/s, `<title>${meta.title}</title>`)
     .replace(
-      /<meta name="title" content=".*?" \/>/,
+      /<meta name="title" content=".*?" \/>/s,
       `<meta name="title" content="${meta.title}" />`
     )
     .replace(
-      /<meta name="description" content=".*?" \/>/,
+      /<meta\s+name="description"\s+content=".*?"\s*\/>/s,
       `<meta name="description" content="${meta.description}" />`
     )
     .replace(
-      /<link rel="canonical" href=".*?" \/>/,
+      /<link rel="canonical" href=".*?" \/>/s,
       `<link rel="canonical" href="${meta.canonical}" />`
     )
     .replace(
-      /<meta property="og:title" content=".*?" \/>/,
+      /<meta property="og:title" content=".*?" \/>/s,
       `<meta property="og:title" content="${meta.title}" />`
     )
     .replace(
-      /<meta property="og:description" content=".*?" \/>/,
+      /<meta\s+property="og:description"\s+content=".*?"\s*\/>/s,
       `<meta property="og:description" content="${meta.description}" />`
     )
     .replace(
-      /<meta property="og:url" content=".*?" \/>/,
+      /<meta property="og:url" content=".*?" \/>/s,
       `<meta property="og:url" content="${meta.canonical}" />`
     )
     .replace(
-      /<meta name="twitter:title" content=".*?" \/>/,
+      /<meta name="twitter:title" content=".*?" \/>/s,
       `<meta name="twitter:title" content="${meta.title}" />`
     )
     .replace(
-      /<meta name="twitter:description" content=".*?" \/>/,
+      /<meta\s+name="twitter:description"\s+content=".*?"\s*\/>/s,
       `<meta name="twitter:description" content="${meta.description}" />`
     );
+
+  if (cleanPath === "/about") {
+    const aboutPersonSchema = {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://wiselohas.com/#founder-chen-bolin",
+      name: "陳柏霖",
+      jobTitle: "創辦人",
+      description:
+        "玩美人生團隊創辦人，推動樂齡課程、生活體驗、長者關懷與公益活動，秉持讓愛發生，讓美好延伸的理念。",
+      image: "https://wiselohas.com/images/chen-01.jpg",
+      url: "https://wiselohas.com/about",
+      worksFor: {
+        "@type": "Organization",
+        "@id": "https://wiselohas.com/#organization",
+        name: "玩美人生團隊",
+        url: "https://wiselohas.com/",
+      },
+    };
+    updatedHtml = updatedHtml.replace(
+      "</head>",
+      `  <script type="application/ld+json" data-route-schema="true">${JSON.stringify(
+        aboutPersonSchema
+      )}</script>\n  </head>`
+    );
+  }
+
+  return updatedHtml;
 }
 
 let aiClient: GoogleGenAI | null = null;
@@ -202,24 +254,25 @@ async function startServer() {
   app.get("/robots.txt", (req, res) => {
     const host = req.get("host") || "wiselohas.com";
     const protocol = req.secure || req.headers["x-forwarded-proto"] === "https" ? "https" : "http";
+    const baseUrl = host.includes("wiselohas.com") ? "https://wiselohas.com" : `${protocol}://${host}`;
     res.header("Content-Type", "text/plain");
     res.send(`User-agent: *
 Allow: /
 
-Sitemap: ${protocol}://${host}/sitemap.xml`);
+Sitemap: ${baseUrl}/sitemap.xml`);
   });
 
-  // sitemap.xml for Google indexing (6 independent pages)
+  // sitemap.xml for search engine indexing
   app.get("/sitemap.xml", (req, res) => {
     const host = req.get("host") || "wiselohas.com";
     const protocol = req.secure || req.headers["x-forwarded-proto"] === "https" ? "https" : "http";
-    const baseUrl = `${protocol}://${host}`;
+    const baseUrl = host.includes("wiselohas.com") ? "https://wiselohas.com" : `${protocol}://${host}`;
     res.header("Content-Type", "application/xml");
     res.send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${baseUrl}/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -237,13 +290,13 @@ Sitemap: ${protocol}://${host}/sitemap.xml`);
   </url>
   <url>
     <loc>${baseUrl}/about</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/charity</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -255,7 +308,7 @@ Sitemap: ${protocol}://${host}/sitemap.xml`);
   </url>
   <url>
     <loc>${baseUrl}/senior-knowledge</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -296,6 +349,24 @@ Sitemap: ${protocol}://${host}/sitemap.xml`);
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>${baseUrl}/senior-knowledge/respiratory-health</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/senior-knowledge/six-capacities</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/senior-knowledge/bone-health</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>${baseUrl}/news/course-discount</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -310,6 +381,12 @@ Sitemap: ${protocol}://${host}/sitemap.xml`);
   <url>
     <loc>${baseUrl}/news/2027-charity-new-year-meals</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/news/international-volunteer-year-2026</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

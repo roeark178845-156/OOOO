@@ -145,6 +145,35 @@ export default function SeniorKnowledgeArticlePage({
                   );
                 }
 
+                if (block.type === "callout") {
+                  return (
+                    <div
+                      key={index}
+                      className="my-3 rounded-2xl bg-[#FFF9ED] border border-[#F5C400]/80 px-5 py-5 sm:px-6 sm:py-5 text-[#263F40] space-y-3"
+                    >
+                      <h2 className="text-xl sm:text-[22px] font-bold text-[#D45F10] leading-snug">
+                        {block.title}
+                      </h2>
+                      {block.paragraphs.map((p, i) => (
+                        <p key={i} className="leading-[1.85] text-[#263F40]">
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                  );
+                }
+
+                if (block.type === "reference") {
+                  return (
+                    <p
+                      key={index}
+                      className="pt-2 text-base sm:text-[17px] text-[#3D5859] leading-[1.8]"
+                    >
+                      {block.text}
+                    </p>
+                  );
+                }
+
                 return null;
               })}
             </div>

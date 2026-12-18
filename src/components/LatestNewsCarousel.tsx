@@ -235,10 +235,22 @@ export default function LatestNewsCarousel() {
                         referrerPolicy="no-referrer"
                       />
                     </div>
-                    <div className="p-5 sm:p-6 flex-1 flex items-start bg-[#FFFFFF] border-t border-[#F5DFC6]/60">
-                      <h3 className="text-lg sm:text-[19px] font-bold text-[#263F40] group-hover:text-[#4F9D9D] leading-snug text-left transition-colors break-words">
-                        {item.title}
-                      </h3>
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-2.5 bg-[#FFFFFF] border-t border-[#F5DFC6]/60 text-left">
+                      <div className="space-y-2">
+                        {item.publishedDate && (
+                          <p className="text-xs sm:text-sm font-bold text-[#F47721]">
+                            {item.publishedDate}
+                          </p>
+                        )}
+                        <h3 className="text-lg sm:text-[19px] font-bold text-[#263F40] group-hover:text-[#4F9D9D] leading-snug transition-colors break-words">
+                          {item.title}
+                        </h3>
+                        {item.summary && (
+                          <p className="text-sm sm:text-[15px] text-[#3D5859] leading-relaxed line-clamp-2">
+                            {item.summary}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </Link>
                 </div>

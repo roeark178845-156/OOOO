@@ -34,11 +34,21 @@ import NewsDetailPage from "./pages/NewsDetailPage";
 import { EventItem } from "./types";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }
@@ -155,6 +165,18 @@ function AppShell() {
             element={<SeniorKnowledgeArticlePage slug="transport-discounts" />}
           />
           <Route
+            path="/senior-knowledge/respiratory-health"
+            element={<SeniorKnowledgeArticlePage slug="respiratory-health" />}
+          />
+          <Route
+            path="/senior-knowledge/six-capacities"
+            element={<SeniorKnowledgeArticlePage slug="six-capacities" />}
+          />
+          <Route
+            path="/senior-knowledge/bone-health"
+            element={<SeniorKnowledgeArticlePage slug="bone-health" />}
+          />
+          <Route
             path="/news/course-discount"
             element={<NewsDetailPage slug="course-discount" />}
           />
@@ -165,6 +187,10 @@ function AppShell() {
           <Route
             path="/news/2027-charity-new-year-meals"
             element={<NewsDetailPage slug="2027-charity-new-year-meals" />}
+          />
+          <Route
+            path="/news/international-volunteer-year-2026"
+            element={<NewsDetailPage slug="international-volunteer-year-2026" />}
           />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />

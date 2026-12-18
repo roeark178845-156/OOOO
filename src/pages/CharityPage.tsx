@@ -1,41 +1,34 @@
-import {
-  Heart,
-  Calendar,
-  MapPin,
-  Check,
-  CheckCircle2,
-  Clock,
-  Info,
-} from "lucide-react";
 import PageHead from "../components/PageHead";
-import WaveDivider from "../components/WaveDivider";
-import ImageSlider from "../components/ImageSlider";
+import CharityPhotoAlbum from "../components/CharityPhotoAlbum";
 import { PAGE_SEO } from "../seoConfig";
-import {
-  BIG_FOUR_CATEGORIES,
-  GALLERY_IMAGES,
-  LATEST_EVENTS,
-  OUR_SERVICES,
-  TIMELINE_DATA,
-} from "../data";
 import { EventItem } from "../types";
 
 interface CharityPageProps {
-  onRegisterEvent: (event: EventItem) => void;
-  registeredEventIds: string[];
+  onRegisterEvent?: (event: EventItem) => void;
+  registeredEventIds?: string[];
 }
 
-export default function CharityPage({
-  onRegisterEvent,
-  registeredEventIds,
-}: CharityPageProps) {
-  const charityCategory = BIG_FOUR_CATEGORIES.find((c) => c.id === "service");
-  const charityService = OUR_SERVICES.find((s) => s.id === "serv-4");
-  const completedCharityRecords = GALLERY_IMAGES.filter(
-    (g) => g.category === "service" || g.category === "party"
-  );
-  const activeCharityEvents = LATEST_EVENTS.filter((e) => e.category === "service");
+const PREFACE_PARAGRAPHS = [
+  "人生走到不同階段，我們會慢慢明白，真正的富足，不只是自己擁有多少，而是在有能力的時候，願意為別人多付出一點。",
+  "我們始終相信，公益不只是一場活動、一次捐贈，或是一份物資的傳遞。真正的公益，是願意看見別人的需要，理解他人的不容易，並用自己的時間、能力與關懷，為需要幫助的人帶來一點希望。",
+  "有時候，一份物資能減輕生活的負擔；一次探訪，能讓孤單的長者感受到陪伴；一句溫暖的問候，也可能成為一個人繼續向前的力量。這些看似平凡的小事，卻是愛最真實的模樣。",
+  "我們相信，善良是一種選擇，公益是一種行動，而大愛，是願意讓這份善意不斷延續。",
+  "玩美人生希望將公益融入生活，透過長者關懷、弱勢家庭扶助、偏鄉孩童陪伴、愛心物資募集及社區服務等實際行動，讓更多需要幫助的人感受到社會的溫暖。",
+  "我們也希望讓更多人有機會參與公益，不論年齡、不論能力，每個人都能用自己的方式付出。有人提供資源，有人投入時間，有人用專業服務，也有人從身邊的小事開始。只要願意伸出手，每一份心意都值得珍惜。",
+  "我們更相信，公益不是單方面的給予，而是彼此成就。今天我們有能力幫助別人，明天也可能在需要時得到他人的支持。當善意在人與人之間流動，愛就不會只停留在一次活動，而能持續傳遞到更多家庭、更多角落。",
+  "玩美人生所追求的，不只是讓自己活得精彩，更希望在豐富人生的同時，也有能力為社會帶來一些美好。",
+  "不求每一次付出都被看見，只希望每一份善意都能真正抵達；不求自己能改變整個世界，只希望因為我們的努力，能讓身邊的人多一點溫暖、少一點孤單。",
+  "希望我們都能成為愛的傳遞者，讓公益成為生活的一部分，讓善良成為持續實踐的信念。",
+  "因為一個人的力量或許有限，但一群人的大愛，足以讓世界變得更好。",
+];
 
+const CLOSING_BODY_PARAGRAPHS = [
+  "我們期待有一天，善意不再只是少數人的堅持，而是每個人都願意參與的生活態度。讓曾經被幫助的人，也有機會成為幫助別人的人，讓愛從一個人延伸到更多家庭與社會角落。",
+  "未來，玩美人生會繼續帶著這份信念前行，用行動實踐初心，用陪伴傳遞溫暖。",
+  "因為我們相信，真正的大愛，是讓這份善良一直有人接力下去。",
+];
+
+export default function CharityPage(_props: CharityPageProps) {
   return (
     <>
       <PageHead
@@ -44,261 +37,52 @@ export default function CharityPage({
         canonical={PAGE_SEO["/charity"].canonical}
       />
 
-      {/* Page Header */}
-      <section className="relative overflow-hidden bg-[#FFFFFF] pt-14 pb-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-[#FFF9ED]"
-        />
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center space-x-2">
-              <span className="h-1.5 w-6 rounded-full bg-[#E65B50]" />
-              <p className="text-sm font-bold text-[#C94137] font-noto tracking-wider">
-                傳遞溫暖・關懷社會
-              </p>
+      {/* Section 1: Preface Block (#FFFFFF Pure White Background) */}
+      <section className="bg-[#FFFFFF] py-14 sm:py-18 font-noto">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
+          <div className="space-y-6 text-left">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-1.5 w-10 rounded-full bg-[#4F9D9D]" />
+              <span className="h-1.5 w-5 rounded-full bg-[#F47721]" />
+              <span className="h-1.5 w-5 rounded-full bg-[#F5C400]" />
+              <span className="h-1.5 w-8 rounded-full bg-[#70B642]" />
             </div>
-            <h1 className="text-4xl sm:text-5xl font-black text-[#286B6B] font-wenkai">
-              玩美公益
+
+            <h1 className="text-3xl sm:text-4xl font-black text-[#4F9D9D] leading-[1.45] tracking-tight">
+              玩美人生，與你一起讓愛發生，讓美好延伸。
             </h1>
-            <p className="text-lg sm:text-xl text-[#3D5859] leading-relaxed font-noto">
-              {charityCategory?.description}
-            </p>
-          </div>
-        </div>
-      </section>
 
-      <WaveDivider variant="asymmetric" fillColor="#FFF9ED" className="bg-[#FFFFFF]" />
+            <div className="pt-2 space-y-6 text-[18px] sm:text-[19px] text-[#263F40] leading-[1.95]">
+              {PREFACE_PARAGRAPHS.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
 
-      {/* 1. Charity Philosophy */}
-      <section className="py-12 md:py-16 bg-[#FFF9ED]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center space-x-2 text-base font-bold text-[#286B6B]">
-                <Heart className="h-5 w-5 text-[#E65B50]" />
-                <h2>公益理念</h2>
-              </div>
-              <p className="text-lg text-[#263F40] leading-relaxed font-noto font-medium">
-                {charityService?.description}
-              </p>
-              <p className="text-base text-[#3D5859] leading-relaxed font-noto whitespace-pre-line">
-                {TIMELINE_DATA[1].details[2]}
+              <p className="font-bold text-[#263F40] text-[19px] sm:text-[20px]">
+                讓愛發生，讓美好延伸💖
               </p>
             </div>
-
-            <div className="lg:col-span-5 relative overflow-hidden rounded-3xl bg-[#FFFFFF] border border-[#E65B50]/30 p-6 space-y-3 shadow-xs">
-              <div className="absolute top-0 inset-x-0 h-1.5 bg-[#E65B50]" />
-              <h3 className="text-lg font-bold text-[#286B6B] font-noto pt-1">
-                公益關懷面向
-              </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold text-[#263F40]">
-                {charityCategory?.details.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className={`rounded-xl border px-4 py-3 ${
-                      idx % 2 === 0
-                        ? "bg-[#FFF9ED] border-[#E65B50]/35"
-                        : "bg-[#F7F8F5] border-[#4F9D9D]/35"
-                    }`}
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Existing Charity Photo Slider */}
-      <section className="py-12 bg-[#FFFFFF]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-4">
-          <div className="text-center space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
-              公益活動照片紀實
-            </h2>
-            <p className="text-base text-[#3D5859] font-noto">
-              記錄樂活愛心團隊集結物資與走入社區服務的真實剪影。
-            </p>
-          </div>
-          <ImageSlider />
-        </div>
-      </section>
+      {/* Section 2: Charity Material Donation Photo Album (G-1 to G-12) */}
+      <CharityPhotoAlbum />
 
-      {/* 3. Completed Charity Records */}
-      <section className="py-14 md:py-18 bg-[#F7F8F5]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
-          <div className="space-y-2 border-b border-[#4F9D9D]/25 pb-5">
-            <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#4E8A28]">
-              <CheckCircle2 className="h-4.5 w-4.5 text-[#70B642]" />
-              <span>已執行完成</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
-              已完成的公益活動紀錄
-            </h2>
-            <p className="text-base text-[#3D5859] font-noto">
-              以下僅呈現目前已實際完成並於網站記錄之公益活動。
+      {/* Section 3: Closing Block (#FFF9ED Warm Light Cream Background) */}
+      <section className="bg-[#FFF9ED] border-t border-[#F5DFC6]/80 py-14 sm:py-18 font-noto">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
+          <div className="space-y-6 text-left text-[18px] sm:text-[19px] text-[#263F40] leading-[1.95]">
+            <p className="text-xl sm:text-[22px] font-bold text-[#263F40] leading-relaxed">
+              公益的路沒有終點，愛的傳遞也不該有界限。
             </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {completedCharityRecords.map((record, idx) => (
-              <article
-                key={record.id}
-                className="relative rounded-3xl bg-[#FFFFFF] border border-[#CFE4E4] overflow-hidden flex flex-col shadow-[0_6px_20px_-8px_rgba(38,63,64,0.08)] hover:-translate-y-1 transition-transform"
-              >
-                <div
-                  className={`h-1.5 w-full ${
-                    idx % 2 === 0 ? "bg-[#E65B50]" : "bg-[#4F9D9D]"
-                  }`}
-                />
-                <div className="aspect-[4/3] bg-[#FFF9ED] overflow-hidden">
-                  <img
-                    src={record.image}
-                    alt={record.title}
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="p-6 space-y-2 flex-1">
-                  <div className="flex items-center gap-2 text-xs font-bold">
-                    <span className="rounded-md bg-[#70B642] px-2 py-0.5 text-white">
-                      已完成活動
-                    </span>
-                    <span aria-hidden="true" className="text-[#4F9D9D]">
-                      ·
-                    </span>
-                    <span className="text-[#C94137]">{record.date}</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-[#263F40] font-wenkai">
-                    {record.title}
-                  </h3>
-                  <p className="text-sm text-[#3D5859] leading-relaxed font-noto">
-                    {record.description}
-                  </p>
-                </div>
-              </article>
+            {CLOSING_BODY_PARAGRAPHS.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
             ))}
-          </div>
 
-          <div className="relative overflow-hidden rounded-3xl bg-[#FFF9ED] border border-[#E65B50]/30 p-6 sm:p-8 space-y-3">
-            <div className="absolute top-0 inset-x-0 h-1.5 bg-[#E65B50]" />
-            <h3 className="text-xl font-bold text-[#286B6B] font-noto pt-1">
-              既有公益行動成果整理
-            </h3>
-            <ul className="space-y-2 text-base text-[#3D5859] font-noto">
-              <li>• 完成「歲末愛心物資義賣暨偏鄉送暖」，志工與學員共同製作手工餅乾並書寫春聯送往偏鄉社區。</li>
-              <li>• 完成「花蓮馬太鞍救災」愛心物資與關懷行動，協助受災鄉親獲得實質支持。</li>
-              <li>• 完成「參與社區清潔活動」與「樂活關懷活動」，凝聚社區夥伴力量守護環境與關懷長輩。</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Planned / Recruiting Charity Projects */}
-      <section className="py-14 md:py-18 bg-[#FFFFFF]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 space-y-8">
-          <div className="space-y-2 border-b border-[#E65B50]/25 pb-5">
-            <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C94137]">
-              <Clock className="h-4.5 w-4.5 text-[#E65B50]" />
-              <span>招募與未來規劃中</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#286B6B] font-wenkai">
-              規劃中與開放參與之公益項目
-            </h2>
-            <p className="text-base text-[#3D5859] font-noto">
-              此區塊獨立顯示進行中招募與未來規劃中之公益項目，尚未正式成立或執行的計畫絕不標示為已完成。
+            <p className="pt-2 text-xl sm:text-[22px] font-bold text-[#4F9D9D] leading-relaxed">
+              因為有你，愛才能走得更遠；因為有我們，善意才能持續延伸💖
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {activeCharityEvents.map((evt) => {
-              const isRegistered = registeredEventIds.includes(evt.id);
-              return (
-                <article
-                  key={evt.id}
-                  className="relative rounded-3xl bg-[#FFFFFF] border border-[#E65B50]/35 overflow-hidden shadow-xs flex flex-col"
-                >
-                  <div className="h-1.5 w-full bg-[#E65B50]" />
-                  <div className="aspect-[16/10] bg-[#FFF9ED] overflow-hidden">
-                    <img
-                      src={evt.image}
-                      alt={evt.title}
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4 bg-white">
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-bold">
-                        <span className="rounded-md bg-[#E65B50] px-2 py-0.5 text-white">
-                          開放志工報名中
-                        </span>
-                        <span aria-hidden="true" className="text-[#4F9D9D]">
-                          ·
-                        </span>
-                        <span className="text-[#D45F10]">
-                          剩餘 {evt.slots} / 限 {evt.maxSlots} 位
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl font-bold text-[#263F40] font-wenkai">
-                        {evt.title}
-                      </h3>
-
-                      <div className="space-y-1 text-sm text-[#3D5859] font-medium">
-                        <div className="flex items-center space-x-2">
-                          <Calendar className="h-4 w-4 text-[#4F9D9D]" />
-                          <span>
-                            {evt.date}（{evt.time}）
-                          </span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <MapPin className="h-4 w-4 text-[#E65B50]" />
-                          <span>{evt.location}</span>
-                        </div>
-                      </div>
-
-                      <p className="text-base text-[#3D5859] leading-relaxed font-noto">
-                        {evt.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-4 border-t border-[#F7F8F5]">
-                      <button
-                        type="button"
-                        onClick={() => onRegisterEvent(evt)}
-                        className={`inline-flex items-center space-x-2 rounded-xl px-6 py-3 text-sm font-bold transition-colors cursor-pointer ${
-                          isRegistered
-                            ? "bg-[#F7F8F5] text-[#263F40] border border-[#4F9D9D] hover:bg-[#EDF4F4]"
-                            : "bg-[#286B6B] hover:bg-[#1E5555] text-white"
-                        }`}
-                      >
-                        {isRegistered && <Check className="h-4 w-4 text-[#70B642]" />}
-                        <span>{isRegistered ? "已加入行程表（取消）" : "報名參與志工服務"}</span>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-
-            {/* Future Charity Expansion Placeholder */}
-            <div className="rounded-3xl bg-[#FFF9ED] border-2 border-dashed border-[#F5C400] p-6 sm:p-8 flex flex-col justify-center">
-              <div className="space-y-3">
-                <div className="inline-flex items-center space-x-2 text-sm font-bold text-[#C94137]">
-                  <Info className="h-4 w-4 text-[#E65B50]" />
-                  <span>未來公益計畫擴充版位</span>
-                </div>
-                <h3 className="text-2xl font-bold text-[#286B6B] font-wenkai">
-                  未來規劃中公益項目（待正式公告）
-                </h3>
-                <p className="text-base text-[#3D5859] leading-relaxed font-noto">
-                  後續若有新規劃之公益專案、物資募集或跨單位合作，將於確認執行細節後正式更新於此頁面。尚未執行或尚未成立之相關單位與計畫，皆不會先行宣稱完成。
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>

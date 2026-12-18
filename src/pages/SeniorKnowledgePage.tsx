@@ -6,6 +6,9 @@ import {
   HeartPulse,
   CreditCard,
   TrainFront,
+  ShieldPlus,
+  Activity,
+  Bone,
   ChevronRight,
   type LucideIcon,
 } from "lucide-react";
@@ -49,6 +52,24 @@ const ARTICLE_ICONS: Record<string, { icon: LucideIcon; iconBg: string; iconColo
     iconBg: "bg-[#F7F8F5] border-[#4F9D9D]/50",
     iconColor: "text-[#4F9D9D]",
     hoverBorder: "hover:border-[#4F9D9D]",
+  },
+  "respiratory-health": {
+    icon: ShieldPlus,
+    iconBg: "bg-[#F7F8F5] border-[#4F9D9D]/50",
+    iconColor: "text-[#4F9D9D]",
+    hoverBorder: "hover:border-[#4F9D9D]",
+  },
+  "six-capacities": {
+    icon: Activity,
+    iconBg: "bg-[#FFF9ED] border-[#F47721]/50",
+    iconColor: "text-[#F47721]",
+    hoverBorder: "hover:border-[#F47721]",
+  },
+  "bone-health": {
+    icon: Bone,
+    iconBg: "bg-[#F7F8F5] border-[#70B642]/50",
+    iconColor: "text-[#4E8A28]",
+    hoverBorder: "hover:border-[#70B642]",
   },
 };
 

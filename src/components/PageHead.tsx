@@ -4,6 +4,7 @@ interface PageHeadProps {
   title: string;
   description: string;
   canonical: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 function setMetaTag(attrName: "name" | "property", attrValue: string, content: string) {
@@ -16,7 +17,7 @@ function setMetaTag(attrName: "name" | "property", attrValue: string, content: s
   meta.setAttribute("content", content);
 }
 
-export default function PageHead({ title, description, canonical }: PageHeadProps) {
+export default function PageHead({ title, description, canonical, jsonLd }: PageHeadProps) {
   useEffect(() => {
     document.title = title;
     setMetaTag("name", "title", title);
@@ -34,7 +35,27 @@ export default function PageHead({ title, description, canonical }: PageHeadProp
       document.head.appendChild(canonicalLink);
     }
     canonicalLink.setAttribute("href", canonical);
-  }, [title, description, canonical]);
+
+    const existingRouteSchema = document.querySelector('script[data-route-schema="true"]');
+    if (jsonLd) {
+      const script = existingRouteSchema || document.createElement("script");
+      script.setAttribute("type", "application/ld+json");
+      script.setAttribute("data-route-schema", "true");
+      script.textContent = JSON.stringify(jsonLd);
+      if (!existingRouteSchema) {
+        document.head.appendChild(script);
+      }
+    } else if (existingRouteSchema) {
+      existingRouteSchema.remove();
+    }
+
+    return () => {
+      const routeSchema = document.querySelector('script[data-route-schema="true"]');
+      if (routeSchema) {
+        routeSchema.remove();
+      }
+    };
+  }, [title, description, canonical, jsonLd]);
 
   return null;
 }

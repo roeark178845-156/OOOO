@@ -213,9 +213,9 @@ export default function Hero() {
       {/* 2. Brand Intro Section (Warm Cream Background Directly Below Hero Wave) */}
       <div className="relative overflow-hidden bg-[#FFF9ED] pt-8 sm:pt-12 pb-12 sm:pb-16">
         <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-[26px] sm:text-[34px] md:text-[38px] font-black text-[#286B6B] font-wenkai leading-[1.4] tracking-tight">
+          <h1 className="text-[26px] sm:text-[34px] md:text-[38px] font-black text-[#286B6B] font-wenkai leading-[1.4] tracking-tight">
             讓生活有<span className="text-[#F47721]">更多色彩</span>，讓人生有更多可能。
-          </h2>
+          </h1>
 
           <div className="mx-auto mt-4 flex items-center justify-center gap-1.5">
             <span className="h-1.5 w-10 rounded-full bg-[#4F9D9D]" />

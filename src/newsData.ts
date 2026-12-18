@@ -1,13 +1,26 @@
+export type NewsBodyBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "subheading"; text: string }
+  | { type: "reference"; text: string };
+
 export interface NewsArticle {
   id: string;
   slug: string;
   path: string;
   title: string;
+  summary?: string;
+  publishedDate?: string;
   image: string;
   accentBar: string;
   seoTitle: string;
   seoDescription: string;
   paragraphs: string[];
+  bodyBlocks?: NewsBodyBlock[];
+  imageFirst?: boolean;
+  backLink?: {
+    to: string;
+    label: string;
+  };
   externalLinkSection?: {
     label: string;
     url: string;
@@ -69,6 +82,68 @@ export const LATEST_NEWS_ARTICLES: NewsArticle[] = [
     externalLinkSection: {
       label: "2027年菜及公益商品預購資訊：",
       url: "https://www.sefunnet.com/Goods/Index?Type=0&CategoryId=50f81677-4853-42db-973f-3725f9328f95",
+    },
+  },
+  {
+    id: "news-international-volunteer-year-2026",
+    slug: "international-volunteer-year-2026",
+    path: "/news/international-volunteer-year-2026",
+    title: "2026 國際志工永續發展年｜讓每一份善意，成為改變世界的力量",
+    summary:
+      "響應聯合國「2026 國際志工永續發展年」，玩美人生持續推動長者關懷與社區公益，邀請不同世代以陪伴與行動傳遞溫暖。",
+    publishedDate: "2026-12-16",
+    image: "/images/a-9.png",
+    accentBar: "bg-[#4F9D9D]",
+    seoTitle: "2026國際志工永續發展年｜玩美人生公益行動",
+    seoDescription:
+      "響應2026國際志工永續發展年，玩美人生持續推動長者關懷、弱勢家庭陪伴及社區公益，讓每一份善意成為改變世界的力量。",
+    imageFirst: true,
+    paragraphs: [],
+    bodyBlocks: [
+      {
+        type: "paragraph",
+        text: "聯合國宣布將2026年訂為「國際志工永續發展年」，希望透過這項全球倡議，讓更多人看見志工服務的價值，鼓勵不同年齡、背景與領域的人們投入公益，一起為永續發展付出行動。",
+      },
+      {
+        type: "paragraph",
+        text: "志工服務不只是付出時間，更是用自己的能力與關懷，為他人帶來幫助。無論是陪伴長者、關懷弱勢家庭、協助偏鄉孩童，或是參與社區服務，每一份看似微小的善意，都可能成為別人生活中的溫暖力量。",
+      },
+      {
+        type: "subheading",
+        text: "讓公益成為生活的一部分",
+      },
+      {
+        type: "paragraph",
+        text: "玩美人生相信，公益不分年齡，也不需要等到有很多能力才能開始。一次探訪、一份物資、一段陪伴，都是值得珍惜的付出。",
+      },
+      {
+        type: "paragraph",
+        text: "我們也希望透過更多公益活動，邀請不同世代一起參與，讓長者不只是接受關懷，也能發揮自身經驗與力量，成為傳遞愛與溫暖的一份子。",
+      },
+      {
+        type: "subheading",
+        text: "玩美人生的公益初心",
+      },
+      {
+        type: "paragraph",
+        text: "讓愛發生，讓美好延伸。",
+      },
+      {
+        type: "paragraph",
+        text: "未來，我們將持續投入長者關懷、社區服務及各項公益行動，串聯更多願意付出的人，讓善意不只停留在口號，而是真正走進需要幫助的人身邊。",
+      },
+      {
+        type: "paragraph",
+        text: "因為我們相信，每一份付出都有價值，每一個人都能成為改變的一份力量。",
+      },
+      {
+        type: "reference",
+        text: "資料參考：聯合國「2026國際志工永續發展年」相關資料。",
+      },
+    ],
+    backLink: {
+      to: "/#latest-news",
+      label: "返回最新消息",
     },
   },
 ];
