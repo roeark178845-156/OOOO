@@ -18,7 +18,13 @@ export default function SeniorKnowledgeArticlePage({
   const seo = PAGE_SEO[article.path] || {
     title: article.seoTitle,
     description: article.seoDescription,
+    keywords: `${article.buttonLabel}, 樂齡新知站, 玩美人生`,
     canonical: `https://wiselohas.com${article.path}`,
+    breadcrumbs: [
+      { name: "首頁", item: "https://wiselohas.com/" },
+      { name: "樂齡新知站", item: "https://wiselohas.com/senior-knowledge" },
+      { name: article.title, item: `https://wiselohas.com${article.path}` },
+    ],
   };
 
   return (
@@ -26,7 +32,9 @@ export default function SeniorKnowledgeArticlePage({
       <PageHead
         title={seo.title}
         description={seo.description}
+        keywords={seo.keywords}
         canonical={seo.canonical}
+        breadcrumbs={seo.breadcrumbs}
       />
 
       <article className="bg-[#FFF9ED] py-12 sm:py-16 font-noto min-h-[70vh]">

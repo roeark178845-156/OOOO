@@ -34,7 +34,9 @@ export default function CharityPage(_props: CharityPageProps) {
       <PageHead
         title={PAGE_SEO["/charity"].title}
         description={PAGE_SEO["/charity"].description}
+        keywords={PAGE_SEO["/charity"].keywords}
         canonical={PAGE_SEO["/charity"].canonical}
+        breadcrumbs={PAGE_SEO["/charity"].breadcrumbs}
       />
 
       {/* Section 1: Preface Block (#FFFFFF Pure White Background) */}

@@ -68,7 +68,9 @@ export default function CoursesPage() {
       <PageHead
         title={PAGE_SEO["/courses"].title}
         description={PAGE_SEO["/courses"].description}
+        keywords={PAGE_SEO["/courses"].keywords}
         canonical={PAGE_SEO["/courses"].canonical}
+        breadcrumbs={PAGE_SEO["/courses"].breadcrumbs}
       />
 
       {/* Page Title Hero */}

@@ -79,7 +79,9 @@ export default function SeniorKnowledgePage() {
       <PageHead
         title={PAGE_SEO["/senior-knowledge"].title}
         description={PAGE_SEO["/senior-knowledge"].description}
+        keywords={PAGE_SEO["/senior-knowledge"].keywords}
         canonical={PAGE_SEO["/senior-knowledge"].canonical}
+        breadcrumbs={PAGE_SEO["/senior-knowledge"].breadcrumbs}
       />
 
       {/* Page Title & Verbatim Preface */}

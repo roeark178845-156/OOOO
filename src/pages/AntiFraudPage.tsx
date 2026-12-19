@@ -28,7 +28,9 @@ export default function AntiFraudPage() {
       <PageHead
         title={PAGE_SEO["/anti-fraud"].title}
         description={PAGE_SEO["/anti-fraud"].description}
+        keywords={PAGE_SEO["/anti-fraud"].keywords}
         canonical={PAGE_SEO["/anti-fraud"].canonical}
+        breadcrumbs={PAGE_SEO["/anti-fraud"].breadcrumbs}
       />
 
       {/* Parts 1-5: Title, Intro Paragraphs, and Three Key Anti-Fraud Points */}

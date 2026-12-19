@@ -58,12 +58,12 @@ export const ACTIVE_HERO_SLIDES: HeroSlideItem[] = [
   {
     id: "home-aa-2223",
     src: "/images/AA-2223.png",
-    alt: "玩美人生 樂齡生活精彩呈現",
+    alt: "玩美人生團隊 樂齡課程熱烈招生中",
   },
   {
     id: "home-aa-2233",
     src: "/images/AA-2233.png",
-    alt: "玩美人生 讓愛發生，讓美好延伸",
+    alt: "玩美人生團隊 讓愛發生，讓美好延伸 公益關懷與物資捐贈",
   },
 ];
 
@@ -245,7 +245,7 @@ export default function Hero() {
       <div className="w-full overflow-hidden m-0 p-0">
         <img
           src="/images/aa-3333.png"
-          alt="玩美人生 讓愛發生，讓美好延伸"
+          alt="玩美人生團隊 讓愛發生，讓美好延伸 樂齡陪伴與關懷視覺"
           className="block w-full h-auto"
           referrerPolicy="no-referrer"
         />

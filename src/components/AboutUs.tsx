@@ -82,7 +82,7 @@ export default function AboutUs() {
                   <motion.img
                     key={chenImages[chenSlideIndex]}
                     src={chenImages[chenSlideIndex]}
-                    alt={`陳柏霖 ${chenSlideIndex + 1}`}
+                    alt={`玩美人生團隊創辦人陳柏霖 照片 ${chenSlideIndex + 1}`}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -176,7 +176,7 @@ export default function AboutUs() {
               <div className="aspect-[4/5] w-full relative overflow-hidden bg-[#F7F8F5]">
                 <img
                   src="/images/sun.jpg"
-                  alt="孫潔馨"
+                  alt="玩美人生團隊樂齡課程與旅遊企劃 孫潔馨"
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white to-transparent pointer-events-none" />

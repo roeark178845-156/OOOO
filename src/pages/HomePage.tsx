@@ -89,9 +89,10 @@ export default function HomePage() {
   return (
     <>
       <PageHead
-        title={PAGE_SEO["/"]?.title || "玩美人生團隊"}
-        description={PAGE_SEO["/"]?.description || ""}
-        canonical={PAGE_SEO["/"]?.canonical || "https://wiselohas.com/"}
+        title={PAGE_SEO["/"].title}
+        description={PAGE_SEO["/"].description}
+        keywords={PAGE_SEO["/"].keywords}
+        canonical={PAGE_SEO["/"].canonical}
       />
 
       {/* 1. Full-Bleed Brand Hero Carousel, Brand Intro & Full-Bleed aa-3333 Visual */}

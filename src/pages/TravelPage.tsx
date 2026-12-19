@@ -74,7 +74,9 @@ export default function TravelPage(_props: TravelPageProps) {
       <PageHead
         title={PAGE_SEO["/travel"].title}
         description={PAGE_SEO["/travel"].description}
+        keywords={PAGE_SEO["/travel"].keywords}
         canonical={PAGE_SEO["/travel"].canonical}
+        breadcrumbs={PAGE_SEO["/travel"].breadcrumbs}
       />
 
       {/* Top Preface Block (4 Verbatim Paragraphs) */}

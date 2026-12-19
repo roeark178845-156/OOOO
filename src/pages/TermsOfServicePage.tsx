@@ -153,7 +153,9 @@ export default function TermsOfServicePage() {
       <PageHead
         title={PAGE_SEO["/terms-of-service"].title}
         description={PAGE_SEO["/terms-of-service"].description}
+        keywords={PAGE_SEO["/terms-of-service"].keywords}
         canonical={PAGE_SEO["/terms-of-service"].canonical}
+        breadcrumbs={PAGE_SEO["/terms-of-service"].breadcrumbs}
       />
 
       {/* Page Title Hero */}

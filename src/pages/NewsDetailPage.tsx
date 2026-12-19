@@ -16,7 +16,13 @@ export default function NewsDetailPage({ slug }: NewsDetailPageProps) {
   const seo = PAGE_SEO[article.path] || {
     title: article.seoTitle,
     description: article.seoDescription,
+    keywords: "最新消息, 玩美人生, 玩美人生團隊",
     canonical: `https://wiselohas.com${article.path}`,
+    breadcrumbs: [
+      { name: "首頁", item: "https://wiselohas.com/" },
+      { name: "最新消息", item: "https://wiselohas.com/#latest-news" },
+      { name: article.title, item: `https://wiselohas.com${article.path}` },
+    ],
   };
 
   const titleBlock = (
@@ -66,7 +72,9 @@ export default function NewsDetailPage({ slug }: NewsDetailPageProps) {
       <PageHead
         title={seo.title}
         description={seo.description}
+        keywords={seo.keywords}
         canonical={seo.canonical}
+        breadcrumbs={seo.breadcrumbs}
       />
 
       <article className="bg-[#FFF9ED] py-12 sm:py-16 font-noto min-h-[70vh]">

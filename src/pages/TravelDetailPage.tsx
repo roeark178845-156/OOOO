@@ -55,7 +55,13 @@ export default function TravelDetailPage({
       <PageHead
         title={`${trip.title}｜國內外旅遊｜${SITE_BRAND_NAME}`}
         description={trip.description}
+        keywords={`${trip.title}, 國內外旅遊, 玩美人生, 玩美人生團隊`}
         canonical={`${SITE_BASE_URL}/travel/${trip.id}`}
+        breadcrumbs={[
+          { name: "首頁", item: `${SITE_BASE_URL}/` },
+          { name: "國內外旅遊", item: `${SITE_BASE_URL}/travel` },
+          { name: trip.title, item: `${SITE_BASE_URL}/travel/${trip.id}` },
+        ]}
       />
 
       <section className="pt-14 pb-14 md:py-18 bg-[#F7F8F5]">

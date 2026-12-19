@@ -115,7 +115,9 @@ export default function PrivacyPolicyPage() {
       <PageHead
         title={PAGE_SEO["/privacy-policy"].title}
         description={PAGE_SEO["/privacy-policy"].description}
+        keywords={PAGE_SEO["/privacy-policy"].keywords}
         canonical={PAGE_SEO["/privacy-policy"].canonical}
+        breadcrumbs={PAGE_SEO["/privacy-policy"].breadcrumbs}
       />
 
       {/* Page Title Hero */}
