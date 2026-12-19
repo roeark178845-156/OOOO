@@ -458,40 +458,17 @@ async function startServer() {
   app.disable("x-powered-by");
   app.use(express.json());
 
-  // Security headers + canonical 301 redirects (HTTP -> HTTPS, www -> apex)
+  // Security headers (domain & HTTPS redirects are handled solely by the hosting edge to avoid 308/301 loops)
   app.use((req, res, next) => {
-    const rawHost = (req.headers["x-forwarded-host"] || req.headers.host || "")
-      .toString()
-      .split(",")[0]
-      .trim()
-      .toLowerCase();
-    const hostname = rawHost.replace(/:\d+$/, "");
     const forwardedProto = (req.headers["x-forwarded-proto"] || "")
       .toString()
       .split(",")[0]
       .trim()
       .toLowerCase();
 
-    const isLocalOrPreviewHost =
-      !hostname ||
-      hostname === "localhost" ||
-      hostname === "127.0.0.1" ||
-      hostname === "::1" ||
-      hostname === "[::1]" ||
-      hostname.endsWith(".run.app");
-
     res.setHeader("X-Content-Type-Options", "nosniff");
 
-    if (!isLocalOrPreviewHost) {
-      if (forwardedProto === "http" || hostname === "www.wiselohas.com") {
-        res.redirect(301, `${SITE_BASE_URL}${req.originalUrl}`);
-        return;
-      }
-      res.setHeader(
-        "Strict-Transport-Security",
-        "max-age=31536000; includeSubDomains; preload"
-      );
-    } else if (
+    if (
       forwardedProto === "https" ||
       req.secure ||
       process.env.NODE_ENV === "production"
